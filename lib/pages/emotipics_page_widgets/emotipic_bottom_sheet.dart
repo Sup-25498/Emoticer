@@ -224,7 +224,7 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
                             maxLines: null,
                             controller: emotipicNotesTextController,
 
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               floatingLabelBehavior:
                                   FloatingLabelBehavior.always,
                               border: OutlineInputBorder(),
