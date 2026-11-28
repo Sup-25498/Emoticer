@@ -67,7 +67,7 @@ class SettingsPage extends StatelessWidget {
                                 text: l10n.manage_data,
                               ),
                               ListTile(
-                                title: Text(l10n.restore_all),
+                                title: Text(l10n.restore_all_emoticons),
                                 onTap: () async {
                                   await context
                                       .read<SettingsCubit>()
