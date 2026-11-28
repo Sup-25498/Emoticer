@@ -50,7 +50,7 @@ class _ImageGridViewState extends State<ImageGridView> {
     return Expanded(
       child: widget.state.imagesToShow.isEmpty
           ? Center(
-              child: Text(l10n.empty_emoticons),
+              child: Text(l10n.empty_emotipics),
             )
           : GridView.builder(
               key: PageStorageKey(emotipicsListingsKey),
