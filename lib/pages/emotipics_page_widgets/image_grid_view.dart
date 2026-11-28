@@ -4,6 +4,7 @@ import 'package:emotic/cubit/emotipics_cubit.dart';
 import 'package:emotic/cubit/emotipics_data_editor_cubit.dart';
 import 'package:emotic/pages/emotipics_page_widgets/copyable_image.dart';
 import 'package:emotic/pages/emotipics_page_widgets/emotipic_bottom_sheet.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' as fp;
@@ -45,10 +46,11 @@ class _ImageGridViewState extends State<ImageGridView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Expanded(
       child: widget.state.imagesToShow.isEmpty
           ? Center(
-              child: Text("Nothing but the void O.o"),
+              child: Text(l10n.empty_emoticons),
             )
           : GridView.builder(
               key: PageStorageKey(emotipicsListingsKey),
