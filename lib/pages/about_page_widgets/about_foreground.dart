@@ -4,6 +4,7 @@ import 'package:emotic/widgets_common/show_message.dart';
 import 'package:emotic/core/constants.dart';
 import 'package:emotic/widgets_common/emotic_logo.dart';
 import 'package:emotic/pages/about_page_widgets/frosted_card.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -21,6 +22,7 @@ class _AboutForegroundState extends State<AboutForeground> {
   String _emoticonText = "OwO";
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: FrostedCard(
         child: SingleChildScrollView(
@@ -40,15 +42,15 @@ class _AboutForegroundState extends State<AboutForeground> {
                         await Clipboard.setData(
                             const ClipboardData(text: sourceLink));
                         if (context.mounted) {
-                          showSnackBar(context, text: "Copied link");
+                          showSnackBar(context, text: l10n.copied_link);
                         }
                       },
-                      title: const Text("Source Code"),
+                      title: Text(l10n.source_code),
                       subtitle: const Text(sourceLink),
                     ),
                     ListTile(
                       onTap: () {},
-                      title: const Text("License"),
+                      title: Text(l10n.license),
                       subtitle: const Text("GPL-3.0"),
                     ),
                     ListTile(
@@ -57,7 +59,7 @@ class _AboutForegroundState extends State<AboutForeground> {
                           _tapCount++;
                         } else {
                           _tapCount = 0;
-                          showSnackBar(context, text: "Back at ya!");
+                          showSnackBar(context, text: l10n.easter_egg);
                           await Future.delayed(Durations.extralong2);
                           setState(() {
                             _emoticonText = "—wO";
@@ -68,7 +70,7 @@ class _AboutForegroundState extends State<AboutForeground> {
                           });
                         }
                       },
-                      title: const Text("Version"),
+                      title: Text(l10n.version),
                       subtitle: Text(version.toString()),
                     ),
                   ],
