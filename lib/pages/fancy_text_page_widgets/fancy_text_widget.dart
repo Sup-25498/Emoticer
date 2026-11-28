@@ -1,5 +1,6 @@
 import 'package:emotic/core/entities/fancy_text_transform.dart';
 import 'package:emotic/widgets_common/show_message.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -30,6 +31,7 @@ class _FancyTextWidgetState extends State<FancyTextWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return TextFormField(
       minLines: 1,
       maxLines: 3,
@@ -48,7 +50,7 @@ class _FancyTextWidgetState extends State<FancyTextWidget> {
               ),
             );
             if (context.mounted) {
-              showSnackBar(context, text: "Copied text!");
+              showSnackBar(context, text: l10n.copied_text);
             }
           },
           icon: Icon(
