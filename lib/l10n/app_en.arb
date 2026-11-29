@@ -17,6 +17,8 @@
 
 
   "added": "Added",
+  "removed_b1": " and removed ",
+  "images_b2": " images.",
 
   "emoticons1": "emoticons",
   "tags1": "tags",
@@ -68,6 +70,7 @@
 
   "empty_emoticons": "Nothing O.o",
 
+  "copying_emoticon": "Copying ",
   "copied_emoticon": "Copied ",
 
   "@@emoticonSheetEditor": "Emoticon OverView & Editor Sheet",
@@ -92,6 +95,7 @@
 
   "empty_emotipics": "Nothing but the void O.o",
 
+  "copying_emotipic": "Copying image ",
   "copied_emotipic": "Image copied!",
 
   "error_load_img": "Unable to load image",
@@ -138,6 +142,17 @@
   "@settings": { "description": "The Settings" },
 
   "error": "Error",
+  "@@settingsMessages": "Messages Of Settings",
+  "restoring_emoticons": "Restoring emoticons...",
+  "restored_all_emoticons": "Restored all emoticons",
+  "clearing_all_data": "Clearing all data...",
+  "cleared_data": "Cleared data",
+  "exporting": "Exporting...",
+  "error_exporting": "Error exporting: ",
+  "export_successful": "Export successful",
+  "importing": "Importing...",
+  "error_importing": "Error importing: ",
+  "import_successful": "Import successful",
 
   "manage_data": "Manage data",
 
@@ -159,6 +174,9 @@
   "export_emoticons": "Export all Emoticons",
   "export_emotipics": "Export all Emotipics",
   "export_settings": "Export settings",
+
+  "extracting_database": "Extracting database ",
+  "extracting_img": "Extracting image ",
 
   "theme_ui": "Theme & UI",
 
