@@ -4,6 +4,7 @@ import 'package:emotic/core/global_progress_pipe.dart';
 import 'package:emotic/data/emoticons_repository.dart';
 import 'package:emotic/data/image_repository.dart';
 import 'package:emotic/data/settings_repository.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
@@ -14,11 +15,13 @@ class SettingsCubit extends Cubit<SettingsState> {
   final ImageRepository imageRepository;
   final SettingsRepository settingsRepository;
   final GlobalProgressPipe globalProgressPipe;
+  final AppLocalizations _l10n;
   SettingsCubit({
     required this.settingsRepository,
     required this.emoticonsRepository,
     required this.imageRepository,
     required this.globalProgressPipe,
+    required AppLocalizations l10n,
   }) : super(SettingsInitial()) {
     emit(SettingsLoading());
     emit(SettingsLoaded());
@@ -31,26 +34,26 @@ class SettingsCubit extends Cubit<SettingsState> {
   }
 
   Future<void> loadEmoticonsFromAsset() async {
-    emit(SettingsLoading(loadingMessage: "Restoring emoticons..."));
+    emit(SettingsLoading(loadingMessage: _l10n.restoring_emoticons));
     await loadEmoticonsFromSourceDB(
       filterVersion: null, // Force load all emoticons
     );
     emit(SettingsLoaded(
-      snackBarMessage: "Restored all emoticons",
+      snackBarMessage: _l10n.restored_all_emoticons,
     ));
   }
 
   Future<void> clearAllData() async {
-    emit(SettingsLoading(loadingMessage: "Clearing all data..."));
+    emit(SettingsLoading(loadingMessage: _l10n.clearing_all_data));
     await emoticonsRepository.clearAllData();
     await imageRepository.clearAllData();
-    emit(SettingsLoaded(snackBarMessage: "Cleared data"));
+    emit(SettingsLoaded(snackBarMessage: _l10n.cleared_data));
   }
 
   Future<void> exportData({
     required ExportConfig exportConfig,
   }) async {
-    emit(SettingsLoading(loadingMessage: "Exporting..."));
+    emit(SettingsLoading(loadingMessage: _l10n.exporting));
     if (exportConfig.shouldExportEmoticons) {
       _subscribeToEmoticonProgress();
     }
@@ -62,23 +65,23 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
     switch (result) {
       case Left(:final value):
-        emit(SettingsLoaded(alertMessage: "Error exporting: ${value.message}"));
+        emit(SettingsLoaded(alertMessage: _l10n.error_exporting + '${value.message}'));
       case Right():
-        emit(SettingsLoaded(snackBarMessage: "Export successful"));
+        emit(SettingsLoaded(snackBarMessage: _l10n.export_successful));
     }
   }
 
   Future<void> importData() async {
-    emit(SettingsLoading(loadingMessage: "Importing..."));
+    emit(SettingsLoading(loadingMessage: _l10n.importing));
     _subscribeToEmoticonProgress();
     _subscribeToEmotipicsProgress();
     _subscribeToFileExtractionProgress();
     final result = await settingsRepository.importFromFile();
     switch (result) {
       case Left(:final value):
-        emit(SettingsLoaded(alertMessage: "Error importing: ${value.message}"));
+        emit(SettingsLoaded(alertMessage: _l10n.error_importing + '${value.message}'));
       case Right():
-        emit(SettingsLoaded(snackBarMessage: "Import successful"));
+        emit(SettingsLoaded(snackBarMessage: _l10n.import_successful));
     }
   }
 
