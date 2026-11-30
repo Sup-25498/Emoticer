@@ -22,7 +22,8 @@ class SettingsCubit extends Cubit<SettingsState> {
     required this.imageRepository,
     required this.globalProgressPipe,
     required AppLocalizations l10n,
-  }) : super(SettingsInitial()) {
+  }) : _l10n = l10n,
+        super(SettingsInitial()) {
     emit(SettingsLoading());
     emit(SettingsLoaded());
   }
