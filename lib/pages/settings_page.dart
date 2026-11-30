@@ -23,6 +23,7 @@ class SettingsPage extends StatelessWidget {
         settingsRepository: sl(),
         imageRepository: sl(),
         globalProgressPipe: sl(),
+        l10n: AppLocalizations.of(context)!,
       ),
       child: BlocBuilder<GlobalSettingsCubit, GlobalSettingsState>(
         builder: (context, globalSettingstate) {
