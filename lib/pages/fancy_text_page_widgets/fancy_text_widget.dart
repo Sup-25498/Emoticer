@@ -66,6 +66,24 @@ class _FancyTextWidgetState extends State<FancyTextWidget> {
       readOnly: true,
     );
   }
-String _fancyStyle(String key, AppLocalizations l10n) =>
-  l10n.lookupAppString(key) ?? key;
+  String _fancyStyle(String key, AppLocalizations l10n) {
+    return switch (key) {
+      'fancyText_Uppercase' => l10n.fancyText_Uppercase,
+      'fancyText_Lowercase' => l10n.fancyText_Lowercase,
+      'fancyText_Alternativecase' => l10n.fancyText_Alternativecase,
+      'fancyText_Strikethrough' => l10n.fancyText_Strikethrough,
+      'fancyText_UpsideDown' => l10n.fancyText_UpsideDown,
+      'fancyText_Cursed' => l10n.fancyText_Cursed,
+      'fancyText_Superscript' => l10n.fancyText_Superscript,
+      'fancyText_SmallCaps' => l10n.fancyText_SmallCaps,
+      'fancyText_Monospace' => l10n.fancyText_Monospace,
+      'fancyText_Vaporwave' => l10n.fancyText_Vaporwave,
+      'fancyText_Cursive' => l10n.fancyText_Cursive,
+      'fancyText_OutlinedCircle' => l10n.fancyText_OutlinedCircle,
+      'fancyText_FilledCircle' => l10n.fancyText_FilledCircle,
+      'fancyText_BlackboardBold' => l10n.fancyText_BlackboardBold,
+      'fancyText_Squared' => l10n.fancyText_Squared,
+      _ => key,
+    };
+  }
 }
