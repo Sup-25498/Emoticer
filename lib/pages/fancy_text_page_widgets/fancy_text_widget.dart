@@ -57,7 +57,7 @@ class _FancyTextWidgetState extends State<FancyTextWidget> {
             Icons.copy,
           ),
         ),
-        labelText: widget.fancyTextTransformer.textTransformerName,
+        labelText: _fancyStyle(widget.fancyTextTransformer.textTransformerName, l10n),
         border: OutlineInputBorder(),
       ),
       style: Theme.of(context).textTheme.labelMedium?.copyWith(
@@ -66,4 +66,6 @@ class _FancyTextWidgetState extends State<FancyTextWidget> {
       readOnly: true,
     );
   }
+String _fancyStyle(String key, AppLocalizations l10n) =>
+  l10n.lookupAppString(key) ?? key;
 }
