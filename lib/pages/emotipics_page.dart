@@ -64,6 +64,7 @@ class _EmotipicsPageState extends State<EmotipicsPage> {
                 BlocProvider(
                   create: (context) => EmotipicsListingCubit(
                     imageRepository: sl(),
+                    l10n: AppLocalizations.of(context)!,
                   ),
                 ),
                 BlocProvider(
