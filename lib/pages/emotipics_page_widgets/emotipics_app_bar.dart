@@ -84,7 +84,7 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                         onTap: () async {
                           await context
                               .read<EmotipicsDataEditorCubit>()
-                              .refreshImages();
+                              .refreshImages(l10n: AppLocalizations.of(context)!,);
                           if (context.mounted) {
                             await context
                                 .read<EmotipicsListingCubit>()
