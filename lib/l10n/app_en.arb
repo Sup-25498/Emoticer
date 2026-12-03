@@ -153,6 +153,10 @@
   "importing": "Importing...",
   "error_importing": "Error importing: ",
   "import_successful": "Import successful",
+  "@@status_entities": "Entites Status (e.g. Error Importing: ...)",
+  "status_pickingCancelled": "File picking cancelled",
+  "status_unableReading": "Unable to read file",
+  "status_wrong": "Wrong file.",
 
   "manage_data": "Manage data",
 
