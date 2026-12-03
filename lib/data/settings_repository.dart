@@ -39,6 +39,7 @@ class SettingsRepository {
       }
       if (imageSource is ImageSourceSQLiteAndFS) {
         await (imageSource as ImageSourceSQLiteAndFS).importFromDb(
+          l10n: l10n,
           importReader: importBundle.importReader,
           importDb: importBundle.db,
         );
@@ -82,6 +83,7 @@ class SettingsRepository {
           emoticonsSource is EmoticonsSqliteSource) {
         await (emoticonsSource as EmoticonsSqliteSource).exportToDb(
           exportDb: exportBundle.db,
+          l10n: l10n,
         );
         getLogger().config("Finished emoticons");
       }
@@ -89,6 +91,7 @@ class SettingsRepository {
           imageSource is ImageSourceSQLiteAndFS) {
         await (imageSource as ImageSourceSQLiteAndFS).exportToDb(
           exportDb: exportBundle.db,
+          l10n: l10n,
           exportWriter: exportBundle.exportWriter,
         );
         getLogger().config("Finished emotipics");
