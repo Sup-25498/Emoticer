@@ -1,4 +1,5 @@
 import 'package:emotic/core/app_update_ops.dart';
+import 'package:emotic/core/entities/status_entities.dart';
 import 'package:emotic/core/export_config.dart';
 import 'package:emotic/core/global_progress_pipe.dart';
 import 'package:emotic/data/emoticons_repository.dart';
