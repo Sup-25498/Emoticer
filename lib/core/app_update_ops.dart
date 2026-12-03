@@ -12,6 +12,7 @@ import 'package:path/path.dart' as p;
 
 Future<void> loadEmoticonsFromSourceDB({
   SemVer? filterVersion,
+  required AppLocalizations l10n,
 }) async {
   final EmoticonsSource emoticonsSource = sl();
   final EmoticAppDataDirectory emoticAppDataDirectory = sl();
@@ -37,7 +38,7 @@ Future<void> loadEmoticonsFromSourceDB({
 Future<void> performAppUpdateOperations({
   required SemVer? lastUsedVersion,
   required SemVer currentRunningVersion,
-  required AppLocalizationsupdate
+  required AppLocalizations l10n,
 }) async {
   getLogger().config(
       "Performing app update operations from $lastUsedVersion to $currentRunningVersion");
