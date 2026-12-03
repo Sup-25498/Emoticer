@@ -99,6 +99,7 @@ Future<void> initSetup() async {
     SettingsSourceImpl(
       emoticAppDataDirectory: sl(),
       globalProgressPipe: sl(),
+      l10n: l10n,
     ),
   );
 
