@@ -19,6 +19,7 @@ class SettingsRepository {
     required this.emoticonsSource,
     required this.imageSource,
     required this.globalsettingsSource,
+    required AppLocalizations l10n,
   });
 
   Future<Either<Failure, Success>> importFromFile({
@@ -69,6 +70,7 @@ class SettingsRepository {
 
   Future<Either<Failure, Success>> exportToFile({
     required ExportConfig exportConfig,
+    required AppLocalizations l10n,
   }) async {
     try {
       final exportBundle = await settingsSource.exportToFile();
