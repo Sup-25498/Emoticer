@@ -32,6 +32,7 @@ class SettingsRepository {
       if (emoticonsSource is EmoticonsSqliteSource) {
         await (emoticonsSource as EmoticonsSqliteSource).importFromDb(
           importDb: importBundle.db,
+          l10n: l10n,
           importStrategy: ImportStrategy.merge,
           dbVersion: dbVersion,
         );
