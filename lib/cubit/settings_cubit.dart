@@ -39,6 +39,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     emit(SettingsLoading(loadingMessage: _l10n.restoring_emoticons));
     await loadEmoticonsFromSourceDB(
       filterVersion: null, // Force load all emoticons
+      l10n: _l10n,
     );
     emit(SettingsLoaded(
       snackBarMessage: _l10n.restored_all_emoticons,
@@ -64,6 +65,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     }
     final result = await settingsRepository.exportToFile(
       exportConfig: exportConfig,
+      l10n: _l10n,
     );
     switch (result) {
       case Left(:final value):
