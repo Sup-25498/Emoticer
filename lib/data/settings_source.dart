@@ -9,6 +9,7 @@ import 'package:emotic/core/logging.dart';
 import 'package:emotic/core/entities/status_entities.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:emotic/core/helper_functions.dart' as hf;
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:path/path.dart' as p;
 
 final class ImportBundle {
@@ -34,7 +35,9 @@ final class ExportBundle {
 }
 
 abstract class SettingsSource {
-  Future<ImportBundle> importFromFile();
+  Future<ImportBundle> importFromFile({
+    required AppLocalizations l10n,
+  });
   Future<ExportBundle> exportToFile();
 }
 
@@ -46,7 +49,9 @@ class SettingsSourceImpl implements SettingsSource {
     required this.globalProgressPipe,
   });
   @override
-  Future<ImportBundle> importFromFile() async {
+  Future<ImportBundle> importFromFile({
+    required AppLocalizations l10n,
+  }) async {
     final importFile = await hf.pickImportFile();
     if (importFile == null) {
       throw NoImportFilePickedException();
@@ -61,6 +66,7 @@ class SettingsSourceImpl implements SettingsSource {
           (event) => event.toList(),
         ),
         emoticAppDataDirectory: emoticAppDataDirectory,
+        l10n: l10n,
         globalProgressPipe: globalProgressPipe,
       );
       final dbPath = await tarImportReader.getDatabasePath();
