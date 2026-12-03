@@ -66,7 +66,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
     switch (result) {
       case Left(:final value):
-        emit(SettingsLoaded(alertMessage: _l10n.error_exporting + '${value.message}'));
+        emit(SettingsLoaded(alertMessage: _l10n.error_exporting + localizedFailureMessage(value, _l10n)));
       case Right():
         emit(SettingsLoaded(snackBarMessage: _l10n.export_successful));
     }
@@ -82,7 +82,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
     switch (result) {
       case Left(:final value):
-        emit(SettingsLoaded(alertMessage: _l10n.error_importing + '${value.message}'));
+        emit(SettingsLoaded(alertMessage: _l10n.error_importing + localizedFailureMessage(value, _l10n)));
       case Right():
         emit(SettingsLoaded(snackBarMessage: _l10n.import_successful));
     }
