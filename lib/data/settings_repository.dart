@@ -19,7 +19,6 @@ class SettingsRepository {
     required this.emoticonsSource,
     required this.imageSource,
     required this.globalsettingsSource,
-    required AppLocalizations l10n,
   });
 
   Future<Either<Failure, Success>> importFromFile({
