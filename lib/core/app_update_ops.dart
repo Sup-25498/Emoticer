@@ -3,6 +3,7 @@ import 'package:emotic/core/helper_functions.dart';
 import 'package:emotic/core/logging.dart';
 import 'package:emotic/core/entities/semver.dart';
 import 'package:emotic/data/emoticons_source.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'init_setup.dart';
@@ -36,6 +37,7 @@ Future<void> loadEmoticonsFromSourceDB({
 Future<void> performAppUpdateOperations({
   required SemVer? lastUsedVersion,
   required SemVer currentRunningVersion,
+  required AppLocalizationsupdate
 }) async {
   getLogger().config(
       "Performing app update operations from $lastUsedVersion to $currentRunningVersion");
@@ -52,5 +54,6 @@ Future<void> performAppUpdateOperations({
     filterVersion: (lastUsedVersion == null)
         ? null // Load everything if it's a new user
         : version, // Only load the new emoticons if app update
+    l10n: l10n,
   );
 }
