@@ -19,6 +19,7 @@ class AppUpdateProcessPage extends StatelessWidget {
         await performAppUpdateOperations(
           lastUsedVersion: settings.lastUsedVersion,
           currentRunningVersion: version,
+          l10n: AppLocalizations.of(context)!,
         );
 
         if (context.mounted) {
