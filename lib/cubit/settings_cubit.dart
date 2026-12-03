@@ -77,7 +77,9 @@ class SettingsCubit extends Cubit<SettingsState> {
     _subscribeToEmoticonProgress();
     _subscribeToEmotipicsProgress();
     _subscribeToFileExtractionProgress();
-    final result = await settingsRepository.importFromFile();
+    final result = await settingsRepository.importFromFile(
+      l10n: _l10n,
+    );
     switch (result) {
       case Left(:final value):
         emit(SettingsLoaded(alertMessage: _l10n.error_importing + '${value.message}'));
