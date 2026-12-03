@@ -23,6 +23,7 @@ Future<void> loadEmoticonsFromSourceDB({
   if (emoticonsSource is EmoticonsSqliteSource) {
     await emoticonsSource.importFromDb(
       importDb: sourceDb,
+      l10n: l10n,
       importStrategy: ImportStrategy.merge,
       filterVersion: filterVersion,
       dbVersion: dbVersion,
