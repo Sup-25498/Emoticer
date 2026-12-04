@@ -15,14 +15,6 @@ on:
         description: PR Number — Choose "pull" if you, than enter a valid pr number *only* (e.g. 1, 2, 3...)
         required: false
         type: number
-      caches_mode:
-        description: Debuild Caches — Limit write cache access
-        required: true
-        type: choice
-        options:
-          - "Yes"
-          - "Default (No)"
-        default: "Default (No)"
       apk_only:
         description: Release Only — Limit build types to release only
         required: true
@@ -35,7 +27,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    cache-mode: ${{ inputs.caches_mode == 'Yes' && 'read' || 'write' }}
     permissions:
       contents: read
       pull-requests: read
@@ -92,15 +83,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
 
       - name: Setup Flutter
         id: flutter_setup
         uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.41.9"
-          cache: true
-          pub-cache: true
 
       - name: Install dependencies
         id: dep
@@ -161,7 +149,6 @@ jobs:
           PROFILE: ${{ steps.profile.outcome }}
           DEBUG: ${{ steps.debug.outcome }}
           APK_ONLY: ${{ inputs.apk_only }}
-          CACHES_MODE: ${{ inputs.caches_mode }}
           TARGET: ${{ inputs.target }}
           PR_NUMBER: ${{ inputs.pr_number }}
           PR_LOOKUP: ${{ steps.pr.outcome }}
@@ -269,7 +256,6 @@ jobs:
             if [[ "$TARGET" == "pull" ]]; then
               echo "<tr><td><strong>Request Number</strong></td><td><code>$PR_NUMBER</code></td></tr>"
             fi
-            echo "<tr><td><strong>Debuild/Dewrite Cache</strong></td><td><code>$CACHES_MODE</code></td></tr>"
             echo "<tr><td><strong>Build Release Only</strong></td><td><code>$APK_ONLY</code></td></tr>"
             echo "</tbody></table>"
           } >> "$GITHUB_STEP_SUMMARY"
