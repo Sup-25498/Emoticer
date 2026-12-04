@@ -170,8 +170,8 @@
   "import": "Import",
   "import_warning": "Import warning",
   "import_warning_content_a": "This allows importing .sqlite and",
-  "import_warning_content_b": " .tar.gz files. Only import .tar.gz",
-  "import_warning_content_c": " files from trusted sources.\n( ⚆ _ ⚆ )",
+  "import_warning_content_b": ".tar.gz files. Only import .tar.gz",
+  "import_warning_content_c": "files from trusted sources.\n( ⚆ _ ⚆ )",
 
   "export": "Export",
   "export_options": "Export options",
