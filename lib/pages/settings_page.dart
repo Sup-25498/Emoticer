@@ -120,7 +120,7 @@ class SettingsPage extends StatelessWidget {
                                         l10n.import_warning_content_a,
                                         l10n.import_warning_content_b,
                                         l10n.import_warning_content_c,
-                                        ].join('\n\n'),
+                                        ].join(),
                                     onPressed: () async {
                                       if (context.mounted) {
                                         await context
