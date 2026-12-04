@@ -1,0 +1,273 @@
+name: App Checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Type — Which & Where to run checks
+        required: true
+        type: choice
+        options:
+          - branch
+          - pull
+        default: branch
+      pr_number:
+        description: PR Number — Choose "pull" if you, than enter a valid pr number *only* (e.g. 1, 2, 3...)
+        required: false
+        type: number
+      apk_only:
+        description: Release Only — Limit build types to release only
+        required: true
+        type: choice
+        options:
+          - "true"
+          - "false"
+        default: "false"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Find out PR
+        id: pr
+        if: ${{ inputs.target == 'pull' }}
+        uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+        with:
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            if (!Number.isInteger(number) || number < 1) {
+              throw new Error("Empty pull request number; Enter valid number of PR to work");
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: number,
+            });
+
+            if (pr.state !== "open") {
+              core.warning(`Pull request #${number} isn't open.`);
+            }
+
+            if (!pr.head.repo) {
+              throw new Error("PR source repository unavailable..");
+            }
+            core.setOutput("repo", pr.head.repo.full_name);
+            core.setOutput("sha", pr.head.sha);
+            core.setOutput("state", pr.state);
+
+      - name: Check out PR
+        if: ${{ inputs.target == 'pull' }}
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.pr.outputs.repo }}
+          ref: ${{ steps.pr.outputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Check out Code
+        if: ${{ inputs.target == 'branch' }}
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Java
+        id: java_setup
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter
+        id: flutter_setup
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.41.9"
+
+      - name: Install dependencies
+        id: dep
+        run: flutter pub get
+
+      - name: Generate localizations/translations
+        id: l10n
+        run: flutter gen-l10n
+        continue-on-error: true
+
+      - name: Formatting checks
+        id: format
+        run: |
+          set -o pipefail
+          dart format --output=none --set-exit-if-changed lib test 2>&1 | tee format.log
+        continue-on-error: true
+
+      - name: Analyzing
+        id: analyze
+        run: |
+          set -o pipefail 
+          flutter analyze --no-fatal-warnings --no-fatal-infos 2>&1 | tee analyze.log
+        continue-on-error: true
+
+      - name: Testing
+        id: test
+        run: flutter test
+        continue-on-error: true
+
+      - name: Build APK
+        id: build
+        run: flutter build apk --release --flavor=fdroid
+        continue-on-error: true
+
+      - name: Build Profile APK
+        if: ${{ inputs.apk_only == 'false' }}
+        id: profile
+        run: flutter build apk --profile --flavor=fdroid
+        continue-on-error: true
+
+      - name: Build Debug APK
+        if: ${{ inputs.apk_only == 'false' }}
+        id: debug
+        run: flutter build apk --debug --flavor=fdroid
+        continue-on-error: true
+
+      - name: Result preview
+        if: always()
+        env:
+          JAVA: ${{ steps.java_setup.outcome }}
+          FLUTTER: ${{ steps.flutter_setup.outcome }}
+          DEP: ${{ steps.dep.outcome }}
+          L10N: ${{ steps.l10n.outcome }}
+          FORMAT: ${{ steps.format.outcome }}
+          ANALYZE: ${{ steps.analyze.outcome }}
+          TEST: ${{ steps.test.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          PROFILE: ${{ steps.profile.outcome }}
+          DEBUG: ${{ steps.debug.outcome }}
+          APK_ONLY: ${{ inputs.apk_only }}
+          TARGET: ${{ inputs.target }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          PR_LOOKUP: ${{ steps.pr.outcome }}
+          PR_STATE: ${{ steps.pr.outputs.state }}
+          BRANCH: ${{ github.ref_name }}
+          CANCELLED: ${{ job.status == 'cancelled' }}
+        run: |
+          result() {
+            case "$1" in
+              success) echo "✅ Passed" ;;
+              failure) echo "⛔ Failed" ;;
+              skipped) echo "🔘 *Skipped*" ;;
+              cancelled) echo "⏹️ *Cancelled here*" ;;
+              *) echo "— *Unknown*" ;;
+            esac
+          }
+
+          FORMAT_SUMMARY=""
+          if [[ "$FORMAT" == "success" || "$FORMAT" == "failure" ]]; then
+            FORMAT_CHANGED=0
+            if [[ -f format.log ]]; then
+              FORMAT_CHANGED=$(grep -c '^Changed ' format.log || true)
+            fi
+ 
+            if (( FORMAT_CHANGED > 0 )); then
+              FORMAT_SUMMARY="⚠️ $FORMAT_CHANGED Unformatted"
+            elif [[ "$FORMAT" == "success" ]]; then
+              FORMAT_SUMMARY="✅ Formatted"
+            else
+              FORMAT_SUMMARY="❓ See “Formatting checks” logs"
+            fi
+          fi
+
+          ERRORS=0
+          WARNINGS=0
+          INFOS=0
+
+          if [[ -f analyze.log ]]; then
+            ERRORS=$(grep -cE '^[[:space:]]*error •' analyze.log || true)
+            WARNINGS=$(grep -cE '^[[:space:]]*warning •' analyze.log || true)
+            INFOS=$(grep -cE '^[[:space:]]*info •' analyze.log || true)
+          fi
+
+          ANALYZE_SUMMARY=""
+          if [[ "$ANALYZE" == "success" || "$ANALYZE" == "failure" ]]; then
+            if (( ERRORS > 0 )); then ANALYZE_SUMMARY+="🚫 $ERRORS Errors, "; fi
+            if (( WARNINGS > 0 )); then ANALYZE_SUMMARY+="⚠️ $WARNINGS Warnings, "; fi
+            if (( INFOS > 0 )); then ANALYZE_SUMMARY+="ℹ️ $INFOS Infos, "; fi
+            ANALYZE_SUMMARY=${ANALYZE_SUMMARY%, }
+            if [[ -z "$ANALYZE_SUMMARY" ]]; then
+              if [[ "$ANALYZE" == "success" ]]; then
+                ANALYZE_SUMMARY="✅ No issues found"
+              else
+                ANALYZE_SUMMARY="❓ See “Analyzing” logs"
+              fi
+            fi
+          fi
+
+          {
+            echo "# ❇️ Check Status"
+            echo ""
+            if [[ "$TARGET" == "pull" ]]; then
+              if [[ "$PR_LOOKUP" == "success" ]]; then
+              echo "> ↪️ Check has run on Pull: #${PR_NUMBER}"
+              fi
+              if [[ "$PR_LOOKUP" != "success" ]]; then
+              echo "> ❗ Check has run on #${PR_NUMBER} with errors"
+              fi
+            fi
+            if [[ "$TARGET" == "branch" ]]; then
+              echo "> ↪️ Check has run on Branch: ${BRANCH}"
+            fi
+            if [[ "$TARGET" == "pull" ]]; then
+              if [[ "$PR_LOOKUP" == "success" && "$PR_STATE" != "open" ]]; then
+                echo "> ❎ PR wasn't open (state: ${PR_STATE})"
+              fi
+            fi
+            if [[ "$CANCELLED" == "true" ]]; then
+              echo "> ⏹️ Workflow Cancelled"
+            fi
+            echo ""
+            echo "| Step/Check | Result |"
+            echo "|---|---|"
+            echo "| **Java Setup** | $(result "$JAVA") |"
+            echo "| **Flutter Setup** | $(result "$FLUTTER") |"
+            echo "| **Dependencies** | $(result "$DEP") |"
+            echo "| **Translations** | $(result "$L10N") |"
+            echo "### Flutter Checks"
+            echo "| Step/Check | Result |"
+            echo "|---|---|"
+            echo "| **Formatting** | $(result "$FORMAT")${FORMAT_SUMMARY:+: $FORMAT_SUMMARY} |"
+            echo "| **Analysis** | $(result "$ANALYZE")${ANALYZE_SUMMARY:+: $ANALYZE_SUMMARY} |"
+            echo "| **Tests** | $(result "$TEST") |"
+            echo "### Build APK"
+            echo "• **Release**: $(result "$BUILD")"
+            echo "• **Profile**: $(result "$PROFILE")"
+            echo "• **Debug**: $(result "$DEBUG")"
+            echo ""
+            echo "## ℹ️ Workflow configs"
+            echo "<table><tbody>"
+            echo "<tr><td><strong>Target Type</strong></td><td><code>$TARGET</code></td></tr>"
+            if [[ "$TARGET" == "branch" ]]; then
+              echo "<tr><td><strong>Branch Name</strong></td><td><code>$BRANCH</code></td></tr>"
+            fi
+            if [[ "$TARGET" == "pull" ]]; then
+              echo "<tr><td><strong>Request Number</strong></td><td><code>$PR_NUMBER</code></td></tr>"
+            fi
+            echo "<tr><td><strong>Build Release Only</strong></td><td><code>$APK_ONLY</code></td></tr>"
+            echo "</tbody></table>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          for check in "$JAVA" "$FLUTTER" "$DEP" "$L10N" "$FORMAT" "$ANALYZE" "$TEST" "$BUILD"
+          do
+            if [[ "$check" != "success" ]]; then exit 1; fi
+          done
+
+          if [[ "$APK_ONLY" == "false" ]]; then
+            for check in "$PROFILE" "$DEBUG"
+            do
+              if [[ "$check" != "success" ]]; then exit 1; fi
+            done
+          fi

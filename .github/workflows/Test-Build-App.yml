@@ -1,0 +1,61 @@
+name: App Build Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: Build Type
+        required: true
+        type: choice
+        default: Profilable
+        options:
+          - Profilable
+          - Debug
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out Code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.41.9"
+          cache: true
+          pub-cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations/translations
+        run: flutter gen-l10n
+
+      - name: Analyzing
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
+
+      - name: Build Profile APK
+        if: ${{ inputs.build_type == 'Profilable' }}
+        run: flutter build apk --profile --flavor=fdroid --split-per-abi
+
+      - name: Build Debug APK
+        if: ${{ inputs.build_type == 'Debug' }}
+        run: flutter build apk --debug --flavor=fdroid --split-per-abi
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-apk
+          path: build/app/outputs/flutter-apk/*.apk
+          if-no-files-found: error
