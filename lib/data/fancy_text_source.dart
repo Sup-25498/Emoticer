@@ -11,6 +11,7 @@ class FancyTextSourceHardcoded extends FancyTextSource {
     return _hardcodedTransforms;
   }
 }
+//To Make Any KeyName Here Name (lib/pages/fancy_text_page_widgets/fancy_text_widget.dart) :)
 
 class _UppercaseTransform extends FancyTextTransform {
   @override
