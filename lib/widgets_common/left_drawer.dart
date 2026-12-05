@@ -24,6 +24,7 @@ class _LeftDrawerState extends State<LeftDrawer> {
             ),
           ),
           ListTile(
+            leading: const SizedBox(width: 24, height: 24, child: Center(child: RotatedBox(quarterTurns: 1, child: Text(':D', style: TextStyle(fontSize: 20))))),
             title: Text(l10n.emoticons),
             onTap: () {
               Navigator.of(context).pop();
@@ -31,6 +32,7 @@ class _LeftDrawerState extends State<LeftDrawer> {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.collections),
             title: Text(l10n.emotipics),
             onTap: () {
               Navigator.of(context).pop();
@@ -38,6 +40,7 @@ class _LeftDrawerState extends State<LeftDrawer> {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.text_fields),
             title: Text(l10n.fancy_text),
             onTap: () {
               Navigator.of(context).pop();
@@ -45,6 +48,7 @@ class _LeftDrawerState extends State<LeftDrawer> {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.settings),
             title: Text(l10n.settings),
             onTap: () {
               Navigator.of(context).pop();
@@ -52,6 +56,7 @@ class _LeftDrawerState extends State<LeftDrawer> {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.info_outline),
             title: Text(l10n.about),
             onTap: () {
               Navigator.of(context).pop();
