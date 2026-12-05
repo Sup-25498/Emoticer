@@ -136,6 +136,7 @@ class GlobalSettingsSourceSQLite implements GlobalSettingsSource {
               currentSettings.emotipicsColumnCount,
           fancyTextSize:
               importSettings.fancyTextSize ?? currentSettings.fancyTextSize,
+          useRtl: importSettings.useRtl,
         ),
       );
     }
@@ -220,6 +221,10 @@ FROM
           settingsKV[_SQLNames.settingsKeyEmotipicsColCount] ?? "");
       final fancyTextSize =
           int.tryParse(settingsKV[_SQLNames.settingsKeyFancyTextSize] ?? "");
+      final useRtl = bool.tryParse(
+            settingsKV[_SQLNames.settingsKeyUseRtl] ?? "",
+          ) ??
+          false;
       final globalSettings = GlobalSettings(
         isFirstTime: isFirstTime ?? true,
         lastUsedVersion: lastUsedVersion,
@@ -227,6 +232,7 @@ FROM
         emoticonsTextSize: emoticonsTextSize,
         emotipicsColumnCount: emotipicsColCount,
         fancyTextSize: fancyTextSize,
+        useRtl: useRtl,
       );
       getLogger().fine("Got $globalSettings");
       return globalSettings;
@@ -250,6 +256,7 @@ FROM
       _SQLNames.settingsKeyEmotipicsColCount:
           newSettings.emotipicsColumnCount.toString(),
       _SQLNames.settingsKeyFancyTextSize: newSettings.fancyTextSize.toString(),
+      _SQLNames.settingsKeyUseRtl: newSettings.useRtl.toString(),
     };
     await db.execute("""
 DELETE FROM ${_SQLNames.settingsTableName}
@@ -439,4 +446,5 @@ abstract final class _SQLNames {
   static const settingsKeyEmoticonTextSize = "emoticons_text_size";
   static const settingsKeyEmotipicsColCount = "emotipics_col_count";
   static const settingsKeyFancyTextSize = "fancy_text_size";
+  static const settingsKeyUseRtl = "use_rtl";
 }
