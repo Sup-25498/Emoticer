@@ -18,7 +18,7 @@
 
   "added": "تمت إضافة",
   "removed_b1": " وإزالة ",
-  "images_b2": " صور\u2066.\u2069",
+  "images_b2": " صور.",
 
   "emoticons1": "رموز تعبيرية نصية",
   "tags1": "وسوم",
@@ -143,20 +143,20 @@
 
   "error": "خطأ",
   "@@settingsMessages": "Messages Of Settings",
-  "restoring_emoticons": "جارٍ استعادة الرموز التعبيرية النصية\u2066...\u2069",
+  "restoring_emoticons": "جارٍ استعادة الرموز التعبيرية النصية...",
   "restored_all_emoticons": "تمت استعادة كل الرموز التعبيرية النصية",
-  "clearing_all_data": "جارٍ مسح جميع البيانات\u2066...\u2069",
+  "clearing_all_data": "جارٍ مسح جميع البيانات...",
   "cleared_data": "تم مسح البيانات",
-  "exporting": "جارٍ التصدير\u2066...\u2069",
+  "exporting": "جارٍ التصدير...",
   "error_exporting": "خطأ أثناء التصدير: ",
   "export_successful": "تم التصدير بنجاح",
-  "importing": "جارٍ الاستيراد\u2066...\u2069",
+  "importing": "جارٍ الاستيراد...",
   "error_importing": "خطأ أثناء الاستيراد: ",
   "import_successful": "تم الاستيراد بنجاح",
   "@@status_entities": "Entites Status (e.g. Error Importing: ...)",
   "status_pickingCancelled": "تم إلغاء اختيار الملف",
   "status_unableReading": "تعذّر قراءة الملف",
-  "status_wrong": "ملف غير صحيح\u2066.\u2069",
+  "status_wrong": "ملف غير صحيح.",
 
   "manage_data": "إدارة البيانات",
 
@@ -175,7 +175,7 @@
 
   "export": "تصدير",
   "export_options": "خيارات التصدير",
-  "export_emoticons": "تصدير كل الرموز التعبيرية",
+  "export_emoticons": "تصدير كل الرموز التعبيرية النصية",
   "export_emotipics": "تصدير كل الصور التعبيرية",
   "export_settings": "تصدير الإعدادات",
 
@@ -190,7 +190,7 @@
   "dark": "داكن",
   "black": "أسود",
 
-  "emoticon_text_size": "حجم نص الرموز التعبيرية",
+  "emoticon_text_size": "حجم نص الرموز التعبيرية النصية",
   "emotipics_column_count": "عدد أعمدة الصور التعبيرية",
   "fancy_text_size": "حجم النص المزخرف",
   "default_owo": "الافتراضي",
