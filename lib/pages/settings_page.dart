@@ -311,6 +311,17 @@ class SettingsPage extends StatelessWidget {
                                       );
                                 },
                               ),
+                              SwitchListTile(
+                                title: Text(l10n.use_english),
+                                value: settings.useEnglish,
+                                onChanged: (useEnglish) async {
+                                await context
+                                    .read<GlobalSettingsCubit>()
+                                    .saveSettings(
+                                      settings.copyWith(useEnglish: useEnglish),
+                                      );
+                                },
+                              ),
                             ],
                           ),
                         ),
