@@ -25,16 +25,25 @@ class EmoticApp extends StatelessWidget {
       ),
       child: BlocBuilder<GlobalSettingsCubit, GlobalSettingsState>(
         builder: (context, state) {
+          final settings = switch (state) {
+            GlobalSettingsLoaded(:final settings) => settings,
+            _ => null,
+          };
+          final useEnglish = settings?.useEnglish ?? false;
+          final useRtl = settings?.useRtl ?? false;
+
           return DynamicColorBuilder(
             builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
               return MaterialApp.router(
                 debugShowCheckedModeBanner: false,
                 title: 'Emotic',
+  // For Optional English Usage
+                locale: useEnglish ? const Locale('en') : null,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
-  // For Change from [Right-To-Left] to [Left-To-Right]; there's some breaks with rtl for now..
+  // Option to change from [Left-To-Right] to [Right-To-Left]; there's some breaks with rtl for now..
                 builder: (context, child) => Directionality(
-                  textDirection: TextDirection.ltr,
+                  textDirection: useRtl ? TextDirection.rtl : TextDirection.ltr,
                   child: child ?? const SizedBox.shrink(),
                 ),
                 localeResolutionCallback: (deviceLocale, supportedLocales) {

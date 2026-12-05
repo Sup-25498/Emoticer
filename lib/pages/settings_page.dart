@@ -300,6 +300,28 @@ class SettingsPage extends StatelessWidget {
                                   ).toList(),
                                 ),
                               ),
+                              SwitchListTile(
+                                title: Text(l10n.rtl_mode),
+                                value: settings.useRtl,
+                                onChanged: (useRtl) async {
+                                  await context
+                                      .read<GlobalSettingsCubit>()
+                                      .saveSettings(
+                                        settings.copyWith(useRtl: useRtl),
+                                      );
+                                },
+                              ),
+                              SwitchListTile(
+                                title: Text(l10n.use_english),
+                                value: settings.useEnglish,
+                                onChanged: (useEnglish) async {
+                                await context
+                                    .read<GlobalSettingsCubit>()
+                                    .saveSettings(
+                                      settings.copyWith(useEnglish: useEnglish),
+                                      );
+                                },
+                              ),
                             ],
                           ),
                         ),
