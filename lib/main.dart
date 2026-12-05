@@ -41,7 +41,7 @@ class EmoticApp extends StatelessWidget {
                 locale: useEnglish ? const Locale('en') : null,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
-  // Option to change from [Left-To-Right] to [Left-To-Right]; there's some breaks with rtl for now..
+  // Option to change from [Left-To-Right] to [Right-To-Left]; there's some breaks with rtl for now..
                 builder: (context, child) => Directionality(
                   textDirection: useRtl ? TextDirection.rtl : TextDirection.ltr,
                   child: child ?? const SizedBox.shrink(),
