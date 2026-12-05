@@ -6,6 +6,7 @@ import 'package:emotic/core/settings.dart';
 import 'package:emotic/data/emoticons_source.dart';
 import 'package:emotic/data/image_source.dart';
 import 'package:emotic/data/settings_source.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:fpdart/fpdart.dart';
 
 class SettingsRepository {
@@ -20,19 +21,25 @@ class SettingsRepository {
     required this.globalsettingsSource,
   });
 
-  Future<Either<Failure, Success>> importFromFile() async {
+  Future<Either<Failure, Success>> importFromFile({
+    required AppLocalizations l10n,
+  }) async {
     try {
-      final importBundle = await settingsSource.importFromFile();
+      final importBundle = await settingsSource.importFromFile(
+        l10n: l10n,
+      );
       final dbVersion = await getMetadataVersion(db: importBundle.db);
       if (emoticonsSource is EmoticonsSqliteSource) {
         await (emoticonsSource as EmoticonsSqliteSource).importFromDb(
           importDb: importBundle.db,
+          l10n: l10n,
           importStrategy: ImportStrategy.merge,
           dbVersion: dbVersion,
         );
       }
       if (imageSource is ImageSourceSQLiteAndFS) {
         await (imageSource as ImageSourceSQLiteAndFS).importFromDb(
+          l10n: l10n,
           importReader: importBundle.importReader,
           importDb: importBundle.db,
         );
@@ -62,6 +69,7 @@ class SettingsRepository {
 
   Future<Either<Failure, Success>> exportToFile({
     required ExportConfig exportConfig,
+    required AppLocalizations l10n,
   }) async {
     try {
       final exportBundle = await settingsSource.exportToFile();
@@ -76,6 +84,7 @@ class SettingsRepository {
           emoticonsSource is EmoticonsSqliteSource) {
         await (emoticonsSource as EmoticonsSqliteSource).exportToDb(
           exportDb: exportBundle.db,
+          l10n: l10n,
         );
         getLogger().config("Finished emoticons");
       }
@@ -83,6 +92,7 @@ class SettingsRepository {
           imageSource is ImageSourceSQLiteAndFS) {
         await (imageSource as ImageSourceSQLiteAndFS).exportToDb(
           exportDb: exportBundle.db,
+          l10n: l10n,
           exportWriter: exportBundle.exportWriter,
         );
         getLogger().config("Finished emotipics");

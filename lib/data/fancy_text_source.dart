@@ -11,10 +11,11 @@ class FancyTextSourceHardcoded extends FancyTextSource {
     return _hardcodedTransforms;
   }
 }
+//To Make Any KeyName Here Name (lib/pages/fancy_text_page_widgets/fancy_text_widget.dart) :)
 
 class _UppercaseTransform extends FancyTextTransform {
   @override
-  String get textTransformerName => "Uppercase";
+  String get textTransformerName => "fancyText_Uppercase";
   @override
   String getTransformedText({required String text}) {
     return text.toUpperCase();
@@ -23,7 +24,7 @@ class _UppercaseTransform extends FancyTextTransform {
 
 class _LowercaseTransform extends FancyTextTransform {
   @override
-  String get textTransformerName => "Lowercase";
+  String get textTransformerName => "fancyText_Lowercase";
   @override
   String getTransformedText({required String text}) {
     return text.toLowerCase();
@@ -32,7 +33,7 @@ class _LowercaseTransform extends FancyTextTransform {
 
 class _AlternativeCaseTransform extends FancyTextTransform {
   @override
-  String get textTransformerName => "Alternative case";
+  String get textTransformerName => "fancyText_Alternativecase";
   @override
   String getTransformedText({required String text}) {
     final outStringBuffer = StringBuffer();
@@ -49,7 +50,7 @@ class _AlternativeCaseTransform extends FancyTextTransform {
 
 class _StrikeThroughTransform extends FancyTextTransform {
   @override
-  String get textTransformerName => "Strikethrough";
+  String get textTransformerName => "fancyText_Strikethrough";
   @override
   String getTransformedText({required String text}) {
     final outStringBuffer = StringBuffer();
@@ -63,7 +64,7 @@ class _StrikeThroughTransform extends FancyTextTransform {
 
 class _UpsideDownTransform extends FancyTextTransform {
   @override
-  String get textTransformerName => "Upside down";
+  String get textTransformerName => "fancyText_UpsideDown";
   @override
   String getTransformedText({required String text}) {
     final tempTransform = SimpleMappingTextTranform(
@@ -84,7 +85,7 @@ class _UpsideDownTransform extends FancyTextTransform {
 
 class _CursedTransform extends FancyTextTransform {
   @override
-  String get textTransformerName => "Cursed Text";
+  String get textTransformerName => "fancyText_Cursed";
   @override
   String getTransformedText({required String text}) {
     final cursedLevel = 3;
@@ -109,19 +110,19 @@ final _symbols = r"""`~!@#$%^&*()-_+={}[]|\:;"'<>,.?/""";
 const _englishCharsAndNumbers = "$_lowerCaseEnglish$_upperCaseEnglish$_numbers";
 final _hardcodedTransforms = <FancyTextTransform>[
   SimpleMappingTextTranform(
-    textTransformerName: "Superscript/Tiny text",
+    textTransformerName: "fancyText_Superscript",
     fromText: "$_englishCharsAndNumbers.,",
     toText: "ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖ𐞥ʳˢᵗᵘᵛʷˣʸᶻ"
         "ᴬᴮꟲᴰᴱꟳᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾꟴᴿˢᵀᵁⱽᵂˣʸᶻ"
         "⁰¹²³⁴⁵⁶⁷⁸⁹·⸴",
   ),
   SimpleMappingTextTranform(
-    textTransformerName: "Small caps",
+    textTransformerName: "fancyText_SmallCaps",
     fromText: _lowerCaseEnglish,
     toText: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘQʀꜱᴛᴜᴠᴡxʏᴢ",
   ),
   SimpleMappingTextTranform(
-    textTransformerName: "Monospace",
+    textTransformerName: "fancyText_Monospace",
     fromText: _englishCharsAndNumbers,
     toText: "𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣"
         "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉"
@@ -131,7 +132,7 @@ final _hardcodedTransforms = <FancyTextTransform>[
   _UppercaseTransform(),
   _AlternativeCaseTransform(),
   SimpleMappingTextTranform(
-    textTransformerName: "Full width/Vaporwave",
+    textTransformerName: "fancyText_Vaporwave",
     fromText: "$_englishCharsAndNumbers$_symbols ",
     toText: "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ"
         "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ"
@@ -139,33 +140,33 @@ final _hardcodedTransforms = <FancyTextTransform>[
         "｀～！＠＃＄％＾＆＊（）－＿＋＝｛｝［］｜＼：；＂＇＜＞，．？／ ",
   ),
   SimpleMappingTextTranform(
-    textTransformerName: "Cursive",
+    textTransformerName: "fancyText_Cursive",
     fromText: "$_lowerCaseEnglish$_upperCaseEnglish",
     toText: "𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏"
         "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵",
   ),
   SimpleMappingTextTranform(
-    textTransformerName: "Outlined Circle",
+    textTransformerName: "fancyText_OutlinedCircle",
     fromText: _englishCharsAndNumbers,
     toText: "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ"
         "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ"
         "⓪①②③④⑤⑥⑦⑧⑨",
   ),
   SimpleMappingTextTranform(
-    textTransformerName: "Filled Circle",
+    textTransformerName: "fancyText_FilledCircle",
     fromText: _englishCharsAndNumbers,
     toText: "${'🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩' * 2}"
         "⓿❶❷❸❹❺❻❼❽❾",
   ),
   SimpleMappingTextTranform(
-    textTransformerName: "Blackboard bold",
+    textTransformerName: "fancyText_BlackboardBold",
     fromText: _englishCharsAndNumbers,
     toText: "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫"
         "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ"
         "𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡",
   ),
   SimpleMappingTextTranform(
-    textTransformerName: "Squared",
+    textTransformerName: "fancyText_Squared",
     fromText: "$_lowerCaseEnglish$_upperCaseEnglish",
     toText: "🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉" * 2,
   ),

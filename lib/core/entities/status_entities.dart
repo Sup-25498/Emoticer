@@ -1,3 +1,5 @@
+import 'package:emotic/l10n/app_localizations.dart';
+
 // Success
 sealed class Success {
   const Success();
@@ -68,3 +70,14 @@ class NoImportFilePickedException implements Exception {}
 class NoSaveFilePickedException implements Exception {}
 
 class UnrecognizedImportFileException implements Exception {}
+
+String localizedFailureMessage(
+  Failure value,
+  AppLocalizations l10n,
+) =>
+    switch (value) {
+      FilePickingCancelledFailure() => l10n.status_pickingCancelled,
+      CannotReadFileFailure() => l10n.status_unableReading,
+      UnrecognizedFileFailure() => l10n.status_wrong,
+      _ => value.message,
+    };

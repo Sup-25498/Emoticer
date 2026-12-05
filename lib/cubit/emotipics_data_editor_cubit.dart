@@ -4,6 +4,7 @@ import 'package:emotic/core/entities/image_data.dart';
 import 'package:emotic/core/logging.dart';
 import 'package:emotic/core/entities/status_entities.dart';
 import 'package:emotic/data/image_repository.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
@@ -36,7 +37,7 @@ class EmotipicsDataEditorCubit extends Cubit<EmotipicsDataEditorState> {
     }
   }
 
-  Future<void> refreshImages() async {
+  Future<void> refreshImages({required AppLocalizations l10n}) async {
     final result = await imageRepository.refreshImages();
     switch (result) {
       case Left():
@@ -44,8 +45,7 @@ class EmotipicsDataEditorCubit extends Cubit<EmotipicsDataEditorState> {
         break;
       case Right(:final value):
         await loadSavedImages(
-            snackBarMessage: "Added ${value.newImages} and removed"
-                " ${value.deletedImages} images.");
+            snackBarMessage: l10n.added + ' ' + '${value.newImages}' + l10n.removed_b1 + '${value.deletedImages}' + l10n.images_b2);
     }
   }
 

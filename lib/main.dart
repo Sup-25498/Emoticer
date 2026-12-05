@@ -32,6 +32,32 @@ class EmoticApp extends StatelessWidget {
                 title: 'Emotic',
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
+  // For Change from [Right-To-Left] to [Left-To-Right]; there's some breaks with rtl for now..
+                builder: (context, child) => Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: child ?? const SizedBox.shrink(),
+                ),
+                localeResolutionCallback: (deviceLocale, supportedLocales) {
+  if (deviceLocale == null) return supportedLocales.first;
+
+  // Fix that if country of lang .arb doesn't exist, The language doesn't fall back to non-specific country..
+  for (final supported in supportedLocales) {
+    if (supported.languageCode == deviceLocale.languageCode &&
+        supported.scriptCode == deviceLocale.scriptCode) {
+      return supported;
+    }
+  }
+
+  // Fall back to any supported locale with the same language. 
+  for (final supported in supportedLocales) {
+    if (supported.languageCode == deviceLocale.languageCode) {
+      return supported;
+    }
+  }
+
+  return supportedLocales.first;
+},
+
                 theme: getAppTheme(
                   colorScheme: lightDynamic,
                   brightness: Brightness.light,

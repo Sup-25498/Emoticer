@@ -1,0 +1,211 @@
+{
+
+  "settingUp_updating": "جارٍ تحديث الأشياء ● . ◉",
+
+  "@@popup_menu": "PopUp Menu",  
+  "add_emoticon": "إضافة رمز تعبيري نصّي",
+  "add_multiple": "إضافة متعددة",
+  "add_tag": "إضافة وسوم",
+  "zoom": "التكبير",
+  "edit_tag_link": "تعديل رابط وسم",
+  "reorder": "إعادة الترتيب",
+
+  "refresh": "إعادة تحديث",
+  "add_image": "إضافة صور",
+  "add_folder": "إضافة مجلد",
+  "hide_image": "إخفاء الصور",
+
+
+  "added": "تمت إضافة",
+  "removed_b1": " وإزالة ",
+  "images_b2": " صور.",
+
+  "emoticons1": "رموز تعبيرية نصية",
+  "tags1": "وسوم",
+
+
+  "tags": "الوسوم",
+  "@tags": { "description": "btw Tags uses on both emoticon & emotipic sheet editor" },
+  
+
+  "add_new_tags": "إضافة وسوم جديدة",
+  "add_new_emoticons": "إضافة رموز تعبيرية نصية",
+
+  "add_hint": "اكتب واحدًا لكل سطر",
+  "add_tag_hint": "اكتب وسمًا واحدًا لكل سطر",
+  "add_multiple_hint": "رمز تعبيري نصّي واحد لكل سطر",
+
+
+  "@@actions_button": "Actions Button & Item..",
+  "add": "إضافة",
+  "edit": "تعديل",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "ok": "حسنًا",
+  "ok1": "موافق",
+  "no": "لا",
+  "yes": "نعم",
+  "confirm": "تأكيد",
+
+  "@@deletion_confirm": "Delete Confirms",
+  "deleteEmoticon_confirm": "حذف الرمز التعبيري النصّي؟",
+  "deleteEmotipic_confirm": "حذف الصورة؟",
+
+  "emoticonSelectionDeleteConfirm_b1": " رموز تعبيرية نصية و ",
+  "emotipicSelectionDeleteConfirm_b1": " صور و ",
+  "selectionDeleteConfirm_b2": " وسوم؟",
+
+
+  "emoticons": "الرموز التعبيرية النصية",
+  "@emoticons": { "description": "The Emoticons" },
+
+  "@@EmoticonSelectionEditor": "emoticonsEditor",
+  "emoticonsEditor_links": "حدّد رمزًا تعبيريًا نصيًا لتعديل وسومه",
+  "emoticonsEditor_delete": "حدّد الرموز التعبيرية النصية والوسوم التي تريد حذفها",
+  "emoticonsEditor_reorder": "اسحب المقبض لإعادة ترتيب الرموز التعبيرية النصية أو الوسوم",
+
+ 
+  "search_emoticons": "البحث حسب الوسم",
+
+  "empty_emoticons": "لا شيء O.o",
+
+  "copying_emoticon": "جارٍ نسخ ",
+  "copied_emoticon": "تم نسخ ",
+
+  "@@emoticonSheetEditor": "Emoticon OverView & Editor Sheet",
+  "emoticon": "الرمز التعبيري النصّي",
+  "add_emoticon1": "إضافة رمز تعبيري نصّي",
+  "modify_emoticon": "تعديل الرمز التعبيري النصّي",
+  "add_tags": "إضافة وسوم",
+  "modify_tags": "تعديل الوسوم",
+
+
+  "emotipics": "الصور التعبيرية",
+  "@emotipics": { "description": "The Emotipics" },
+
+  "@@emotipicSelectionEditor": "emotipicsEditor",
+  "emotipicsEditor_links": "حدّد صورة لتعديل وسومها",
+  "emotipicsEditor_delete": "حدّد الصور والوسوم التي تريد حذفها",
+  "emotipicsEditor_reorder": "اسحب المقبض لإعادة ترتيب الصور أو الوسوم",
+  "emotipicsEditor_hide": "حدّد الصور التي تريد إخفاؤها",
+
+
+  "search_emotipics": "البحث حسب الوسم والملاحظة",
+
+  "empty_emotipics": "لا شيء سوى الفراغ O.o",
+
+  "copying_emotipic": "جارٍ نسخ الصورة ",
+  "copied_emotipic": "تم نسخ الصورة!",
+
+  "error_load_img": "تعذّر تحميل الصورة",
+  "error_copy_img": "تعذّر نسخ الصورة",
+  "error_share_img": "تعذّر مشاركة الصورة",
+  "error_load_imgs": "خطأ أثناء تحميل الصور",
+
+  "@@emotipicSheetEditor": "Emotipic OverView & Editor Sheet",
+  "emotipic": "الصورة التعبيرية",
+  "modify_emotipic": "تعديل الصورة التعبيرية",
+  "note": "الملاحظة",
+
+  "no_tags_found": "لا توجد وسوم",
+
+
+  "fancy_text": "النص المزخرف",
+  "@fancy_text": { "description": "The Fancy Text" },
+
+  "fancy_input_text": "إدخال نص",
+  "input_text_hint": "اكتب شيئًا هنا",
+
+  "copied_text": "تم نسخ النص!",
+
+  "@@fancy_text_styles": "Styles Of Fancy Text",
+  "fancyText_Uppercase": "أحرف كبيرة",
+  "fancyText_Lowercase": "أحرف صغيرة",
+  "fancyText_Alternativecase": "أحرف متناوبة",
+  "fancyText_Strikethrough": "مشطوب",
+  "fancyText_UpsideDown": "مقلوب",
+  "fancyText_Cursed": "نص مُشوَّه",
+  "fancyText_Superscript": "نص علوي/مصغّر",
+  "fancyText_SmallCaps": "أحرف كبيرة مصغّرة",
+  "fancyText_Monospace": "أحادي المسافة",
+  "fancyText_Vaporwave": "كامل العرض/فيبورويف",
+  "fancyText_Cursive": "خط مُتصل",
+  "fancyText_OutlinedCircle": "دائرة مفرّغة",
+  "fancyText_FilledCircle": "دائرة مملوءة",
+  "fancyText_Bold": "عريض",
+  "fancyText_BlackboardBold": "خط عريض مزدوج",
+  "fancyText_Squared": "محاط بمربّع",
+
+
+  "settings": "الإعدادات",
+  "@settings": { "description": "The Settings" },
+
+  "error": "خطأ",
+  "@@settingsMessages": "Messages Of Settings",
+  "restoring_emoticons": "جارٍ استعادة الرموز التعبيرية النصية...",
+  "restored_all_emoticons": "تمت استعادة كل الرموز التعبيرية النصية",
+  "clearing_all_data": "جارٍ مسح جميع البيانات...",
+  "cleared_data": "تم مسح البيانات",
+  "exporting": "جارٍ التصدير...",
+  "error_exporting": "خطأ أثناء التصدير: ",
+  "export_successful": "تم التصدير بنجاح",
+  "importing": "جارٍ الاستيراد...",
+  "error_importing": "خطأ أثناء الاستيراد: ",
+  "import_successful": "تم الاستيراد بنجاح",
+  "@@status_entities": "Entites Status (e.g. Error Importing: ...)",
+  "status_pickingCancelled": "تم إلغاء اختيار الملف",
+  "status_unableReading": "تعذّر قراءة الملف",
+  "status_wrong": "ملف غير صحيح.",
+
+  "manage_data": "إدارة البيانات",
+
+  "restore_all_emoticons": "استعادة كل الرموز التعبيرية النصية",
+
+  "clear_all": "مسح جميع البيانات",
+  "clear_all_confirm": "هل أنت متأكد أنك تريد حذف جميع البيانات؟",
+
+  "backup_restore": "النسخ الاحتياطي و الاستعادة",
+
+  "import": "استيراد",
+  "import_warning": "تحذير الاستيراد",
+  "import_warning_content_a": "يتيح ذلك استيراد ملفات \u2066.sqlite\u2069 و",
+  "import_warning_content_b": "\u2066.tar.gz\u2069. لا تستورد ملفات \u2066.tar.gz\u2069 إلا",
+  "import_warning_content_c": "من مصادر موثوقة\u2066.\u2069\n( ⚆ _ ⚆ )",
+
+  "export": "تصدير",
+  "export_options": "خيارات التصدير",
+  "export_emoticons": "تصدير كل الرموز التعبيرية النصية",
+  "export_emotipics": "تصدير كل الصور التعبيرية",
+  "export_settings": "تصدير الإعدادات",
+
+  "extracting_database": "جارٍ استخراج قاعدة البيانات ",
+  "extracting_img": "جارٍ استخراج الصورة ",
+
+  "theme_ui": "السمة و واجهة المستخدم",
+
+  "theme_mode": "وضع السمة",
+  "system": "النظام",
+  "light": "فاتح",
+  "dark": "داكن",
+  "black": "أسود",
+
+  "emoticon_text_size": "حجم نص الرموز التعبيرية النصية",
+  "emotipics_column_count": "عدد أعمدة الصور التعبيرية",
+  "fancy_text_size": "حجم النص المزخرف",
+  "default_owo": "الافتراضي",
+  "auto": "تلقائي",
+
+
+  "about": "حول التطبيق",
+  "@about": { "description": "The About" },
+
+  "copied_link": "تم نسخ الرابط",
+
+  "source_code": "الشفرة المصدرية",
+  "license": "الترخيص",
+  "version": "الإصدار",
+  
+  "easter_egg": "لك بالمثل!"
+
+}

@@ -6,6 +6,7 @@ import 'package:emotic/core/global_progress_pipe.dart';
 import 'package:emotic/core/helper_functions.dart';
 import 'package:emotic/core/logging.dart';
 import 'package:emotic/core/entities/status_entities.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:tar/tar.dart';
 import 'package:path/path.dart' as p;
 
@@ -126,6 +127,7 @@ class TarImportReader implements ImportReader {
   static Future<TarImportReader> extractTar({
     required Stream<List<int>> inputTarFileStream,
     required EmoticAppDataDirectory emoticAppDataDirectory,
+    required AppLocalizations l10n,
     GlobalProgressPipe? globalProgressPipe,
   }) async {
     final tarReader = TarReader(
@@ -144,7 +146,7 @@ class TarImportReader implements ImportReader {
             progressEvent: FileExtractionProgressUpdate(
               finishedFiles: count,
               totalFiles: null,
-              message: "Extracting database ${current.name}",
+              message: l10n.extracting_database + '${current.name}',
             ),
           );
           count++;
@@ -166,7 +168,7 @@ class TarImportReader implements ImportReader {
             progressEvent: FileExtractionProgressUpdate(
               finishedFiles: count,
               totalFiles: null,
-              message: "Extracting image ${current.name}",
+              message: l10n.extracting_img + '${current.name}',
             ),
           );
           count++;
