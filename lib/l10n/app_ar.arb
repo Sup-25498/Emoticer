@@ -196,6 +196,7 @@
   "default_owo": "الافتراضي",
   "auto": "تلقائي",
 
+  "rtl_mode": "وضع اليمين إلى اليسار",
 
   "about": "حول التطبيق",
   "@about": { "description": "The About" },
