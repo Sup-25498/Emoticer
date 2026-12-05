@@ -196,6 +196,7 @@
   "default_owo": "Default",
   "auto": "Auto",
 
+  "rtl_mode": "Right-to-left mode",
 
   "about": "About",
   "@about": { "description": "The About" },
