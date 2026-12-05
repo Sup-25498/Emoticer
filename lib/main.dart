@@ -37,6 +37,7 @@ class EmoticApp extends StatelessWidget {
               return MaterialApp.router(
                 debugShowCheckedModeBanner: false,
                 title: 'Emotic',
+  // For Optional English Usage
                 locale: useEnglish ? const Locale('en') : null,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
