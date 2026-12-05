@@ -28,6 +28,9 @@ class GlobalSettings extends Equatable {
   /// Size of text in Fancy Text page
   final int? fancyTextSize;
 
+  /// Direction of the app be right-to-left.
+  final bool useRtl;
+
   /// Indicates whether the app has been updated, using [lastUsedVersion]
   bool get isUpdated {
     return (lastUsedVersion == null) ? true : lastUsedVersion! < version;
@@ -45,6 +48,7 @@ class GlobalSettings extends Equatable {
     this.emoticonsTextSize,
     this.emotipicsColumnCount,
     this.fancyTextSize,
+    this.useRtl = false,
   });
 
   @override
@@ -55,6 +59,7 @@ class GlobalSettings extends Equatable {
         emoticonsTextSize,
         emotipicsColumnCount,
         fancyTextSize,
+        useRtl,
       ];
   GlobalSettings copyWith({
     bool? isFirstTime,
@@ -63,12 +68,14 @@ class GlobalSettings extends Equatable {
     int? emoticonsTextSize = -1,
     int? emotipicsColumnCount = -1,
     int? fancyTextSize = -1,
+    bool? useRtl,
   }) {
     // -1 means that arg wasn't supplied, just to differentiate b/w passing null
     return GlobalSettings(
       isFirstTime: isFirstTime ?? this.isFirstTime,
       lastUsedVersion: lastUsedVersion ?? this.lastUsedVersion,
       emoticThemeMode: emoticThemeMode ?? this.emoticThemeMode,
+      useRtl: useRtl ?? this.useRtl,
       emoticonsTextSize: switch (emoticonsTextSize) {
         -1 => this.emoticonsTextSize,
         null => null,
