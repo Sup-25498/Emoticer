@@ -197,6 +197,7 @@
   "auto": "تلقائي",
 
   "rtl_mode": "وضع اليمين إلى اليسار",
+  "use_english": "استخدام اللغة الإنجليزية",
 
   "about": "حول التطبيق",
   "@about": { "description": "The About" },
