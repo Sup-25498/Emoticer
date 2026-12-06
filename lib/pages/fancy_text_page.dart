@@ -5,7 +5,6 @@ import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/fancy_text_cubit.dart';
 import 'package:emotic/pages/fancy_text_page_widgets/fancy_text_widget.dart';
-import 'package:emotic/widgets_common/blank_icon_space.dart';
 import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
