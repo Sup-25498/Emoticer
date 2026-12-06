@@ -63,9 +63,21 @@ class _AboutForegroundState extends State<AboutForeground> {
                     ),
                     ListTile(
                       leading: const Icon(Icons.description_outlined),
-                      onTap: () {},
+                      onTap: () async {
+                        await Clipboard.setData(
+                            const ClipboardData(text: "https://github.com/FuturisticGoo/emotic/blob/main/LICENSE"));
+                        if (context.mounted) {
+                          showSnackBar(context, text: l10n.copied_link);
+                        }
+                      },
                       title: Text(l10n.license),
                       subtitle: const Text("GPL-3.0"),
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.numbers),
+                      onTap: () {},
+                      title: Text(l10n.version_name),
+                      subtitle: const Text("Revived Mango"),
                     ),
                     ListTile(
                       leading: const Icon(Icons.info_outline),
