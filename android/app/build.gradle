@@ -79,6 +79,7 @@ android {
             signingConfig signingConfigs.release
        }
        fdroid {
+            signingConfig signingConfigs.debug
        }
        nightly {
             applicationIdSuffix ".nightly"
