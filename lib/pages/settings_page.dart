@@ -119,10 +119,10 @@ class SettingsPage extends StatelessWidget {
                                     context,
                                     title: l10n.import_warning,
                                     content: [
-                                        l10n.import_warning_content_a,
-                                        l10n.import_warning_content_b,
-                                        l10n.import_warning_content_c,
-                                        ].join('\n'),
+                                      l10n.import_warning_content_a,
+                                      l10n.import_warning_content_b,
+                                      l10n.import_warning_content_c,
+                                    ].join('\n'),
                                     onPressed: () async {
                                       if (context.mounted) {
                                         await context
@@ -158,7 +158,7 @@ class SettingsPage extends StatelessWidget {
                               const Divider(),
                               ListTileHeading(
                                 leading: const Icon(Icons.tune),
-                                text: l10n.theme_ui
+                                text: l10n.theme_ui,
                               ),
                               ListTile(
                                 title: Text(l10n.theme_mode),
@@ -195,124 +195,132 @@ class SettingsPage extends StatelessWidget {
                               ),
                               ListTile(
                                 title: Text(l10n.emoticon_text_size),
-                                trailing: DropdownMenu(
-                                  initialSelection: settings.emoticonsTextSize,
-                                  onSelected: (textSize) async {
-                                    await context
-                                        .read<GlobalSettingsCubit>()
-                                        .changeEmoticonsFontSize(
-                                          newSize: textSize,
-                                        );
-                                  },
-                                  dropdownMenuEntries: [
-                                    null,
-                                    ...Iterable.generate(
-                                      emoticonsTextSizeUpperLimit -
-                                          emoticonsTextSizeLowerLimit +
-                                          1,
-                                      (index) =>
-                                          index + emoticonsTextSizeLowerLimit,
-                                    )
-                                  ].map(
-                                    (e) {
-                                      if (e == null) {
-                                        return DropdownMenuEntry(
-                                          value: null,
-                                          label: l10n.default_owo,
-                                        );
-                                      } else {
-                                        return DropdownMenuEntry(
-                                          value: e,
-                                          label: e.toString(),
-                                        );
-                                      }
-                                    },
-                                  ).toList(),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Slider(
+                                      min: emoticonsTextSizeLowerLimit
+                                          .toDouble(),
+                                      max: emoticonsTextSizeUpperLimit
+                                          .toDouble(),
+                                      divisions:
+                                          emoticonsTextSizeUpperLimit -
+                                              emoticonsTextSizeLowerLimit,
+                                      value: (settings.emoticonsTextSize ??
+                                              emoticonsTextSizeLowerLimit)
+                                          .toDouble()
+                                          .clamp(
+                                            emoticonsTextSizeLowerLimit
+                                                .toDouble(),
+                                            emoticonsTextSizeUpperLimit
+                                                .toDouble(),
+                                          ),
+                                      label: settings.emoticonsTextSize
+                                              ?.toString() ??
+                                          l10n.default_owo,
+                                      onChanged: (value) async {
+                                        await context
+                                            .read<GlobalSettingsCubit>()
+                                            .changeEmoticonsFontSize(
+                                              newSize: value.round(),
+                                            );
+                                      },
+                                    ),
+                                  ],
                                 ),
                               ),
                               ListTile(
                                 title: Text(l10n.emotipics_column_count),
-                                trailing: DropdownMenu(
-                                  initialSelection:
-                                      settings.emotipicsColumnCount,
-                                  onSelected: (colCount) async {
-                                    await context
-                                        .read<GlobalSettingsCubit>()
-                                        .changeEmotipicsColCount(
-                                          colCount: colCount,
-                                        );
-                                  },
-                                  dropdownMenuEntries: [
-                                    null,
-                                    ...Iterable.generate(
-                                      emotipicsColCountUpperLimit -
-                                          emotipicsColCountLowerLimit +
-                                          1,
-                                      (index) =>
-                                          index + emotipicsColCountLowerLimit,
-                                    )
-                                  ].map(
-                                    (e) {
-                                      if (e == null) {
-                                        return DropdownMenuEntry(
-                                          value: null,
-                                          label: l10n.auto,
-                                        );
-                                      } else {
-                                        return DropdownMenuEntry(
-                                          value: e,
-                                          label: e.toString(),
-                                        );
-                                      }
-                                    },
-                                  ).toList(),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SwitchListTile(
+                                      contentPadding: EdgeInsets.zero,
+                                      title: Text(l10n.auto),
+                                      value:
+                                          settings.emotipicsColumnCount == null,
+                                      onChanged: (useAuto) async {
+                                        await context
+                                            .read<GlobalSettingsCubit>()
+                                            .changeEmotipicsColCount(
+                                              colCount: useAuto
+                                                  ? null
+                                                  : emotipicsColCountLowerLimit,
+                                            );
+                                      },
+                                    ),
+                                    if (settings.emotipicsColumnCount != null)
+                                      Slider(
+                                        min: emotipicsColCountLowerLimit
+                                            .toDouble(),
+                                        max: emotipicsColCountUpperLimit
+                                            .toDouble(),
+                                        divisions:
+                                            emotipicsColCountUpperLimit -
+                                                emotipicsColCountLowerLimit,
+                                        value: settings.emotipicsColumnCount!
+                                            .toDouble()
+                                            .clamp(
+                                              emotipicsColCountLowerLimit
+                                                  .toDouble(),
+                                              emotipicsColCountUpperLimit
+                                                  .toDouble(),
+                                            ),
+                                        label:
+                                            settings.emotipicsColumnCount
+                                                .toString(),
+                                        onChanged: (value) async {
+                                          await context
+                                              .read<GlobalSettingsCubit>()
+                                              .changeEmotipicsColCount(
+                                                colCount: value.round(),
+                                              );
+                                        },
+                                      ),
+                                  ],
                                 ),
                               ),
                               ListTile(
                                 title: Text(l10n.fancy_text_size),
-                                trailing: DropdownMenu(
-                                  initialSelection: settings.fancyTextSize,
-                                  onSelected: (textSize) async {
-                                    await context
-                                        .read<GlobalSettingsCubit>()
-                                        .changeFancyTextFontSize(
-                                          newSize: textSize,
-                                        );
-                                  },
-                                  dropdownMenuEntries: [
-                                    null,
-                                    ...Iterable.generate(
-                                      fancyTextSizeUpperLimit -
-                                          fancyTextSizeLowerLimit +
-                                          1,
-                                      (index) =>
-                                          index + fancyTextSizeLowerLimit,
-                                    )
-                                  ].map(
-                                    (e) {
-                                      if (e == null) {
-                                        return DropdownMenuEntry(
-                                          value: null,
-                                          label: l10n.default_owo,
-                                        );
-                                      } else {
-                                        return DropdownMenuEntry(
-                                          value: e,
-                                          label: e.toString(),
-                                        );
-                                      }
-                                    },
-                                  ).toList(),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Slider(
+                                      min: fancyTextSizeLowerLimit.toDouble(),
+                                      max: fancyTextSizeUpperLimit.toDouble(),
+                                      divisions: fancyTextSizeUpperLimit -
+                                          fancyTextSizeLowerLimit,
+                                      value: (settings.fancyTextSize ??
+                                              fancyTextSizeLowerLimit)
+                                          .toDouble()
+                                          .clamp(
+                                            fancyTextSizeLowerLimit.toDouble(),
+                                            fancyTextSizeUpperLimit.toDouble(),
+                                          ),
+                                      label: settings.fancyTextSize
+                                              ?.toString() ??
+                                          l10n.default_owo,
+                                      onChanged: (value) async {
+                                        await context
+                                            .read<GlobalSettingsCubit>()
+                                            .changeFancyTextFontSize(
+                                              newSize: value.round(),
+                                            );
+                                      },
+                                    ),
+                                  ],
                                 ),
                               ),
                               SwitchListTile(
                                 title: Text(l10n.use_english),
                                 value: settings.useEnglish,
                                 onChanged: (useEnglish) async {
-                                await context
-                                    .read<GlobalSettingsCubit>()
-                                    .saveSettings(
-                                      settings.copyWith(useEnglish: useEnglish),
+                                  await context
+                                      .read<GlobalSettingsCubit>()
+                                      .saveSettings(
+                                        settings.copyWith(
+                                          useEnglish: useEnglish,
+                                        ),
                                       );
                                 },
                               ),
@@ -346,7 +354,7 @@ class SettingsPage extends StatelessWidget {
                             ),
                             Visibility(
                               visible: loadingMessage != null,
-                              child: Text(loadingMessage ?? ""),
+                              child: Text(loadingMessage ?? ''),
                             ),
                           ],
                         ),
@@ -361,9 +369,7 @@ class SettingsPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(message),
-                          SizedBox(
-                            height: 10,
-                          ),
+                          const SizedBox(height: 10),
                           SizedBox(
                             width: MediaQuery.sizeOf(context).width * 0.5,
                             child: LinearProgressIndicator(
