@@ -65,6 +65,7 @@ class SettingsPage extends StatelessWidget {
                           body: ListView(
                             children: [
                               ListTileHeading(
+                                leading: const Icon(Icons.storage)
                                 text: l10n.manage_data,
                               ),
                               ListTile(
@@ -108,6 +109,7 @@ class SettingsPage extends StatelessWidget {
                               ),
                               const Divider(),
                               ListTileHeading(
+                                leading: const Icon(Icons.settings_backup_restore)
                                 text: l10n.backup_restore,
                               ),
                               ListTile(
@@ -154,7 +156,10 @@ class SettingsPage extends StatelessWidget {
                                 },
                               ),
                               const Divider(),
-                              ListTileHeading(text: l10n.theme_ui),
+                              ListTileHeading(
+                                leading: const Icon(Icons.tune)
+                                text: l10n.theme_ui
+                              ),
                               ListTile(
                                 title: Text(l10n.theme_mode),
                                 trailing: DropdownMenu(
