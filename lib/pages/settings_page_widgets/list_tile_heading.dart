@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 class ListTileHeading extends StatelessWidget {
   final Widget leading;
   final String text;
-  final headingColor = Theme.of(context).colorScheme.primary;
   const ListTileHeading({
     super.key,
     required this.leading,
@@ -12,6 +11,7 @@ class ListTileHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final headingColor = Theme.of(context).colorScheme.primary;
     return ListTile(
       iconColor: headingColor,
       leading: leading,
