@@ -62,7 +62,6 @@ class _FancyTextWidgetState extends State<FancyTextWidget> {
       ),
       style: Theme.of(context).textTheme.labelMedium?.copyWith(
             fontSize: widget.textSize?.toDouble(),
-      textDirection: TextDirection.ltr,
           ),
       readOnly: true,
     );
