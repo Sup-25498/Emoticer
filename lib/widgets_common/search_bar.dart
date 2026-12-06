@@ -41,7 +41,6 @@ class _GenericSearchBarState extends State<GenericSearchBar> {
         children: [
           TextField(
             controller: widget.controller,
-            textDirection: TextDirection.ltr,
             autofocus: false,
             decoration: InputDecoration(
               hintText: widget.hintText,
