@@ -196,7 +196,7 @@
   "default_owo": "Default",
   "auto": "Auto",
 
-  "rtl_mode": "Right-to-left mode",
+  "rtl_mode": "Right-to-left mode (beta)",
   "use_english": "Use English language",
 
   "about": "About",
@@ -207,6 +207,7 @@
   "source_repo": "Forked from",
   "source_code": "Source Code",
   "license": "License",
+  "version_name": "Version Name",
   "version": "Version",
   
   "easter_egg": "Back at ya!"
