@@ -2,7 +2,6 @@ import 'package:emotic/core/open_root_scaffold_drawer.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/emotipics_cubit.dart';
 import 'package:emotic/cubit/emotipics_data_editor_cubit.dart';
-import 'package:emotic/widgets_common/blank_icon_space.dart';
 import 'package:emotic/widgets_common/delete_confirmation.dart';
 import 'package:emotic/widgets_common/read_list_of_string_from_user.dart';
 import 'package:emotic/l10n/app_localizations.dart';

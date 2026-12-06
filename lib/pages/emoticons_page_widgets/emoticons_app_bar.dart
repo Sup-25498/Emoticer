@@ -6,7 +6,6 @@ import 'package:emotic/cubit/emoticons_data_editor_state.dart';
 import 'package:emotic/cubit/emoticons_listing_cubit.dart';
 import 'package:emotic/cubit/emoticons_listing_state.dart';
 import 'package:emotic/pages/emoticons_page_widgets/update_emoticon_bottom_sheet.dart';
-import 'package:emotic/widgets_common/blank_icon_space.dart';
 import 'package:emotic/widgets_common/delete_confirmation.dart';
 import 'package:emotic/widgets_common/read_list_of_string_from_user.dart';
 import 'package:emotic/widgets_common/show_message.dart';
