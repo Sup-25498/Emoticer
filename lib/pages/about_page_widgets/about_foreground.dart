@@ -77,7 +77,7 @@ class _AboutForegroundState extends State<AboutForeground> {
                       leading: const Icon(Icons.numbers),
                       onTap: () {},
                       title: Text(l10n.version_name),
-                      subtitle: const Text("Revived and still emotic UwU"),
+                      subtitle: const Text("Revived Shell (UwU)"),
                     ),
                     ListTile(
                       leading: const Icon(Icons.info_outline),
