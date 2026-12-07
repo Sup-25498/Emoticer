@@ -124,6 +124,8 @@
   "fancyText_Lowercase": "أحرف صغيرة",
   "fancyText_Alternativecase": "أحرف متناوبة",
   "fancyText_Strikethrough": "مشطوب",
+  "fancyText_Underline": "تسطير سفلي",
+  "fancyText_Overline": "تسطير علوي",
   "fancyText_UpsideDown": "مقلوب",
   "fancyText_Cursed": "نص مُشوَّه",
   "fancyText_Superscript": "نص علوي/مصغّر",
@@ -131,7 +133,7 @@
   "fancyText_Monospace": "أحادي المسافة",
   "fancyText_Vaporwave": "كامل العرض/فيبورويف",
   "fancyText_Cursive": "خط منحني مُتصل",
-  "fancyText_BoldCursive": "خط منحني عريض مُتصل",
+  "fancyText_BoldCursive": "خط منحني غامق مُتصل",
   "fancyText_Fraktur": "خط فراكتورا",
   "fancyText_BoldFraktur": "خط فراكتورا عريض",
   "fancyText_OutlinedCircle": "دائرة مفرّغة",
@@ -141,6 +143,7 @@
   "fancyText_BlackboardBold": "خط عريض مزدوج",
   "fancyText_OutlinedSquared": "محاط بمربّع مفرّغ",
   "fancyText_FilledSquared": "محاط بمربّع مملوء",
+  "fancyText_Parenthesized": "محاط بأقواس",
 
 
   "settings": "الإعدادات",
