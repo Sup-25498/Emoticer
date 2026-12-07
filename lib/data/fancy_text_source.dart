@@ -62,6 +62,20 @@ class _StrikeThroughTransform extends FancyTextTransform {
   }
 }
 
+class _SlashThroughTransform extends FancyTextTransform {
+  @override
+  String get textTransformerName => "fancyText_Slashthrough";
+  @override
+  String getTransformedText({required String text}) {
+    final outStringBuffer = StringBuffer();
+    for (int i = 0; i < text.length; i++) {
+      outStringBuffer.write(text[i]);
+      outStringBuffer.write("\u0337");
+    }
+    return outStringBuffer.toString();
+  }
+}
+
 class _UnderlineTransform extends FancyTextTransform {
   @override
   String get textTransformerName => "fancyText_Underline";
@@ -71,6 +85,20 @@ class _UnderlineTransform extends FancyTextTransform {
     for (int i = 0; i < text.length; i++) {
       outStringBuffer.write(text[i]);
       outStringBuffer.write("\u0332");
+    }
+    return outStringBuffer.toString();
+  }
+}
+
+class _DoubleUnderlineTransform extends FancyTextTransform {
+  @override
+  String get textTransformerName => "fancyText_DoubleUnderline";
+  @override
+  String getTransformedText({required String text}) {
+    final outStringBuffer = StringBuffer();
+    for (int i = 0; i < text.length; i++) {
+      outStringBuffer.write(text[i]);
+      outStringBuffer.write("\u0333");
     }
     return outStringBuffer.toString();
   }
@@ -281,7 +309,9 @@ final _hardcodedTransforms = <FancyTextTransform>[
         "0⑴⑵⑶⑷⑸⑹⑺⑻⑼",
   ),
   _StrikeThroughTransform(),
+  _SlashThroughTransform(),
   _UnderlineTransform(),
+  _DoubleUnderlineTransform(),
   _OverlineTransform(),
   _UpsideDownTransform(),
   _CursedTransform(),
