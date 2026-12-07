@@ -83,9 +83,7 @@ class SettingsPage extends StatelessWidget {
                                     context: context,
                                     builder: (context) => AlertDialog(
                                       title: Text(l10n.confirm),
-                                      content: Text(
-                                        l10n.clear_all_confirm,
-                                      ),
+                                      content: Text(l10n.clear_all_confirm),
                                       actions: <Widget>[
                                         TextButton(
                                           onPressed: () =>
@@ -109,7 +107,8 @@ class SettingsPage extends StatelessWidget {
                               ),
                               const Divider(),
                               ListTileHeading(
-                                leading: const Icon(Icons.settings_backup_restore),
+                                leading:
+                                    const Icon(Icons.settings_backup_restore),
                                 text: l10n.backup_restore,
                               ),
                               ListTile(
@@ -195,120 +194,44 @@ class SettingsPage extends StatelessWidget {
                               ),
                               ListTile(
                                 title: Text(l10n.emoticon_text_size),
-                                subtitle: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Slider(
-                                      min: emoticonsTextSizeLowerLimit
-                                          .toDouble(),
-                                      max: emoticonsTextSizeUpperLimit
-                                          .toDouble(),
-                                      divisions:
-                                          emoticonsTextSizeUpperLimit -
-                                              emoticonsTextSizeLowerLimit,
-                                      value: (settings.emoticonsTextSize ??
-                                              emoticonsTextSizeLowerLimit)
-                                          .toDouble()
-                                          .clamp(
-                                            emoticonsTextSizeLowerLimit
-                                                .toDouble(),
-                                            emoticonsTextSizeUpperLimit
-                                                .toDouble(),
-                                          ),
-                                      label: settings.emoticonsTextSize
-                                              ?.toString() ??
-                                          l10n.default_owo,
-                                      onChanged: (value) async {
-                                        await context
-                                            .read<GlobalSettingsCubit>()
-                                            .changeEmoticonsFontSize(
-                                              newSize: value.round(),
-                                            );
-                                      },
-                                    ),
-                                  ],
+                                subtitle: _SettingsSlider(
+                                  value: settings.emoticonsTextSize,
+                                  min: emoticonsTextSizeLowerLimit,
+                                  max: emoticonsTextSizeUpperLimit,
+                                  resetLabel: l10n.default_owo,
+                                  onSave: (value) => context
+                                      .read<GlobalSettingsCubit>()
+                                      .changeEmoticonsFontSize(
+                                        newSize: value,
+                                      ),
                                 ),
                               ),
                               ListTile(
                                 title: Text(l10n.emotipics_column_count),
-                                subtitle: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    SwitchListTile(
-                                      contentPadding: EdgeInsets.zero,
-                                      title: Text(l10n.auto),
-                                      value:
-                                          settings.emotipicsColumnCount == null,
-                                      onChanged: (useAuto) async {
-                                        await context
-                                            .read<GlobalSettingsCubit>()
-                                            .changeEmotipicsColCount(
-                                              colCount: useAuto
-                                                  ? null
-                                                  : emotipicsColCountLowerLimit,
-                                            );
-                                      },
-                                    ),
-                                    if (settings.emotipicsColumnCount != null)
-                                      Slider(
-                                        min: emotipicsColCountLowerLimit
-                                            .toDouble(),
-                                        max: emotipicsColCountUpperLimit
-                                            .toDouble(),
-                                        divisions:
-                                            emotipicsColCountUpperLimit -
-                                                emotipicsColCountLowerLimit,
-                                        value: settings.emotipicsColumnCount!
-                                            .toDouble()
-                                            .clamp(
-                                              emotipicsColCountLowerLimit
-                                                  .toDouble(),
-                                              emotipicsColCountUpperLimit
-                                                  .toDouble(),
-                                            ),
-                                        label:
-                                            settings.emotipicsColumnCount
-                                                .toString(),
-                                        onChanged: (value) async {
-                                          await context
-                                              .read<GlobalSettingsCubit>()
-                                              .changeEmotipicsColCount(
-                                                colCount: value.round(),
-                                              );
-                                        },
+                                subtitle: _SettingsSlider(
+                                  value: settings.emotipicsColumnCount,
+                                  min: emotipicsColCountLowerLimit,
+                                  max: emotipicsColCountUpperLimit,
+                                  resetLabel: l10n.auto,
+                                  onSave: (value) => context
+                                      .read<GlobalSettingsCubit>()
+                                      .changeEmotipicsColCount(
+                                        colCount: value,
                                       ),
-                                  ],
                                 ),
                               ),
                               ListTile(
                                 title: Text(l10n.fancy_text_size),
-                                subtitle: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Slider(
-                                      min: fancyTextSizeLowerLimit.toDouble(),
-                                      max: fancyTextSizeUpperLimit.toDouble(),
-                                      divisions: fancyTextSizeUpperLimit -
-                                          fancyTextSizeLowerLimit,
-                                      value: (settings.fancyTextSize ??
-                                              fancyTextSizeLowerLimit)
-                                          .toDouble()
-                                          .clamp(
-                                            fancyTextSizeLowerLimit.toDouble(),
-                                            fancyTextSizeUpperLimit.toDouble(),
-                                          ),
-                                      label: settings.fancyTextSize
-                                              ?.toString() ??
-                                          l10n.default_owo,
-                                      onChanged: (value) async {
-                                        await context
-                                            .read<GlobalSettingsCubit>()
-                                            .changeFancyTextFontSize(
-                                              newSize: value.round(),
-                                            );
-                                      },
-                                    ),
-                                  ],
+                                subtitle: _SettingsSlider(
+                                  value: settings.fancyTextSize,
+                                  min: fancyTextSizeLowerLimit,
+                                  max: fancyTextSizeUpperLimit,
+                                  resetLabel: l10n.default_owo,
+                                  onSave: (value) => context
+                                      .read<GlobalSettingsCubit>()
+                                      .changeFancyTextFontSize(
+                                        newSize: value,
+                                      ),
                                 ),
                               ),
                               SwitchListTile(
@@ -349,9 +272,7 @@ class SettingsPage extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             const CircularProgressIndicator(),
-                            const SizedBox(
-                              height: 20,
-                            ),
+                            const SizedBox(height: 20),
                             Visibility(
                               visible: loadingMessage != null,
                               child: Text(loadingMessage ?? ''),
@@ -391,6 +312,77 @@ class SettingsPage extends StatelessWidget {
           }
         },
       ),
+    );
+  }
+}
+
+class _SettingsSlider extends StatefulWidget {
+  const _SettingsSlider({
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.resetLabel,
+    required this.onSave,
+  });
+
+  final int? value;
+  final int min;
+  final int max;
+  final String resetLabel;
+  final Future<void> Function(int?) onSave;
+
+  @override
+  State<_SettingsSlider> createState() => _SettingsSliderState();
+}
+
+class _SettingsSliderState extends State<_SettingsSlider> {
+  late double _currentValue;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentValue = (widget.value ?? widget.min).toDouble();
+  }
+
+  @override
+  void didUpdateWidget(covariant _SettingsSlider oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.value != widget.value) {
+      _currentValue = (widget.value ?? widget.min).toDouble();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Slider(
+            min: widget.min.toDouble(),
+            max: widget.max.toDouble(),
+            divisions: widget.max - widget.min,
+            value: _currentValue.clamp(
+              widget.min.toDouble(),
+              widget.max.toDouble(),
+            ),
+            label: _currentValue.round().toString(),
+            onChanged: (value) {
+              setState(() {
+                _currentValue = value;
+              });
+            },
+            onChangeEnd: (value) async {
+              await widget.onSave(value.round());
+            },
+          ),
+        ),
+        TextButton(
+          onPressed: () async {
+            await widget.onSave(null);
+          },
+          child: Text(widget.resetLabel),
+        ),
+      ],
     );
   }
 }
