@@ -79,10 +79,16 @@ class _FancyTextWidgetState extends State<FancyTextWidget> {
       'fancyText_Monospace' => l10n.fancyText_Monospace,
       'fancyText_Vaporwave' => l10n.fancyText_Vaporwave,
       'fancyText_Cursive' => l10n.fancyText_Cursive,
+      'fancyText_BoldCursive' => l10.fancyText_BoldCursive,
+      'fancyText_Fraktur' => l10n.fancyText_Fraktur,
+      'fancyText_BoldFraktur' => l10n.fancyText_BoldFraktur,
       'fancyText_OutlinedCircle' => l10n.fancyText_OutlinedCircle,
       'fancyText_FilledCircle' => l10n.fancyText_FilledCircle,
       'fancyText_BlackboardBold' => l10n.fancyText_BlackboardBold,
-      'fancyText_Squared' => l10n.fancyText_Squared,
+      'fancyText_ItalicBold' => l10n.fancyText_ItalicBold,
+      'fancyText_Bold' => l10n.fancyText_Bold,
+      'fancyText_OutlinedSquared' => l10n.fancyText_OutlinedSquared,
+      'fancyText_FilledSquared' => l10n.fancyText_FilledSquared,
       _ => key,
     };
   }
