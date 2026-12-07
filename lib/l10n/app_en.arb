@@ -124,6 +124,8 @@
   "fancyText_Lowercase": "Lowercase",
   "fancyText_Alternativecase": "Alternative case",
   "fancyText_Strikethrough": "Strikethrough",
+  "fancyText_Underline": "Underline",
+  "fancyText_Overline": "Overline",
   "fancyText_UpsideDown": "Upside down",
   "fancyText_Cursed": "Cursed Text",
   "fancyText_Superscript": "Superscript/Tiny text",
@@ -141,6 +143,7 @@
   "fancyText_BlackboardBold": "Blackboard bold",
   "fancyText_OutlinedSquared": "Outlined Squared",
   "fancyText_FilledSquared": "Filled Squared",
+  "fancyText_Parenthesized": "Parenthesized",
 
 
   "settings": "Settings",
