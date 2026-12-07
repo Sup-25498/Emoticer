@@ -79,7 +79,7 @@ class _FancyTextWidgetState extends State<FancyTextWidget> {
       'fancyText_Monospace' => l10n.fancyText_Monospace,
       'fancyText_Vaporwave' => l10n.fancyText_Vaporwave,
       'fancyText_Cursive' => l10n.fancyText_Cursive,
-      'fancyText_BoldCursive' => l10.fancyText_BoldCursive,
+      'fancyText_BoldCursive' => l10n.fancyText_BoldCursive,
       'fancyText_Fraktur' => l10n.fancyText_Fraktur,
       'fancyText_BoldFraktur' => l10n.fancyText_BoldFraktur,
       'fancyText_OutlinedCircle' => l10n.fancyText_OutlinedCircle,
