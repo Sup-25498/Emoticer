@@ -11,7 +11,7 @@ class FancyTextSourceHardcoded extends FancyTextSource {
     return _hardcodedTransforms;
   }
 }
-//To Make Any KeyName Here Name (lib/pages/fancy_text_page_widgets/fancy_text_widget.dart) :)
+// To Make Any KeyName Here Name (lib/pages/fancy_text_page_widgets/fancy_text_widget.dart) :)
 
 class _UppercaseTransform extends FancyTextTransform {
   @override
@@ -57,6 +57,34 @@ class _StrikeThroughTransform extends FancyTextTransform {
     for (int i = 0; i < text.length; i++) {
       outStringBuffer.write(text[i]);
       outStringBuffer.write("\u0336");
+    }
+    return outStringBuffer.toString();
+  }
+}
+
+class _UnderlineTransform extends FancyTextTransform {
+  @override
+  String get textTransformerName => "fancyText_Underline";
+  @override
+  String getTransformedText({required String text}) {
+    final outStringBuffer = StringBuffer();
+    for (int i = 0; i < text.length; i++) {
+      outStringBuffer.write(text[i]);
+      outStringBuffer.write("\u0332");
+    }
+    return outStringBuffer.toString();
+  }
+}
+
+class _OverlineTransform extends FancyTextTransform {
+  @override
+  String get textTransformerName => "fancyText_Overline";
+  @override
+  String getTransformedText({required String text}) {
+    final outStringBuffer = StringBuffer();
+    for (int i = 0; i < text.length; i++) {
+      outStringBuffer.write(text[i]);
+      outStringBuffer.write("\u0305");
     }
     return outStringBuffer.toString();
   }
@@ -206,7 +234,17 @@ final _hardcodedTransforms = <FancyTextTransform>[
     fromText: "$_lowerCaseEnglish$_upperCaseEnglish",
     toText: "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉" * 2,
   ),
+
+  SimpleMappingTextTranform(
+    textTransformerName: "fancyText_Parenthesized",
+    fromText: _englishCharsAndNumbers,
+    toText: "⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵"
+        "🄐🄑🄒🄓🄔🄕🄖🄗🄘🄙🄚🄛🄜🄝🄞🄟🄠🄡🄢🄣🄤🄥🄦🄧🄨🄩"
+        "0⑴⑵⑶⑷⑸⑹⑺⑻⑼",
+  ),
   _StrikeThroughTransform(),
+  _UnderlineTransform(),
+  _OverlineTransform(),
   _UpsideDownTransform(),
   _CursedTransform(),
 ];
