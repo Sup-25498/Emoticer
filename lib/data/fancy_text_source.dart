@@ -175,7 +175,7 @@ final _hardcodedTransforms = <FancyTextTransform>[
   SimpleMappingTextTranform(
     textTransformerName: "fancyText_SmallCaps",
     fromText: _lowerCaseEnglish,
-    toText: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘQʀꜱᴛᴜᴠᴡxʏᴢ",
+    toText: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ",
   ),
   SimpleMappingTextTranform(
     textTransformerName: "fancyText_Monospace",
@@ -223,19 +223,19 @@ final _hardcodedTransforms = <FancyTextTransform>[
     textTransformerName: "fancyText_ItalicSerif",
     fromText: "$_lowerCaseEnglish$_upperCaseEnglish",
     toText: "𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧"
-        "𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝘓𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍",
+        "𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍",
   ),
   SimpleMappingTextTranform(
     textTransformerName: "fancyText_BoldItalicSerif",
     fromText: "$_lowerCaseEnglish$_upperCaseEnglish",
     toText: "𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛"
-        "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝘓𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁",
+        "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁",
   ),
   SimpleMappingTextTranform(
     textTransformerName: "fancyText_BoldSerif",
     fromText: _englishCharsAndNumbers,
     toText: "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳"
-        "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝘓𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙"
+        "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙"
         "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗",
   ),
   SimpleMappingTextTranform(
@@ -250,13 +250,6 @@ final _hardcodedTransforms = <FancyTextTransform>[
     fromText: "$_lowerCaseEnglish$_upperCaseEnglish",
     toText: "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻"
         "𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡",
-  ),
-  SimpleMappingTextTranform(
-    textTransformerName: "fancyText_BlackboardBold",
-    fromText: _englishCharsAndNumbers,
-    toText: "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫"
-        "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ"
-        "𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡",
   ),
   SimpleMappingTextTranform(
     textTransformerName: "fancyText_OutlinedCircle",
