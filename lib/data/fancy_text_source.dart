@@ -1,5 +1,6 @@
 import 'package:emotic/core/entities/fancy_text_transform.dart';
 import 'package:emotic/core/helper_functions.dart';
+import 'package:characters/characters.dart';
 
 abstract class FancyTextSource {
   Future<List<FancyTextTransform>> getFancyTextTransforms();
@@ -37,12 +38,14 @@ class _AlternativeCaseTransform extends FancyTextTransform {
   @override
   String getTransformedText({required String text}) {
     final outStringBuffer = StringBuffer();
-    for (int i = 0; i < text.length; i++) {
+    var i = 0;
+    for (final character in text.characters) {
       if (i % 2 == 0) {
-        outStringBuffer.write(text[i].toLowerCase());
+        outStringBuffer.write(character.toLowerCase());
       } else {
-        outStringBuffer.write(text[i].toUpperCase());
+        outStringBuffer.write(character.toUpperCase());
       }
+      i++;
     }
     return outStringBuffer.toString();
   }
@@ -54,8 +57,8 @@ class _StrikeThroughTransform extends FancyTextTransform {
   @override
   String getTransformedText({required String text}) {
     final outStringBuffer = StringBuffer();
-    for (int i = 0; i < text.length; i++) {
-      outStringBuffer.write(text[i]);
+    for (final character in text.characters) {
+      outStringBuffer.write(character);
       outStringBuffer.write("\u0336");
     }
     return outStringBuffer.toString();
@@ -68,8 +71,8 @@ class _SlashThroughTransform extends FancyTextTransform {
   @override
   String getTransformedText({required String text}) {
     final outStringBuffer = StringBuffer();
-    for (int i = 0; i < text.length; i++) {
-      outStringBuffer.write(text[i]);
+    for (final character in text.characters) {
+      outStringBuffer.write(character);
       outStringBuffer.write("\u0337");
     }
     return outStringBuffer.toString();
@@ -82,8 +85,8 @@ class _UnderlineTransform extends FancyTextTransform {
   @override
   String getTransformedText({required String text}) {
     final outStringBuffer = StringBuffer();
-    for (int i = 0; i < text.length; i++) {
-      outStringBuffer.write(text[i]);
+    for (final character in text.characters) {
+      outStringBuffer.write(character);
       outStringBuffer.write("\u0332");
     }
     return outStringBuffer.toString();
@@ -96,8 +99,8 @@ class _DoubleUnderlineTransform extends FancyTextTransform {
   @override
   String getTransformedText({required String text}) {
     final outStringBuffer = StringBuffer();
-    for (int i = 0; i < text.length; i++) {
-      outStringBuffer.write(text[i]);
+    for (final character in text.characters) {
+      outStringBuffer.write(character);
       outStringBuffer.write("\u0333");
     }
     return outStringBuffer.toString();
@@ -110,8 +113,8 @@ class _OverlineTransform extends FancyTextTransform {
   @override
   String getTransformedText({required String text}) {
     final outStringBuffer = StringBuffer();
-    for (int i = 0; i < text.length; i++) {
-      outStringBuffer.write(text[i]);
+    for (final character in text.characters) {
+      outStringBuffer.write(character);
       outStringBuffer.write("\u0305");
     }
     return outStringBuffer.toString();
@@ -128,10 +131,10 @@ class _UpsideDownTransform extends FancyTextTransform {
         fromText: "$_lowerCaseEnglish.?\"'!^&`_",
         toText: "ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz˙¿,,¡v⅋,‾");
     final outStringBuffer = StringBuffer();
-    for (int i = text.length - 1; i >= 0; i--) {
+    for (final character in text.characters.toList().reversed) {
       outStringBuffer.write(
         tempTransform.getTransformedText(
-          text: text[i].toLowerCase(),
+          text: character.toLowerCase(),
         ),
       );
     }
@@ -146,13 +149,13 @@ class _CursedTransform extends FancyTextTransform {
   String getTransformedText({required String text}) {
     final cursedLevel = 3;
     final outStringBuffer = StringBuffer();
-    for (int i = 0; i < text.length; i++) {
+    for (final character in text.characters) {
       final diacritics = getRandomChoice(
         items: _cursedDiacritics,
         n: cursedLevel,
         withReplacement: false,
       );
-      outStringBuffer.write(text[i]);
+      outStringBuffer.write(character);
       outStringBuffer.writeAll(diacritics);
     }
     return outStringBuffer.toString();
