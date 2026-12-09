@@ -4,6 +4,7 @@ import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'core/init_setup.dart' as init;
@@ -41,11 +42,22 @@ class EmoticApp extends StatelessWidget {
                 locale: useEnglish ? const Locale('en') : null,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
+                builder: (context, child) {
+  // Way to resolve NavBar of Android System UI
+                  final isDark = Theme.of(context).brightness == Brightness.dark;
+                  return AnnotatedRegion<SystemUiOverlayStyle>(
+                    value: SystemUiOverlayStyle(
+                      systemNavigationBarColor: isDark ? Colors.black : Colors.white,
+                      systemNavigationBarIconBrightness:
+                          isDark ? Brightness.light : Brightness.dark,
+                    ),
   // Option to change from [Left-To-Right] to [Right-To-Left]; there's some breaks with rtl for now..
-                builder: (context, child) => Directionality(
-                  textDirection: useRtl ? TextDirection.rtl : TextDirection.ltr,
-                  child: child ?? const SizedBox.shrink(),
-                ),
+                    child: Directionality(
+                      textDirection: useRtl ? TextDirection.rtl : TextDirection.ltr,
+                      child: child ?? const SizedBox.shrink(),
+                    ),
+                  );
+                },
                 localeResolutionCallback: (deviceLocale, supportedLocales) {
   if (deviceLocale == null) return supportedLocales.first;
 
