@@ -43,10 +43,13 @@ class EmoticApp extends StatelessWidget {
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 builder: (context, child) {
-  // Way to resolve NavBar of Android System UI
+  // Way to resolve TopBar and NavBar of Android System UI
                   final isDark = Theme.of(context).brightness == Brightness.dark;
                   return AnnotatedRegion<SystemUiOverlayStyle>(
                     value: SystemUiOverlayStyle(
+                      statusBarColor: isDark ? Colors.black : Colors.white,
+                      statusBarIconBrightness:
+                          isDark ? Brightness.light : Brightness.dark,
                       systemNavigationBarColor: isDark ? Colors.black : Colors.white,
                       systemNavigationBarIconBrightness:
                           isDark ? Brightness.light : Brightness.dark,
