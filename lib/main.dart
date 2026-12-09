@@ -47,7 +47,6 @@ class EmoticApp extends StatelessWidget {
                   final isDark = Theme.of(context).brightness == Brightness.dark;
                   return AnnotatedRegion<SystemUiOverlayStyle>(
                     value: SystemUiOverlayStyle(
-                      statusBarColor: isDark ? Colors.black : Colors.white,
                       statusBarIconBrightness:
                           isDark ? Brightness.light : Brightness.dark,
                       systemNavigationBarColor: isDark ? Colors.black : Colors.white,
