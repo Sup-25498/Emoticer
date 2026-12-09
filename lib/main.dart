@@ -91,6 +91,9 @@ class EmoticApp extends StatelessWidget {
                   isPureBlack: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isPureBlack
                       : false,
+                  isCatppuccin: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isCatppuccin
+                      : false,
                 ),
                 themeMode: (state is GlobalSettingsLoaded)
                     ? state.settings.emoticThemeMode.toThemeMode()
