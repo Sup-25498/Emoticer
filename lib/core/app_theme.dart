@@ -36,24 +36,39 @@ ThemeData getAppTheme({
   );
 }
 
- const catppuccinMocha = ColorScheme.dark(
+const catppuccinMocha = ColorScheme.dark(
   // Primary Colors
   primary: Color(0xFFCBA6F7), // Mauve
   onPrimary: Color(0xFF1E1E2E), // Base
   primaryContainer: Color(0xFF7E6C9D), // Mauve + Surface 0
   onPrimaryContainer: Color(0xFFBAC2DE), // Subtext 1
+
+  // Secondary Colors
+  secondary: Color(0xFFF5C2E7), // Pink
+  onSecondary: Color(0xFF1E1E2E), // Base
+  secondaryContainer: Color(0xFF45475A), // Surface 1
+  onSecondaryContainer: Color(0xFFF5C2E7), // Pink
+
+  // Tertiary Colors
+  tertiary: Color(0xFF89B4FA), // Blue
+  onTertiary: Color(0xFF1E1E2E), // Base
+  tertiaryContainer: Color(0xFF313244), // Surface 0
+  onTertiaryContainer: Color(0xFF89B4FA), // Blue
+
   // Error Colors
   error: Color(0xFFF38BA8), // Red
   onError: Color(0xFF1E1E2E), // Base
+
   // Surface Colors
   surface: Color(0xFF1E1E2E), // Base (app bg)
   onSurface: Color(0xFFCDD6F4), // Text (app text)
+  onSurfaceVariant: Color(0xFF6C7086), // Overlay 0
   surfaceContainerLowest: Color(0xFF11111B), // Crust
   surfaceContainerLow: Color(0xFF181825), // Mantle
   surfaceContainer: Color(0xFF1E1E2E), // Base
   surfaceContainerHigh: Color(0xFF313244), // Surface 0
   surfaceContainerHighest: Color(0xFF45475A), // Surface 1
- );
+);
 
 final _pureBlackSurface = Color.lerp(
   Colors.grey.shade900,
