@@ -195,7 +195,7 @@ class SettingsPage extends StatelessWidget {
                                       label: l10n.catppuccin,
                                     ),
                                     DropdownMenuEntry(
-                                      value: EmoticThemeMode.catppuccin,
+                                      value: EmoticThemeMode.catppuccinLatte,
                                       label: "Catppuccin Latte",
                                     ),
                                   ],
