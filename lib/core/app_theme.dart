@@ -4,6 +4,7 @@ ThemeData getAppTheme({
   required ColorScheme? colorScheme,
   required Brightness brightness,
   bool isPureBlack = false,
+  bool isCatppuccinLatte = false,
   bool isCatppuccin = false,
 }) {
   return ThemeData(
@@ -19,10 +20,7 @@ ThemeData getAppTheme({
       "Roboto",
     ],
     useMaterial3: true,
-    colorScheme: isCatppuccin
-        ? catppuccinMocha
-        : isPureBlack
-        ? colorScheme?.copyWith(
+    colorScheme: isCatppuccinLatte ? catppuccinLatte : isCatppuccin ? catppuccinMocha : isPureBlack ? colorScheme?.copyWith(
             surface: Colors.black,
             surfaceContainer: _pureBlackSurface, // Context menu background
             surfaceContainerLow:
@@ -36,6 +34,48 @@ ThemeData getAppTheme({
   );
 }
 
+const catppuccinLatte = ColorScheme.light(
+  // Primary Colors
+  primary: Color(0xFF8839EF), // Mauve
+  onPrimary: Color(0xFFEFF1F5), // Base
+  primaryContainer: Color(0xFFB59DE1), // Mauve-34% + Surface 0
+  onPrimaryContainer: Color(0xFF8839EF), // Mauve
+
+  // Secondary Colors
+  secondary: Color(0xFFEA76CB), // Pink
+  onSecondary: Color(0xFFEFF1F5), // Base
+  secondaryContainer: Color(0xFFD6B2D5), // Pink-34% + Surface 0
+  onSecondaryContainer: Color(0xFFEA76CB), // Pink
+
+  // Tertiary Colors
+  tertiary: Color(0xFF1E66F5), // Blue
+  onTertiary: Color(0xFFEFF1F5), // Base
+  tertiaryContainer: Color(0xFF91ACE3), // Blue-34% + Surface 0
+  onTertiaryContainer: Color(0xFF1E66F5), // Blue
+
+  // Error Colors
+  error: Color(0xFFD20F39), // Red
+  onError: Color(0xFFEFF1F5), // Base
+  errorContainer: Color(0xFFCE8FA4), // Red-34% + Surface 0
+  onErrorContainer: Color(0xFFD20F39), // Red
+
+  // Basic Surface Colors
+  surface: Color(0xFFEFF1F5), // (Background) Base
+  onSurface: Color(0xFF4C4F69), // (Main-text) Text
+  onSurfaceVariant: Color(0xFF5C5F77), // (Icon & Subtext) Subtext 1
+
+  // Surface Level Colors
+  surfaceContainerLowest: Color(0xFFEFF1F5), // Base
+  surfaceContainerLow: Color(0xFFE6E9EF), // Mantle
+  surfaceContainer: Color(0xFFDCE0E8), // Crust
+  surfaceContainerHigh: Color(0xFFCCD0DA), // Surface 0
+  surfaceContainerHighest: Color(0xFFBCC0CC), // Surface 1
+
+  // Outline Colors
+  outline: Color(0xFFACB0BE), // Surface 2
+  outlineVariant: Color(0xFFCCD0DA), // Surface 0
+);
+
 const catppuccinMocha = ColorScheme.dark(
   // Primary Colors
   primary: Color(0xFFCBA6F7), // Mauve
@@ -46,7 +86,7 @@ const catppuccinMocha = ColorScheme.dark(
   // Secondary Colors
   secondary: Color(0xFFF5C2E7), // Pink
   onSecondary: Color(0xFF313244), // Surface 0
-  secondaryContainer: Color(0xFFF5C2E7), // Pink-34% + Surface 0 
+  secondaryContainer: Color(0xFF73637B), // Pink-34% + Surface 0 
   onSecondaryContainer: Color(0xFFF5C2E7), // Pink
 
   // Tertiary Colors
@@ -89,12 +129,13 @@ enum EmoticThemeMode {
   light,
   dark,
   black,
-  catppuccin;
+  catppuccin,
+  catppuccinLatte;
 
   ThemeMode toThemeMode() {
     return switch (this) {
       EmoticThemeMode.system => ThemeMode.system,
-      EmoticThemeMode.light => ThemeMode.light,
+      EmoticThemeMode.light || EmoticThemeMode.catppuccinLatte => ThemeMode.light,
       EmoticThemeMode.dark || EmoticThemeMode.black || EmoticThemeMode.catppuccin => ThemeMode.dark,
     };
   }
@@ -102,5 +143,6 @@ enum EmoticThemeMode {
   bool get isPureBlack {
     return this == EmoticThemeMode.black ? true : false;
   }
+  bool get isCatppuccinLatte => this == EmoticThemeMode.catppuccinLatte;
   bool get isCatppuccin => this == EmoticThemeMode.catppuccin;
 }
