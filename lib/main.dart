@@ -84,6 +84,9 @@ class EmoticApp extends StatelessWidget {
                 theme: getAppTheme(
                   colorScheme: lightDynamic,
                   brightness: Brightness.light,
+                  isCatppuccinLatte: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isCatppuccinLatte
+                      : false,
                 ),
                 darkTheme: getAppTheme(
                   colorScheme: darkDynamic,
