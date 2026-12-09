@@ -4,6 +4,7 @@ ThemeData getAppTheme({
   required ColorScheme? colorScheme,
   required Brightness brightness,
   bool isPureBlack = false,
+  bool isCatppuccin = false,
 }) {
   return ThemeData(
     pageTransitionsTheme: const PageTransitionsTheme(
@@ -18,7 +19,9 @@ ThemeData getAppTheme({
       "Roboto",
     ],
     useMaterial3: true,
-    colorScheme: isPureBlack
+    colorScheme: isCatppuccin
+        ? catppuccinMocha
+        : isPureBlack
         ? colorScheme?.copyWith(
             surface: Colors.black,
             surfaceContainer: _pureBlackSurface, // Context menu background
@@ -33,6 +36,25 @@ ThemeData getAppTheme({
   );
 }
 
+ const catppuccinMocha = ColorScheme.dark(
+  // Primary Colors
+  primary: Color(0xFFCBA6F7), // Mauve
+  onPrimary: Color(0xFF1E1E2E), // Base
+  primaryContainer: Color(0xFF7E6C9D), // Mauve + Surface 0
+  onPrimaryContainer: Color(0xFFBAC2DE), // Subtext 1
+  // Error Colors
+  error: Color(0xFFF38BA8), // Red
+  onError: Color(0xFF1E1E2E), // Base
+  // Surface Colors
+  surface: Color(0xFF1E1E2E), // Base (app bg)
+  onSurface: Color(0xFFCDD6F4), // Text (app text)
+  surfaceContainerLowest: Color(0×FF11111B), // Crust
+  surfaceContainerLow: Color(0×FF181825), // Mantle
+  surfaceContainer: Color(0xFF1E1E2E), // Base
+  surfaceContainerHigh: Color(0xFF313244), // Surface 0
+  surfaceContainerHighest: Color(0xFF45475A), // Surface 1
+ );
+
 final _pureBlackSurface = Color.lerp(
   Colors.grey.shade900,
   Colors.black,
@@ -43,17 +65,19 @@ enum EmoticThemeMode {
   system,
   light,
   dark,
-  black;
+  black,
+  catppuccin;
 
   ThemeMode toThemeMode() {
     return switch (this) {
       EmoticThemeMode.system => ThemeMode.system,
       EmoticThemeMode.light => ThemeMode.light,
-      EmoticThemeMode.dark || EmoticThemeMode.black => ThemeMode.dark,
+      EmoticThemeMode.dark || EmoticThemeMode.black || EmoticThemeMode.catppuccin => ThemeMode.dark,
     };
   }
 
   bool get isPureBlack {
     return this == EmoticThemeMode.black ? true : false;
   }
+  bool get isCatppuccin => this == EmoticThemeMode.catppuccin;
 }
