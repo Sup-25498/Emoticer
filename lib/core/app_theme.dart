@@ -48,8 +48,8 @@ ThemeData getAppTheme({
   // Surface Colors
   surface: Color(0xFF1E1E2E), // Base (app bg)
   onSurface: Color(0xFFCDD6F4), // Text (app text)
-  surfaceContainerLowest: Color(0×FF11111B), // Crust
-  surfaceContainerLow: Color(0×FF181825), // Mantle
+  surfaceContainerLowest: Color(0xFF11111B), // Crust
+  surfaceContainerLow: Color(0xFF181825), // Mantle
   surfaceContainer: Color(0xFF1E1E2E), // Base
   surfaceContainerHigh: Color(0xFF313244), // Surface 0
   surfaceContainerHighest: Color(0xFF45475A), // Surface 1
