@@ -204,6 +204,7 @@
   "light": "Light",
   "dark": "Dark",
   "black": "Black",
+  "catppuccin": "Catppuccin",
 
   "emoticon_text_size": "Emoticon text size",
   "emotipics_column_count": "Emotipics column count",
