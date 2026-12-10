@@ -97,6 +97,12 @@ class EmoticApp extends StatelessWidget {
                   isCatppuccin: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isCatppuccin
                       : false,
+                  isCatppuccinFrappe: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isCatppuccinFrappe
+                      : false,
+                  isCatppuccinMacchiato: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isCatppuccinMacchiato
+                      : false,
                 ),
                 themeMode: (state is GlobalSettingsLoaded)
                     ? state.settings.emoticThemeMode.toThemeMode()
