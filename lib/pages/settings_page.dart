@@ -164,7 +164,7 @@ class SettingsPage extends StatelessWidget {
                                 title: Text(l10n.theme_mode),
                                 trailing: DropdownMenu(
                                   initialSelection:
-                                      settings.emoticThemeMode == EmoticThemeMode.catppuccinLatte || settings.emoticThemeMode == EmoticThemeMode.catppuccinFrappe || settings.emoticThemeMode == EmoticThemeMode.catppuccinMacchiato ? EmoticThemeMode.catppuccin : settings.emoticThemeMode,
+                                      settings.emoticThemeMode == EmoticThemeMode.catppuccinLatte || settings.emoticThemeMode == EmoticThemeMode.catppuccinFrappe || settings.emoticThemeMode == EmoticThemeMode.catppuccinMacchiato ? EmoticThemeMode.catppuccin : settings.emoticThemeMode == EmoticThemeMode.everforestLight || settings.emoticThemeMode == EmoticThemeMode.everforestBlack ? EmoticThemeMode.everforest : settings.emoticThemeMode,
                                   onSelected: (emoticThemeMode) async {
                                     await context
                                         .read<GlobalSettingsCubit>()
@@ -194,6 +194,10 @@ class SettingsPage extends StatelessWidget {
                                     DropdownMenuEntry(
                                       value: EmoticThemeMode.catppuccin,
                                       label: l10n.catppuccin,
+                                    ),
+                                    DropdownMenuEntry(
+                                      value: EmoticThemeMode.everforest,
+                                      label: l10n.everforest,
                                     ),
                                   ],
                                 ),
@@ -228,6 +232,36 @@ class SettingsPage extends StatelessWidget {
                                       DropdownMenuEntry(
                                         value: EmoticThemeMode.catppuccin,
                                         label: l10n.catppuccinMocha,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              if (settings.emoticThemeMode == EmoticThemeMode.everforest || settings.emoticThemeMode == EmoticThemeMode.everforestLight || settings.emoticThemeMode == EmoticThemeMode.everforestBlack)
+                                ListTile(
+                                  title: Text(l10n.everforest_mode),
+                                  trailing: DropdownMenu(
+                                    initialSelection: settings.emoticThemeMode,
+                                    onSelected: (emoticThemeMode) async {
+                                      await context
+                                          .read<GlobalSettingsCubit>()
+                                          .saveSettings(
+                                            settings.copyWith(
+                                              emoticThemeMode: emoticThemeMode,
+                                            ),
+                                          );
+                                    },
+                                    dropdownMenuEntries: [
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.everforestLight,
+                                        label: l10n.light,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.everforest,
+                                        label: l10n.dark,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.everforestBlack,
+                                        label: l10n.black,
                                       ),
                                     ],
                                   ),
