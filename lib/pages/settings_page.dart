@@ -163,7 +163,8 @@ class SettingsPage extends StatelessWidget {
                               ListTile(
                                 title: Text(l10n.theme_mode),
                                 trailing: DropdownMenu(
-                                  initialSelection: settings.emoticThemeMode,
+                                  initialSelection:
+                                      settings.emoticThemeMode == EmoticThemeMode.catppuccinLatte || settings.emoticThemeMode == EmoticThemeMode.catppuccinFrappe || settings.emoticThemeMode == EmoticThemeMode.catppuccinMacchiato ? EmoticThemeMode.catppuccin : settings.emoticThemeMode,
                                   onSelected: (emoticThemeMode) async {
                                     await context
                                         .read<GlobalSettingsCubit>()
@@ -194,13 +195,43 @@ class SettingsPage extends StatelessWidget {
                                       value: EmoticThemeMode.catppuccin,
                                       label: l10n.catppuccin,
                                     ),
-                                    DropdownMenuEntry(
-                                      value: EmoticThemeMode.catppuccinLatte,
-                                      label: "Catppuccin Latte",
-                                    ),
                                   ],
                                 ),
                               ),
+                              if (settings.emoticThemeMode == EmoticThemeMode.catppuccin || settings.emoticThemeMode == EmoticThemeMode.catppuccinLatte || settings.emoticThemeMode == EmoticThemeMode.catppuccinFrappe || settings.emoticThemeMode == EmoticThemeMode.catppuccinMacchiato)
+                                ListTile(
+                                  title: Text(l10n.catppuccin_mode),
+                                  trailing: DropdownMenu(
+                                    initialSelection: settings.emoticThemeMode,
+                                    onSelected: (emoticThemeMode) async {
+                                      await context
+                                          .read<GlobalSettingsCubit>()
+                                          .saveSettings(
+                                            settings.copyWith(
+                                              emoticThemeMode: emoticThemeMode,
+                                            ),
+                                          );
+                                    },
+                                    dropdownMenuEntries: [
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.catppuccinLatte,
+                                        label: l10n.catppuccinLatte,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.catppuccinFrappe,
+                                        label: l10n.catppuccinFrappe,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.catppuccinMacchiato,
+                                        label: l10n.catppuccinMacchiato,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.catppuccin,
+                                        label: l10n.catppuccinMocha,
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ListTile(
                                 title: Text(l10n.emoticon_text_size),
                                 trailing: DropdownMenu(
