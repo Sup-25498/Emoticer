@@ -87,6 +87,9 @@ class EmoticApp extends StatelessWidget {
                   isCatppuccinLatte: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isCatppuccinLatte
                       : false,
+                  isEverforestLight: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isEverforestLight
+                      : false,
                 ),
                 darkTheme: getAppTheme(
                   colorScheme: darkDynamic,
@@ -102,6 +105,12 @@ class EmoticApp extends StatelessWidget {
                       : false,
                   isCatppuccinMacchiato: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isCatppuccinMacchiato
+                      : false,
+                  isEverforest: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isEverforest
+                      : false,
+                  isEverforestBlack: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isEverforestBlack
                       : false,
                 ),
                 themeMode: (state is GlobalSettingsLoaded)
