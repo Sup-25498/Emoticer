@@ -210,32 +210,32 @@ const catppuccinMocha = ColorScheme.dark(
 const everforestLight = ColorScheme.light(
   // Primary Colors ~ Everforest Light
   primary: Color(0xFF8DA101), // Green
-  onPrimary: Color(0xFFD3C6AA), // Dark: Foreground
+  onPrimary: Color(0xFF5C6A72), // Foreground
   primaryContainer: Color(0xFFCFD68C), // Green-34% + Background Green
   onPrimaryContainer: Color(0xFF8DA101), // Green
 
   // Secondary Colors ~ Everforest Light
   secondary: Color(0xFF35A77C), // Aqua
-  onSecondary: Color(0xFFD3C6AA), // Dark: Foreground
+  onSecondary: Color(0xFF5C6A72), // Foreground
   secondaryContainer: Color(0xFFB1D8B5), // Aqua-34% + Background Green
   onSecondaryContainer: Color(0xFF35A77C), // Aqua
 
   // Tertiary Colors ~ Everforest Light
   tertiary: Color(0xFFDFA000), // Yellow
-  onTertiary: Color(0xFFD3C6AA), // Dark: Foreground
+  onTertiary: Color(0xFF5C6A72), // Foreground
   tertiaryContainer: Color(0xFFEAD68B), // Yellow-34% + Background Green
   onTertiaryContainer: Color(0xFFDFA000), // Yellow
 
   // Error Colors ~ Everforest Light
   error: Color(0xFFF85552), // Red
-  onError: Color(0xFFD3C6AA), // Dark: Foreground
+  onError: Color(0xFF5C6A72), // Foreground
   errorContainer: Color(0xFFF3BCA7), // Red-34% + Background Green
   onErrorContainer: Color(0xFFF85552), // Red
 
   // Basic Surface Colors ~ Everforest Light
-  surface: Color(0xFFF0F1D2), // (Background) Background Green
-  onSurface: Color(0xFF232A2E), // (Main-text) Dark: Background Dim
-  onSurfaceVariant: Color(0xFF2D353B), // (Icon & Subtext) Dark: Background 0
+  surface: Color(0xFFFDF6E3), // (Background) Background 0
+  onSurface: Color(0xFF5C6A72), // (Main-text) Foreground
+  onSurfaceVariant: Color(0xFF5C6A72), // (Icon & Subtext) Foreground
 
   // Surface Level Colors ~ Everforest Light
   surfaceContainerLowest: Color(0xFFFDF6E3), // Background 0
@@ -252,32 +252,32 @@ const everforestLight = ColorScheme.light(
 const everforestDark = ColorScheme.dark(
   // Primary Colors ~ Everforest Dark
   primary: Color(0xFFA7C080), // Green
-  onPrimary: Color(0xFF5C6A72), // Light: Foreground
+  onPrimary: Color(0xFFD3C6AA), // Foreground
   primaryContainer: Color(0xFF64765A), // Green-34% + Background Green
   onPrimaryContainer: Color(0xFFA7C080), // Green
 
   // Secondary Colors ~ Everforest Dark
   secondary: Color(0xFF83C092), // Aqua
-  onSecondary: Color(0xFF5C6A72), // Light: Foreground
+  onSecondary: Color(0xFFD3C6AA), // Foreground
   secondaryContainer: Color(0xFF587660), // Aqua-34% + Background Green
   onSecondaryContainer: Color(0xFF83C092), // Aqua
 
   // Tertiary Colors ~ Everforest Dark
   tertiary: Color(0xFFDBBC7F), // Yellow
-  onTertiary: Color(0xFF5C6A72), // Light: Foreground
+  onTertiary: Color(0xFFD3C6AA), // Foreground
   tertiaryContainer: Color(0xFF76745A), // Yellow-34% + Background Green
   onTertiaryContainer: Color(0xFFDBBC7F), // Yellow
 
   // Error Colors ~ Everforest Dark
   error: Color(0xFFE67E80), // Red
-  onError: Color(0xFF5C6A72), // Light: Foreground
+  onError: Color(0xFFD3C6AA), // Foreground
   errorContainer: Color(0xFF79605A), // Red-34% + Background Green
   onErrorContainer: Color(0xFFE67E80), // Red
 
   // Basic Surface Colors ~ Everforest Dark
-  surface: Color(0xFF425047), // (Background) Background Green
-  onSurface: Color(0xFFFDF6E3), // (Main-text) Light: Background 0
-  onSurfaceVariant: Color(0xFFEFEBD4), // (Icon & Subtext) Light: Background Dim
+  surface: Color(0xFF2D353B), // (Background) Background 0
+  onSurface: Color(0xFFD3C6AA), // (Main-text) Foreground
+  onSurfaceVariant: Color(0xFFD3C6AA), // (Icon & Subtext) Foreground
 
   // Surface Level Colors ~ Everforest Dark
   surfaceContainerLowest: Color(0xFF2D353B), // Background 0
@@ -299,6 +299,9 @@ final everforestBlack = everforestDark.copyWith(
             surfaceContainerHigh: _pureBlackSurface,
             surfaceContainerHighest: _pureBlackSurface,
             surfaceContainerLowest: _pureBlackSurface,
+            // Outline Colors ~ Everforest Black
+            outline: Color(0xFF7A8478), // Grey 0
+            outlineVariant: Color(0xFF56635F), // Background 5
 );
 
 final _pureBlackSurface = Color.lerp(
