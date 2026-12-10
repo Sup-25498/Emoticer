@@ -8,6 +8,9 @@ ThemeData getAppTheme({
   bool isCatppuccinFrappe = false,
   bool isCatppuccinMacchiato = false,
   bool isCatppuccin = false,
+  bool isEverforest = false,
+  bool isEverforestLight = false,
+  bool isEverforestBlack = false,
 }) {
   return ThemeData(
     pageTransitionsTheme: const PageTransitionsTheme(
@@ -22,7 +25,7 @@ ThemeData getAppTheme({
       "Roboto",
     ],
     useMaterial3: true,
-    colorScheme: isCatppuccinLatte ? catppuccinLatte : isCatppuccinFrappe ? catppuccinFrappe : isCatppuccinMacchiato ? catppuccinMacchiato : isCatppuccin ? catppuccinMocha : isPureBlack ? colorScheme?.copyWith(
+    colorScheme: isCatppuccinLatte ? catppuccinLatte : isCatppuccinFrappe ? catppuccinFrappe : isCatppuccinMacchiato ? catppuccinMacchiato : isCatppuccin ? catppuccinMocha : isEverforestLight ? everforestLight : isEverforest ? everforestDark : isEverforestBlack ? everforestBlack : isPureBlack ? colorScheme?.copyWith(
             surface: Colors.black,
             surfaceContainer: _pureBlackSurface, // Context menu background
             surfaceContainerLow:
@@ -204,6 +207,100 @@ const catppuccinMocha = ColorScheme.dark(
   outlineVariant: Color(0xFF313244), // Surface 0
 );
 
+const everforestLight = ColorScheme.light(
+  // Primary Colors ~ Everforest Light
+  primary: Color(0xFF8DA101), // Green
+  onPrimary: Color(0xFFD3C6AA), // Dark: Foreground
+  primaryContainer: Color(0xFFCFD68C), // Green-34% + Background Green
+  onPrimaryContainer: Color(0xFF8DA101), // Green
+
+  // Secondary Colors ~ Everforest Light
+  secondary: Color(0xFF35A77C), // Aqua
+  onSecondary: Color(0xFFD3C6AA), // Dark: Foreground
+  secondaryContainer: Color(0xFFB1D8B5), // Aqua-34% + Background Green
+  onSecondaryContainer: Color(0xFF35A77C), // Aqua
+
+  // Tertiary Colors ~ Everforest Light
+  tertiary: Color(0xFFDFA000), // Yellow
+  onTertiary: Color(0xFFD3C6AA), // Dark: Foreground
+  tertiaryContainer: Color(0xFFEAD68B), // Yellow-34% + Background Green
+  onTertiaryContainer: Color(0xFFDFA000), // Yellow
+
+  // Error Colors ~ Everforest Light
+  error: Color(0xFFF85552), // Red
+  onError: Color(0xFFD3C6AA), // Dark: Foreground
+  errorContainer: Color(0xFFF3BCA7), // Red-34% + Background Green
+  onErrorContainer: Color(0xFFF85552), // Red
+
+  // Basic Surface Colors ~ Everforest Light
+  surface: Color(0xFFF0F1D2), // (Background) Background Green
+  onSurface: Color(0xFF232A2E), // (Main-text) Dark: Background Dim
+  onSurfaceVariant: Color(0xFF2D353B), // (Icon & Subtext) Dark: Background 0
+
+  // Surface Level Colors ~ Everforest Light
+  surfaceContainerLowest: Color(0xFFFDF6E3), // Background 0
+  surfaceContainerLow: Color(0xFFF4F0D9), // Background 1
+  surfaceContainer: Color(0xFFEFEBD4), // Background 2
+  surfaceContainerHigh: Color(0xFFE0DCC7), // Background 4
+  surfaceContainerHighest: Color(0xFFBDC3AF), // Background 5
+
+  // Outline Colors ~ Everforest Light
+  outline: Color(0xFF829181), // Grey 2
+  outlineVariant: Color(0xFFA6B0A0), // Grey 0
+);
+
+const everforestDark = ColorScheme.dark(
+  // Primary Colors ~ Everforest Dark
+  primary: Color(0xFFA7C080), // Green
+  onPrimary: Color(0xFF5C6A72), // Light: Foreground
+  primaryContainer: Color(0xFF64765A), // Green-34% + Background Green
+  onPrimaryContainer: Color(0xFFA7C080), // Green
+
+  // Secondary Colors ~ Everforest Dark
+  secondary: Color(0xFF83C092), // Aqua
+  onSecondary: Color(0xFF5C6A72), // Light: Foreground
+  secondaryContainer: Color(0xFF587660), // Aqua-34% + Background Green
+  onSecondaryContainer: Color(0xFF83C092), // Aqua
+
+  // Tertiary Colors ~ Everforest Dark
+  tertiary: Color(0xFFDBBC7F), // Yellow
+  onTertiary: Color(0xFF5C6A72), // Light: Foreground
+  tertiaryContainer: Color(0xFF76745A), // Yellow-34% + Background Green
+  onTertiaryContainer: Color(0xFFDBBC7F), // Yellow
+
+  // Error Colors ~ Everforest Dark
+  error: Color(0xFFE67E80), // Red
+  onError: Color(0xFF5C6A72), // Light: Foreground
+  errorContainer: Color(0xFF79605A), // Red-34% + Background Green
+  onErrorContainer: Color(0xFFE67E80), // Red
+
+  // Basic Surface Colors ~ Everforest Dark
+  surface: Color(0xFF425047), // (Background) Background Green
+  onSurface: Color(0xFFFDF6E3), // (Main-text) Light: Background 0
+  onSurfaceVariant: Color(0xFFEFEBD4), // (Icon & Subtext) Light: Background Dim
+
+  // Surface Level Colors ~ Everforest Dark
+  surfaceContainerLowest: Color(0xFF2D353B), // Background 0
+  surfaceContainerLow: Color(0xFF343F44), // Background 1
+  surfaceContainer: Color(0xFF3D484D), // Background 2
+  surfaceContainerHigh: Color(0xFF4F585E), // Background 4
+  surfaceContainerHighest: Color(0xFF56635F), // Background 5
+
+  // Outline Colors ~ Everforest Dark
+  outline: Color(0xFF9DA9A0), // Grey 2
+  outlineVariant: Color(0xFF7A8478), // Grey 0
+);
+
+final everforestBlack = everforestDark.copyWith(
+            surface: Colors.black,
+            surfaceContainer: _pureBlackSurface, // Context menu background
+            surfaceContainerLow:
+                _pureBlackSurface, // Left drawer, bottom sheet background
+            surfaceContainerHigh: _pureBlackSurface,
+            surfaceContainerHighest: _pureBlackSurface,
+            surfaceContainerLowest: _pureBlackSurface,
+);
+
 final _pureBlackSurface = Color.lerp(
   Colors.grey.shade900,
   Colors.black,
@@ -218,13 +315,16 @@ enum EmoticThemeMode {
   catppuccin,
   catppuccinLatte,
   catppuccinFrappe,
-  catppuccinMacchiato;
+  catppuccinMacchiato,
+  everforest,
+  everforestLight,
+  everforestBlack;
 
   ThemeMode toThemeMode() {
     return switch (this) {
       EmoticThemeMode.system => ThemeMode.system,
-      EmoticThemeMode.light || EmoticThemeMode.catppuccinLatte => ThemeMode.light,
-      EmoticThemeMode.dark || EmoticThemeMode.black || EmoticThemeMode.catppuccin || EmoticThemeMode.catppuccinFrappe || EmoticThemeMode.catppuccinMacchiato => ThemeMode.dark,
+      EmoticThemeMode.light || EmoticThemeMode.catppuccinLatte || EmoticThemeMode.everforestLight => ThemeMode.light,
+      EmoticThemeMode.dark || EmoticThemeMode.black || EmoticThemeMode.catppuccin || EmoticThemeMode.catppuccinFrappe || EmoticThemeMode.catppuccinMacchiato || EmoticThemeMode.everforest || EmoticThemeMode.everforestBlack => ThemeMode.dark,
     };
   }
 
@@ -235,4 +335,7 @@ enum EmoticThemeMode {
   bool get isCatppuccinFrappe => this == EmoticThemeMode.catppuccinFrappe;
   bool get isCatppuccinMacchiato => this == EmoticThemeMode.catppuccinMacchiato;
   bool get isCatppuccin => this == EmoticThemeMode.catppuccin;
+  bool get isEverforest => this == EmoticThemeMode.everforest;
+  bool get isEverforestLight => this == EmoticThemeMode.everforestLight;
+  bool get isEverforestBlack => this == EmoticThemeMode.everforestBlack;
 }
