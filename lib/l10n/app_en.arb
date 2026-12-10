@@ -205,6 +205,11 @@
   "dark": "Dark",
   "black": "Black",
   "catppuccin": "Catppuccin",
+  "catppuccin_mode": "Catppuccin mode",
+  "catppuccinLatte": "Latte",
+  "catppuccinFrappe": "Frappé",
+  "catppuccinMacchiato": "Macchiato",
+  "catppuccinMocha": "Mocha",
 
   "emoticon_text_size": "Emoticon text size",
   "emotipics_column_count": "Emotipics column count",
