@@ -211,25 +211,25 @@ const everforestLight = ColorScheme.light(
   // Primary Colors ~ Everforest Light
   primary: Color(0xFF8DA101), // Green
   onPrimary: Color(0xFF5C6A72), // Foreground
-  primaryContainer: Color(0xFFCFD68C), // Green-34% + Background Green
+  primaryContainer: Color(0x80CFD68C), // Green-34% + Background Green × 50% Opacity
   onPrimaryContainer: Color(0xFF8DA101), // Green
 
   // Secondary Colors ~ Everforest Light
   secondary: Color(0xFF35A77C), // Aqua
   onSecondary: Color(0xFF5C6A72), // Foreground
-  secondaryContainer: Color(0xFFB1D8B5), // Aqua-34% + Background Green
+  secondaryContainer: Color(0x80B1D8B5), // Aqua-34% + Background Green × 50% Opacity
   onSecondaryContainer: Color(0xFF35A77C), // Aqua
 
   // Tertiary Colors ~ Everforest Light
   tertiary: Color(0xFFDFA000), // Yellow
   onTertiary: Color(0xFF5C6A72), // Foreground
-  tertiaryContainer: Color(0xFFEAD68B), // Yellow-34% + Background Green
+  tertiaryContainer: Color(0x80EAD68B), // Yellow-34% + Background Green × 50% Opacity
   onTertiaryContainer: Color(0xFFDFA000), // Yellow
 
   // Error Colors ~ Everforest Light
   error: Color(0xFFF85552), // Red
   onError: Color(0xFF5C6A72), // Foreground
-  errorContainer: Color(0xFFF3BCA7), // Red-34% + Background Green
+  errorContainer: Color(0x80F3BCA7), // Red-34% + Background Green × 50% Opacity
   onErrorContainer: Color(0xFFF85552), // Red
 
   // Basic Surface Colors ~ Everforest Light
@@ -253,25 +253,25 @@ const everforestDark = ColorScheme.dark(
   // Primary Colors ~ Everforest Dark
   primary: Color(0xFFA7C080), // Green
   onPrimary: Color(0xFFD3C6AA), // Foreground
-  primaryContainer: Color(0xFF64765A), // Green-34% + Background Green
+  primaryContainer: Color(0xFF425047), // Background Green
   onPrimaryContainer: Color(0xFFA7C080), // Green
 
   // Secondary Colors ~ Everforest Dark
   secondary: Color(0xFF83C092), // Aqua
   onSecondary: Color(0xFFD3C6AA), // Foreground
-  secondaryContainer: Color(0xFF587660), // Aqua-34% + Background Green
+  secondaryContainer: Color(0xFF425047), // Background Green
   onSecondaryContainer: Color(0xFF83C092), // Aqua
 
   // Tertiary Colors ~ Everforest Dark
   tertiary: Color(0xFFDBBC7F), // Yellow
   onTertiary: Color(0xFFD3C6AA), // Foreground
-  tertiaryContainer: Color(0xFF76745A), // Yellow-34% + Background Green
+  tertiaryContainer: Color(0xFF4D4C43), // Background Yellow
   onTertiaryContainer: Color(0xFFDBBC7F), // Yellow
 
   // Error Colors ~ Everforest Dark
   error: Color(0xFFE67E80), // Red
   onError: Color(0xFFD3C6AA), // Foreground
-  errorContainer: Color(0xFF79605A), // Red-34% + Background Green
+  errorContainer: Color(0xFF514045), // Background Red
   onErrorContainer: Color(0xFFE67E80), // Red
 
   // Basic Surface Colors ~ Everforest Dark
