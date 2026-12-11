@@ -45,11 +45,12 @@ class EmoticApp extends StatelessWidget {
                 builder: (context, child) {
   // Way to resolve TopBar and NavBar of Android System UI
                   final isDark = Theme.of(context).brightness == Brightness.dark;
+                  final scheme = Theme.of(context).colorScheme;
                   return AnnotatedRegion<SystemUiOverlayStyle>(
                     value: SystemUiOverlayStyle(
                       statusBarIconBrightness:
                           isDark ? Brightness.light : Brightness.dark,
-                      systemNavigationBarColor: isDark ? Colors.black : Colors.white,
+                      systemNavigationBarColor: isDark ? scheme.surfaceContainerLow : Colors.white,
                       systemNavigationBarIconBrightness:
                           isDark ? Brightness.light : Brightness.dark,
                     ),
@@ -87,6 +88,9 @@ class EmoticApp extends StatelessWidget {
                   isCatppuccinLatte: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isCatppuccinLatte
                       : false,
+                  isNord: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isNord
+                      : false,
                   isEverforestLight: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isEverforestLight
                       : false,
@@ -105,6 +109,12 @@ class EmoticApp extends StatelessWidget {
                       : false,
                   isCatppuccinMacchiato: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isCatppuccinMacchiato
+                      : false,
+                  isNordDark: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isNordDark
+                      : false,
+                  isNordBlack: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isNordBlack
                       : false,
                   isEverforest: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isEverforest
