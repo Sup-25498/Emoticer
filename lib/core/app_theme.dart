@@ -8,6 +8,9 @@ ThemeData getAppTheme({
   bool isCatppuccinFrappe = false,
   bool isCatppuccinMacchiato = false,
   bool isCatppuccin = false,
+  bool isNord = false,
+  bool isNordDark = false,
+  bool isNordBlack = false,
   bool isEverforest = false,
   bool isEverforestLight = false,
   bool isEverforestBlack = false,
@@ -25,7 +28,7 @@ ThemeData getAppTheme({
       "Roboto",
     ],
     useMaterial3: true,
-    colorScheme: isCatppuccinLatte ? catppuccinLatte : isCatppuccinFrappe ? catppuccinFrappe : isCatppuccinMacchiato ? catppuccinMacchiato : isCatppuccin ? catppuccinMocha : isEverforestLight ? everforestLight : isEverforest ? everforestDark : isEverforestBlack ? everforestBlack : isPureBlack ? colorScheme?.copyWith(
+    colorScheme: isCatppuccinLatte ? catppuccinLatte : isCatppuccinFrappe ? catppuccinFrappe : isCatppuccinMacchiato ? catppuccinMacchiato : isCatppuccin ? catppuccinMocha : isNord ? nordLight : isNordDark ? nordDark : isNordBlack ? nordBlack : isEverforestLight ? everforestLight : isEverforest ? everforestDark : isEverforestBlack ? everforestBlack : isPureBlack ? colorScheme?.copyWith(
             surface: Colors.black,
             surfaceContainer: _pureBlackSurface, // Context menu background
             surfaceContainerLow:
@@ -43,25 +46,25 @@ const catppuccinLatte = ColorScheme.light(
   // Primary Colors ~ Latte
   primary: Color(0xFF8839EF), // Mauve
   onPrimary: Color(0xFFEFF1F5), // Base
-  primaryContainer: Color(0xFFC6AEEF), // Mauve-34% + Mantle
+  primaryContainer: Color(0xFFD5C4F4), // Mauve-25% + Base
   onPrimaryContainer: Color(0xFF8839EF), // Mauve
 
   // Secondary Colors ~ Latte
   secondary: Color(0xFFEA76CB), // Pink
   onSecondary: Color(0xFFEFF1F5), // Base
-  secondaryContainer: Color(0xFFE7C2E3), // Pink-34% + Mantle
+  secondaryContainer: Color(0xFFEED3EB), // Pink-25% + Base
   onSecondaryContainer: Color(0xFFEA76CB), // Pink
 
   // Tertiary Colors ~ Latte
   tertiary: Color(0xFF1E66F5), // Blue
   onTertiary: Color(0xFFEFF1F5), // Base
-  tertiaryContainer: Color(0xFFA3BDF1), // Blue-34% + Mantle
+  tertiaryContainer: Color(0xFFBBCFF5), // Blue-25% + Base
   onTertiaryContainer: Color(0xFF1E66F5), // Blue
 
   // Error Colors ~ Latte
   error: Color(0xFFD20F39), // Red
   onError: Color(0xFFEFF1F5), // Base
-  errorContainer: Color(0xFFDF9FB2), // Red-34% + Mantle
+  errorContainer: Color(0xFFE8B9C7), // Red-25% + Base
   onErrorContainer: Color(0xFFD20F39), // Red
 
   // Basic Surface Colors ~ Latte
@@ -207,29 +210,126 @@ const catppuccinMocha = ColorScheme.dark(
   outlineVariant: Color(0xFF313244), // Surface 0
 );
 
+const nordLight = ColorScheme.light(
+  // Primary Colors ~ Nord Light
+  primary: Color(0xFF88C0D0), // Frost Cyan
+  onPrimary: Color(0xFFECEFF4), // Snow Storm
+  primaryContainer: Color(0xFFCADFE8), // FrostCyan-34% + Snow Storm
+  onPrimaryContainer: Color(0xFF88C0D0), // Frost Cyan
+
+  // Secondary Colors ~ Nord Light
+  secondary: Color(0xFF5E81AC), // Frost Blue
+  onSecondary: Color(0xFFECEFF4), // Snow Storm
+  secondaryContainer: Color(0xFFBCCADC), // FrostBlue-34% + Snow Storm
+  onSecondaryContainer: Color(0xFF5E81AC), // Frost Blue
+
+  // Tertiary Colors ~ Nord Light
+  tertiary: Color(0xFF8FBCBB), // Frost Aqua
+  onTertiary: Color(0xFFECEFF4), // Snow Storm
+  tertiaryContainer: Color(0xFFCDDEE1), // FrostAqua-34% + Snow Storm
+  onTertiaryContainer: Color(0xFF8FBCBB), // Frost Aqua
+
+  // Error Colors ~ Nord Light
+  error: Color(0xFFBF616A), // Aurora Red
+  onError: Color(0xFFECEFF4), // Snow Storm
+  errorContainer: Color(0xFFDDBFC5), // AuroraRed-34% + Snow Storm
+  onErrorContainer: Color(0xFFBF616A), // Aurora Red
+
+  // Basic Surface Colors ~ Nord Light
+  surface: Color(0xFFECEFF4), // (Background) Snow Storm
+  onSurface: Color(0xFF2E3440), // (Main-text) Polar Night
+  onSurfaceVariant: Color(0xFF3B4252), // (Icon & Subtext) Polar Night High1
+
+  // Surface Level Colors ~ Nord Light
+  surfaceContainerLowest: Color(0xFFECEFF4), // Snow Storm
+  surfaceContainerLow: Color(0xFFE5E9F0), // Snow Storm Mid
+  surfaceContainer: Color(0xFFE5E9F0), // Snow Storm Mid
+  surfaceContainerHigh: Color(0xFFE5E9F0), // Snow Storm Mid
+  surfaceContainerHighest: Color(0xFFD8DEE9), // Snow Storm Highest
+
+  // Outline Colors ~ Nord Light
+  outline: Color(0xFFC5CBD5), // Snow Storm Highest + Black-9%
+  outlineVariant: Color(0xFFD8DEE9), // Snow Storm Highest
+);
+
+const nordDark = ColorScheme.dark(
+  // Primary Colors ~ Nord Dark
+  primary: Color(0xFF88C0D0), // Frost Cyan
+  onPrimary: Color(0xFF3B4252), // Polar Night High1
+  primaryContainer: Color(0xFF556C7D), // FrostCyan-34% + Polar Night High1
+  onPrimaryContainer: Color(0xFF88C0D0), // Frost Cyan
+
+  // Secondary Colors ~ Nord Dark
+  secondary: Color(0xFF5E81AC), // Frost Blue
+  onSecondary: Color(0xFF3B4252), // Polar Night High1
+  secondaryContainer: Color(0xFF475770), // FrostBlue-34% + Polar Night High1
+  onSecondaryContainer: Color(0xFF5E81AC), // Frost Blue
+
+  // Tertiary Colors ~ Nord Dark
+  tertiary: Color(0xFF8FBCBB), // Frost Aqua
+  onTertiary: Color(0xFF3B4252), // Polar Night High1
+  tertiaryContainer: Color(0xFF576B75), // FrostAqua-34% + Polar Night High1
+  onTertiaryContainer: Color(0xFF8FBCBB), // Frost Aqua
+
+  // Error Colors ~ Nord Dark
+  error: Color(0xFFBF616A), // Aurora Red
+  onError: Color(0xFF3B4252), // Polar Night High1
+  errorContainer: Color(0xFF684C5A), // AuroraRed-34% + Polar Night High1
+  onErrorContainer: Color(0xFFBF616A), // Aurora Red
+
+  // Basic Surface Colors ~ Nord Dark
+  surface: Color(0xFF2E3440), // (Background) Polar Night
+  onSurface: Color(0xFFECEFF4), // (Main-text) Snow Storm
+  onSurfaceVariant: Color(0xFFE5E9F0), // (Icon & Subtext) Snow Storm Mid
+
+  // Surface Level Colors ~ Nord Dark
+  surfaceContainerLowest: Color(0xFF2E3440), // Polar Night
+  surfaceContainerLow: Color(0xFF3B4252), // Polar Night High1
+  surfaceContainer: Color(0xFF3B4252), // Polar Night High1
+  surfaceContainerHigh: Color(0xFF434C5E), // Polar Night High2
+  surfaceContainerHighest: Color(0xFF4C566A), // Polar Night Highest
+
+  // Outline Colors ~ Nord Dark
+  outline: Color(0xFF4C566A), // Polar Night Highest
+  outlineVariant: Color(0xFF434C5E), // Polar Night High2
+);
+
+final nordBlack = nordDark.copyWith(
+            surface: Colors.black,
+            surfaceContainer: _pureBlackSurface, // Context menu background
+            surfaceContainerLow:
+                _pureBlackSurface, // Left drawer, bottom sheet background
+            surfaceContainerHigh: _pureBlackSurface,
+            surfaceContainerHighest: _pureBlackSurface,
+            surfaceContainerLowest: _pureBlackSurface,
+            // Outline Colors ~ Nord Black
+            outline: Color(0xFF3B4252), // Polar Night High1
+            outlineVariant: Color(0xFF2E3440), // Polar Night
+);
+
 const everforestLight = ColorScheme.light(
   // Primary Colors ~ Everforest Light
   primary: Color(0xFF8DA101), // Green
   onPrimary: Color(0xFFFDF6E3), // Background 0
-  primaryContainer: Color(0x80CFD68C), // Green-34% + Background Green × 50% Opacity
+  primaryContainer: Color(0xFFDCE1A8), // Green-20% + Background Green
   onPrimaryContainer: Color(0xFF8DA101), // Green
 
   // Secondary Colors ~ Everforest Light
   secondary: Color(0xFF35A77C), // Aqua
   onSecondary: Color(0xFFFDF6E3), // Background 0
-  secondaryContainer: Color(0x80B1D8B5), // Aqua-34% + Background Green × 50% Opacity
+  secondaryContainer: Color(0xFFCBE2C1), // Aqua-20% + Background Green
   onSecondaryContainer: Color(0xFF35A77C), // Aqua
 
   // Tertiary Colors ~ Everforest Light
   tertiary: Color(0xFFDFA000), // Yellow
   onTertiary: Color(0xFFFDF6E3), // Background 0
-  tertiaryContainer: Color(0x80EAD68B), // Yellow-34% + Background Green × 50% Opacity
+  tertiaryContainer: Color(0xFFEDE1A8), // Yellow-20% + Background Green
   onTertiaryContainer: Color(0xFFDFA000), // Yellow
 
   // Error Colors ~ Everforest Light
   error: Color(0xFFF85552), // Red
   onError: Color(0xFFFDF6E3), // Background 0
-  errorContainer: Color(0x80F3BCA7), // Red-34% + Background Green × 50% Opacity
+  errorContainer: Color(0xFFF2D2B8), // Red-20% + Background Green
   onErrorContainer: Color(0xFFF85552), // Red
 
   // Basic Surface Colors ~ Everforest Light
@@ -319,6 +419,9 @@ enum EmoticThemeMode {
   catppuccinLatte,
   catppuccinFrappe,
   catppuccinMacchiato,
+  nord,
+  nordDark,
+  nordBlack,
   everforest,
   everforestLight,
   everforestBlack;
@@ -326,8 +429,8 @@ enum EmoticThemeMode {
   ThemeMode toThemeMode() {
     return switch (this) {
       EmoticThemeMode.system => ThemeMode.system,
-      EmoticThemeMode.light || EmoticThemeMode.catppuccinLatte || EmoticThemeMode.everforestLight => ThemeMode.light,
-      EmoticThemeMode.dark || EmoticThemeMode.black || EmoticThemeMode.catppuccin || EmoticThemeMode.catppuccinFrappe || EmoticThemeMode.catppuccinMacchiato || EmoticThemeMode.everforest || EmoticThemeMode.everforestBlack => ThemeMode.dark,
+      EmoticThemeMode.light || EmoticThemeMode.catppuccinLatte || EmoticThemeMode.nord || EmoticThemeMode.everforestLight => ThemeMode.light,
+      EmoticThemeMode.dark || EmoticThemeMode.black || EmoticThemeMode.catppuccin || EmoticThemeMode.catppuccinFrappe || EmoticThemeMode.catppuccinMacchiato || EmoticThemeMode.nordDark || EmoticThemeMode.nordBlack || EmoticThemeMode.everforest || EmoticThemeMode.everforestBlack => ThemeMode.dark,
     };
   }
 
@@ -338,6 +441,9 @@ enum EmoticThemeMode {
   bool get isCatppuccinFrappe => this == EmoticThemeMode.catppuccinFrappe;
   bool get isCatppuccinMacchiato => this == EmoticThemeMode.catppuccinMacchiato;
   bool get isCatppuccin => this == EmoticThemeMode.catppuccin;
+  bool get isNord => this == EmoticThemeMode.nord;
+  bool get isNordDark => this == EmoticThemeMode.nordDark;
+  bool get isNordBlack => this == EmoticThemeMode.nordBlack;
   bool get isEverforest => this == EmoticThemeMode.everforest;
   bool get isEverforestLight => this == EmoticThemeMode.everforestLight;
   bool get isEverforestBlack => this == EmoticThemeMode.everforestBlack;
