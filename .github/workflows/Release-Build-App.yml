@@ -42,6 +42,9 @@ jobs:
       - name: Analyzing
         run: flutter analyze --no-fatal-warnings --no-fatal-infos
 
+      - name: Testing
+        run: flutter test
+
       - name: Configure signing
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
