@@ -163,7 +163,8 @@ class SettingsPage extends StatelessWidget {
                               ListTile(
                                 title: Text(l10n.theme_mode),
                                 trailing: DropdownMenu(
-                                  initialSelection: settings.emoticThemeMode,
+                                  initialSelection:
+                                      settings.emoticThemeMode == EmoticThemeMode.catppuccinLatte || settings.emoticThemeMode == EmoticThemeMode.catppuccinFrappe || settings.emoticThemeMode == EmoticThemeMode.catppuccinMacchiato ? EmoticThemeMode.catppuccin : settings.emoticThemeMode == EmoticThemeMode.nordDark || settings.emoticThemeMode == EmoticThemeMode.nordBlack ? EmoticThemeMode.nord : settings.emoticThemeMode == EmoticThemeMode.everforestLight || settings.emoticThemeMode == EmoticThemeMode.everforestBlack ? EmoticThemeMode.everforest : settings.emoticThemeMode,
                                   onSelected: (emoticThemeMode) async {
                                     await context
                                         .read<GlobalSettingsCubit>()
@@ -190,9 +191,115 @@ class SettingsPage extends StatelessWidget {
                                       value: EmoticThemeMode.black,
                                       label: l10n.black,
                                     ),
+                                    DropdownMenuEntry(
+                                      value: EmoticThemeMode.catppuccin,
+                                      label: l10n.catppuccin,
+                                    ),
+                                    DropdownMenuEntry(
+                                      value: EmoticThemeMode.nord,
+                                      label: l10n.nord,
+                                    ),
+                                    DropdownMenuEntry(
+                                      value: EmoticThemeMode.everforest,
+                                      label: l10n.everforest,
+                                    ),
                                   ],
                                 ),
                               ),
+                              if (settings.emoticThemeMode == EmoticThemeMode.catppuccin || settings.emoticThemeMode == EmoticThemeMode.catppuccinLatte || settings.emoticThemeMode == EmoticThemeMode.catppuccinFrappe || settings.emoticThemeMode == EmoticThemeMode.catppuccinMacchiato)
+                                ListTile(
+                                  title: Text(l10n.catppuccin_mode),
+                                  trailing: DropdownMenu(
+                                    initialSelection: settings.emoticThemeMode,
+                                    onSelected: (emoticThemeMode) async {
+                                      await context
+                                          .read<GlobalSettingsCubit>()
+                                          .saveSettings(
+                                            settings.copyWith(
+                                              emoticThemeMode: emoticThemeMode,
+                                            ),
+                                          );
+                                    },
+                                    dropdownMenuEntries: [
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.catppuccinLatte,
+                                        label: l10n.catppuccinLatte,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.catppuccinFrappe,
+                                        label: l10n.catppuccinFrappe,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.catppuccinMacchiato,
+                                        label: l10n.catppuccinMacchiato,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.catppuccin,
+                                        label: l10n.catppuccinMocha,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              if (settings.emoticThemeMode == EmoticThemeMode.nord || settings.emoticThemeMode == EmoticThemeMode.nordDark || settings.emoticThemeMode == EmoticThemeMode.nordBlack)
+                                ListTile(
+                                  title: Text(l10n.nord_mode),
+                                  trailing: DropdownMenu(
+                                    initialSelection: settings.emoticThemeMode,
+                                    onSelected: (emoticThemeMode) async {
+                                      await context
+                                          .read<GlobalSettingsCubit>()
+                                          .saveSettings(
+                                            settings.copyWith(
+                                              emoticThemeMode: emoticThemeMode,
+                                            ),
+                                          );
+                                    },
+                                    dropdownMenuEntries: [
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.nord,
+                                        label: l10n.light,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.nordDark,
+                                        label: l10n.dark,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.nordBlack,
+                                        label: l10n.black,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              if (settings.emoticThemeMode == EmoticThemeMode.everforest || settings.emoticThemeMode == EmoticThemeMode.everforestLight || settings.emoticThemeMode == EmoticThemeMode.everforestBlack)
+                                ListTile(
+                                  title: Text(l10n.everforest_mode),
+                                  trailing: DropdownMenu(
+                                    initialSelection: settings.emoticThemeMode,
+                                    onSelected: (emoticThemeMode) async {
+                                      await context
+                                          .read<GlobalSettingsCubit>()
+                                          .saveSettings(
+                                            settings.copyWith(
+                                              emoticThemeMode: emoticThemeMode,
+                                            ),
+                                          );
+                                    },
+                                    dropdownMenuEntries: [
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.everforestLight,
+                                        label: l10n.light,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.everforest,
+                                        label: l10n.dark,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.everforestBlack,
+                                        label: l10n.black,
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ListTile(
                                 title: Text(l10n.emoticon_text_size),
                                 trailing: DropdownMenu(
