@@ -75,14 +75,22 @@ android {
 
    flavorDimensions "default"
    productFlavors {
+  // Release (signed build)
        independent {
             signingConfig signingConfigs.release
        }
+  // Unsigned build (more for CI)
        fdroid {
        }
+  // Nightly build (separated than Release & signed)
        nightly {
             applicationIdSuffix ".nightly"
             signingConfig signingConfigs.release
+       }
+  // Debugs build (separated + signed with debug sign; for installable unsigned release CI build)
+       debugs {
+            applicationIdSuffix ".debugs"
+            signingConfig signingConfigs.debug
        }
    }
 
