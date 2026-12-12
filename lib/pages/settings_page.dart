@@ -6,6 +6,7 @@ import 'package:emotic/cubit/settings_cubit.dart';
 import 'package:emotic/pages/settings_page_widgets/export_selection_dialog.dart';
 import 'package:emotic/pages/settings_page_widgets/list_tile_heading.dart';
 import 'package:emotic/widgets_common/show_message.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:emotic/core/open_root_scaffold_drawer.dart';
 import 'package:flutter/material.dart';
@@ -15,12 +16,14 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (context) => SettingsCubit(
         emoticonsRepository: sl(),
         settingsRepository: sl(),
         imageRepository: sl(),
         globalProgressPipe: sl(),
+        l10n: AppLocalizations.of(context)!,
       ),
       child: BlocBuilder<GlobalSettingsCubit, GlobalSettingsState>(
         builder: (context, globalSettingstate) {
@@ -39,7 +42,7 @@ class SettingsPage extends StatelessWidget {
                       if (context.mounted) {
                         showAlertDialog(
                           context,
-                          title: "Error",
+                          title: l10n.error,
                           content: alertMessage,
                           onPressed: () {},
                         );
@@ -54,18 +57,19 @@ class SettingsPage extends StatelessWidget {
                       return SafeArea(
                         child: Scaffold(
                           appBar: AppBar(
-                            title: const Text("Settings"),
+                            title: Text(l10n.settings),
                             leading: DrawerButton(
                               onPressed: context.openRootScaffoldDrawer,
                             ),
                           ),
                           body: ListView(
                             children: [
-                              const ListTileHeading(
-                                text: "Manage data",
+                              ListTileHeading(
+                                leading: const Icon(Icons.storage),
+                                text: l10n.manage_data,
                               ),
                               ListTile(
-                                title: const Text("Restore all emoticons"),
+                                title: Text(l10n.restore_all_emoticons),
                                 onTap: () async {
                                   await context
                                       .read<SettingsCubit>()
@@ -73,25 +77,25 @@ class SettingsPage extends StatelessWidget {
                                 },
                               ),
                               ListTile(
-                                title: const Text("Clear all data"),
+                                title: Text(l10n.clear_all),
                                 onTap: () async {
                                   final shouldClear = await showDialog<bool>(
                                     context: context,
                                     builder: (context) => AlertDialog(
-                                      title: const Text("Confirm"),
-                                      content: const Text(
-                                        "Are you sure you want to delete all data?",
+                                      title: Text(l10n.confirm),
+                                      content: Text(
+                                        l10n.clear_all_confirm,
                                       ),
                                       actions: <Widget>[
                                         TextButton(
                                           onPressed: () =>
                                               Navigator.pop(context, false),
-                                          child: const Text('No'),
+                                          child: Text(l10n.no),
                                         ),
                                         TextButton(
                                           onPressed: () =>
                                               Navigator.pop(context, true),
-                                          child: const Text('Yes'),
+                                          child: Text(l10n.yes),
                                         ),
                                       ],
                                     ),
@@ -104,18 +108,21 @@ class SettingsPage extends StatelessWidget {
                                 },
                               ),
                               const Divider(),
-                              const ListTileHeading(
-                                text: "Backup and Restore",
+                              ListTileHeading(
+                                leading: const Icon(Icons.settings_backup_restore),
+                                text: l10n.backup_restore,
                               ),
                               ListTile(
-                                title: const Text("Import"),
+                                title: Text(l10n.import),
                                 onTap: () async {
                                   showAlertDialog(
                                     context,
-                                    title: "Import warning",
-                                    content: "This allows importing .sqlite and"
-                                        " .tar.gz files.\nOnly import .tar.gz"
-                                        " files from trusted sources.\n( ⚆ _ ⚆ )",
+                                    title: l10n.import_warning,
+                                    content: [
+                                        l10n.import_warning_content_a,
+                                        l10n.import_warning_content_b,
+                                        l10n.import_warning_content_c,
+                                        ].join('\n'),
                                     onPressed: () async {
                                       if (context.mounted) {
                                         await context
@@ -132,7 +139,7 @@ class SettingsPage extends StatelessWidget {
                                 },
                               ),
                               ListTile(
-                                title: const Text("Export"),
+                                title: Text(l10n.export),
                                 onTap: () async {
                                   final exportConfig =
                                       await exportConfirmationDialog(context);
@@ -149,9 +156,12 @@ class SettingsPage extends StatelessWidget {
                                 },
                               ),
                               const Divider(),
-                              const ListTileHeading(text: "Theme & UI"),
+                              ListTileHeading(
+                                leading: const Icon(Icons.tune),
+                                text: l10n.theme_ui
+                              ),
                               ListTile(
-                                title: Text("Theme mode"),
+                                title: Text(l10n.theme_mode),
                                 trailing: DropdownMenu(
                                   initialSelection: settings.emoticThemeMode,
                                   onSelected: (emoticThemeMode) async {
@@ -166,25 +176,25 @@ class SettingsPage extends StatelessWidget {
                                   dropdownMenuEntries: [
                                     DropdownMenuEntry(
                                       value: EmoticThemeMode.system,
-                                      label: "System",
+                                      label: l10n.system,
                                     ),
                                     DropdownMenuEntry(
                                       value: EmoticThemeMode.light,
-                                      label: "Light",
+                                      label: l10n.light,
                                     ),
                                     DropdownMenuEntry(
                                       value: EmoticThemeMode.dark,
-                                      label: "Dark",
+                                      label: l10n.dark,
                                     ),
                                     DropdownMenuEntry(
                                       value: EmoticThemeMode.black,
-                                      label: "Black",
+                                      label: l10n.black,
                                     ),
                                   ],
                                 ),
                               ),
                               ListTile(
-                                title: Text("Emoticon text size"),
+                                title: Text(l10n.emoticon_text_size),
                                 trailing: DropdownMenu(
                                   initialSelection: settings.emoticonsTextSize,
                                   onSelected: (textSize) async {
@@ -208,7 +218,7 @@ class SettingsPage extends StatelessWidget {
                                       if (e == null) {
                                         return DropdownMenuEntry(
                                           value: null,
-                                          label: "Default",
+                                          label: l10n.default_owo,
                                         );
                                       } else {
                                         return DropdownMenuEntry(
@@ -221,7 +231,7 @@ class SettingsPage extends StatelessWidget {
                                 ),
                               ),
                               ListTile(
-                                title: Text("Emotipics column count"),
+                                title: Text(l10n.emotipics_column_count),
                                 trailing: DropdownMenu(
                                   initialSelection:
                                       settings.emotipicsColumnCount,
@@ -246,7 +256,7 @@ class SettingsPage extends StatelessWidget {
                                       if (e == null) {
                                         return DropdownMenuEntry(
                                           value: null,
-                                          label: "Auto",
+                                          label: l10n.auto,
                                         );
                                       } else {
                                         return DropdownMenuEntry(
@@ -259,7 +269,7 @@ class SettingsPage extends StatelessWidget {
                                 ),
                               ),
                               ListTile(
-                                title: Text("Fancy text size"),
+                                title: Text(l10n.fancy_text_size),
                                 trailing: DropdownMenu(
                                   initialSelection: settings.fancyTextSize,
                                   onSelected: (textSize) async {
@@ -283,7 +293,7 @@ class SettingsPage extends StatelessWidget {
                                       if (e == null) {
                                         return DropdownMenuEntry(
                                           value: null,
-                                          label: "Default",
+                                          label: l10n.default_owo,
                                         );
                                       } else {
                                         return DropdownMenuEntry(
@@ -294,6 +304,28 @@ class SettingsPage extends StatelessWidget {
                                     },
                                   ).toList(),
                                 ),
+                              ),
+                              SwitchListTile(
+                                title: Text(l10n.use_english),
+                                value: settings.useEnglish,
+                                onChanged: (useEnglish) async {
+                                await context
+                                    .read<GlobalSettingsCubit>()
+                                    .saveSettings(
+                                      settings.copyWith(useEnglish: useEnglish),
+                                      );
+                                },
+                              ),
+                              SwitchListTile(
+                                title: Text(l10n.rtl_mode),
+                                value: settings.useRtl,
+                                onChanged: (useRtl) async {
+                                  await context
+                                      .read<GlobalSettingsCubit>()
+                                      .saveSettings(
+                                        settings.copyWith(useRtl: useRtl),
+                                      );
+                                },
                               ),
                             ],
                           ),

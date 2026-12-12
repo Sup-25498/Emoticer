@@ -2,9 +2,9 @@ import 'package:emotic/core/open_root_scaffold_drawer.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/emotipics_cubit.dart';
 import 'package:emotic/cubit/emotipics_data_editor_cubit.dart';
-import 'package:emotic/widgets_common/blank_icon_space.dart';
 import 'package:emotic/widgets_common/delete_confirmation.dart';
 import 'package:emotic/widgets_common/read_list_of_string_from_user.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,8 +18,9 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AppBar(
-      title: const Text("Emotipics"),
+      title: Text(l10n.emotipics),
       leading: DrawerButton(
         onPressed: context.openRootScaffoldDrawer,
       ),
@@ -48,8 +49,7 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
               return IconButton(
                 onPressed: () async {
                   final choice = await confirmDeletionDialog(context,
-                      titleText: "Delete ${selectedImages.length} images"
-                          " and ${selectedTags.length} tags?");
+                      titleText: l10n.delete + ' ' + '${selectedImages.length}' + l10n.emotipicSelectionDeleteConfirm_b1 + '${selectedTags.length}' + l10n.selectionDeleteConfirm_b2);
                   if (choice == true && context.mounted) {
                     await context
                         .read<EmotipicsDataEditorCubit>()
@@ -78,12 +78,12 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                           leading: Icon(
                             Icons.refresh,
                           ),
-                          title: Text("Refresh"),
+                          title: Text(l10n.refresh),
                         ),
                         onTap: () async {
                           await context
                               .read<EmotipicsDataEditorCubit>()
-                              .refreshImages();
+                              .refreshImages(l10n: AppLocalizations.of(context)!,);
                           if (context.mounted) {
                             await context
                                 .read<EmotipicsListingCubit>()
@@ -96,7 +96,7 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                           leading: Icon(
                             Icons.add_photo_alternate,
                           ),
-                          title: Text("Add Image(s)"),
+                          title: Text(l10n.add_image),
                         ),
                         onTap: () async {
                           await context
@@ -119,7 +119,7 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                           leading: Icon(
                             Icons.create_new_folder,
                           ),
-                          title: Text("Add Folder"),
+                          title: Text(l10n.add_folder),
                         ),
                         onTap: () async {
                           await context
@@ -139,8 +139,8 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                       PopupMenuItem(
                         child: ListTile(
-                          leading: BlankIconSpace(),
-                          title: Text("Add Tag(s)"),
+                          leading: Icon(Icons.new_label),
+                          title: Text(l10n.add_tag),
                         ),
                         onTap: () async {
                           final newTags = await readTags(context);
@@ -170,13 +170,13 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 colCount = 3;
                             }
                             return ListTile(
-                              leading: BlankIconSpace(),
+                              leading: Icon(Icons.zoom_in),
                               title: IntrinsicWidth(
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
-                                    Text("Zoom"),
+                                    Text(l10n.zoom),
                                     const Spacer(),
                                     ActionChip(
                                       onPressed: () async {
@@ -231,8 +231,8 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                       PopupMenuItem(
                         child: ListTile(
-                          leading: BlankIconSpace(),
-                          title: Text("Edit Tag Link"),
+                          leading: Icon(Icons.local_offer),
+                          title: Text(l10n.edit_tag_link),
                         ),
                         onTap: () async {
                           await context
@@ -247,7 +247,7 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                       PopupMenuItem(
                         child: ListTile(
                           leading: Icon(Icons.delete),
-                          title: Text("Delete"),
+                          title: Text(l10n.delete),
                         ),
                         onTap: () async {
                           await context
@@ -261,8 +261,8 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                       PopupMenuItem(
                         child: ListTile(
-                          leading: BlankIconSpace(),
-                          title: Text("Reorder"),
+                          leading: Icon(Icons.drag_indicator),
+                          title: Text(l10n.reorder),
                         ),
                         onTap: () async {
                           await context
@@ -277,7 +277,7 @@ class EmotipicsAppBar extends StatelessWidget implements PreferredSizeWidget {
                       PopupMenuItem(
                         child: ListTile(
                           leading: Icon(Icons.hide_image_outlined),
-                          title: Text("Hide image(s)"),
+                          title: Text(l10n.hide_image),
                         ),
                         onTap: () async {
                           await context

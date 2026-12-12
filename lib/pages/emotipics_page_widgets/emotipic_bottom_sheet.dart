@@ -3,6 +3,7 @@ import 'package:emotic/core/entities/image_data.dart';
 import 'package:emotic/cubit/emotipics_cubit.dart';
 import 'package:emotic/widgets_common/delete_confirmation.dart';
 import 'package:emotic/widgets_common/read_list_of_string_from_user.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' as fp;
@@ -93,6 +94,7 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final screenHeight = MediaQuery.sizeOf(context).height;
     final isSmallScreen = screenHeight < 640;
     final imageHeight = screenHeight * 0.5;
@@ -133,10 +135,10 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
                 imageWidget = Center(child: Text(value.message));
               case fp.Right():
               case null:
-                imageWidget = Center(child: Text("Unable to load image"));
+                imageWidget = Center(child: Text(l10n.error_load_img));
             }
           default:
-            imageWidget = Center(child: Text("Unable to load image"));
+            imageWidget = Center(child: Text(l10n.error_load_img));
         }
         return BottomSheet(
           animationController: animationController,
@@ -159,8 +161,8 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
                         children: [
                           Text(
                             switch (readOnlyMode) {
-                              true => "Emotipic",
-                              false => "Modify Emotipic",
+                              true => l10n.emotipic,
+                              false => l10n.modify_emotipic,
                             },
                           ),
                           SizedBox(
@@ -222,11 +224,11 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
                             maxLines: null,
                             controller: emotipicNotesTextController,
 
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               floatingLabelBehavior:
                                   FloatingLabelBehavior.always,
                               border: OutlineInputBorder(),
-                              label: Text("Note"),
+                              label: Text(l10n.note),
                             ),
                           ),
                         ],
@@ -264,7 +266,7 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
                                 });
                               },
                               icon: const Icon(Icons.edit),
-                              label: const Text("Edit"),
+                              label: Text(l10n.edit),
                             ),
                           ],
                         false => [
@@ -275,7 +277,7 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
                               onPressed: () async {
                                 if (await confirmDeletionDialog(
                                           context,
-                                          titleText: "Delete image?",
+                                          titleText: l10n.deleteEmotipic_confirm,
                                         ) ==
                                         true &&
                                     context.mounted) {
@@ -299,7 +301,7 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
                               onPressed: () {
                                 Navigator.pop(context);
                               },
-                              child: const Text("Cancel"),
+                              child: Text(l10n.cancel),
                             ),
                             const Flexible(
                               flex: 1,
@@ -331,7 +333,7 @@ class _UpdateEmotipicBottomSheetState extends State<UpdateEmotipicBottomSheet>
                                   ),
                                 );
                               },
-                              child: const Text("Save"),
+                              child: Text(l10n.save),
                             )
                           ],
                       },
@@ -365,6 +367,7 @@ class TagsSelection extends StatefulWidget {
 class _TagsSelectionState extends State<TagsSelection> {
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return TextField(
       readOnly: true,
       // expands: true,
@@ -372,10 +375,10 @@ class _TagsSelectionState extends State<TagsSelection> {
       textAlignVertical: TextAlignVertical.top,
       decoration: InputDecoration(
         border: OutlineInputBorder(),
-        label: Text("Tags"),
+        label: Text(l10n.tags),
         // contentPadding: EdgeInsets.all(0),
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        hintText: widget.tagsSelection.isEmpty ? "No tags found" : null,
+        hintText: widget.tagsSelection.isEmpty ? l10n.no_tags_found : null,
         prefix: Wrap(
           spacing: 5.0,
           runSpacing: 5.0,

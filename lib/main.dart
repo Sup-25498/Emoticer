@@ -2,6 +2,7 @@ import 'package:emotic/core/app_theme.dart';
 import 'package:emotic/core/init_setup.dart';
 import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -24,11 +25,48 @@ class EmoticApp extends StatelessWidget {
       ),
       child: BlocBuilder<GlobalSettingsCubit, GlobalSettingsState>(
         builder: (context, state) {
+          final settings = switch (state) {
+            GlobalSettingsLoaded(:final settings) => settings,
+            _ => null,
+          };
+          final useEnglish = settings?.useEnglish ?? false;
+          final useRtl = settings?.useRtl ?? false;
+
           return DynamicColorBuilder(
             builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
               return MaterialApp.router(
                 debugShowCheckedModeBanner: false,
                 title: 'Emotic',
+  // For Optional English Usage
+                locale: useEnglish ? const Locale('en') : null,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+  // Option to change from [Left-To-Right] to [Right-To-Left]; there's some breaks with rtl for now..
+                builder: (context, child) => Directionality(
+                  textDirection: useRtl ? TextDirection.rtl : TextDirection.ltr,
+                  child: child ?? const SizedBox.shrink(),
+                ),
+                localeResolutionCallback: (deviceLocale, supportedLocales) {
+  if (deviceLocale == null) return supportedLocales.first;
+
+  // Fix that if country of lang .arb doesn't exist, The language doesn't fall back to non-specific country..
+  for (final supported in supportedLocales) {
+    if (supported.languageCode == deviceLocale.languageCode &&
+        supported.scriptCode == deviceLocale.scriptCode) {
+      return supported;
+    }
+  }
+
+  // Fall back to any supported locale with the same language. 
+  for (final supported in supportedLocales) {
+    if (supported.languageCode == deviceLocale.languageCode) {
+      return supported;
+    }
+  }
+
+  return supportedLocales.first;
+},
+
                 theme: getAppTheme(
                   colorScheme: lightDynamic,
                   brightness: Brightness.light,
