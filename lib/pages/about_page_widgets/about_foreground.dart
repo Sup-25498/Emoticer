@@ -65,7 +65,7 @@ class _AboutForegroundState extends State<AboutForeground> {
                       leading: const Icon(Icons.description_outlined),
                       onTap: () async {
                         await Clipboard.setData(
-                            const ClipboardData(text: "https://github.com/FuturisticGoo/emotic/blob/main/LICENSE"));
+                            const ClipboardData(text: "https://github.com/FuturisticGoo/emotic/blob/6ebfa0d27608f90b5a11584fd22fef625bbf0e55/LICENSE"));
                         if (context.mounted) {
                           showSnackBar(context, text: l10n.copied_link);
                         }
