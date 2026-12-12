@@ -164,7 +164,7 @@ class SettingsPage extends StatelessWidget {
                                 title: Text(l10n.theme_mode),
                                 trailing: DropdownMenu(
                                   initialSelection:
-                                      settings.emoticThemeMode == EmoticThemeMode.catppuccinLatte || settings.emoticThemeMode == EmoticThemeMode.catppuccinFrappe || settings.emoticThemeMode == EmoticThemeMode.catppuccinMacchiato ? EmoticThemeMode.catppuccin : settings.emoticThemeMode == EmoticThemeMode.everforestLight || settings.emoticThemeMode == EmoticThemeMode.everforestBlack ? EmoticThemeMode.everforest : settings.emoticThemeMode,
+                                      settings.emoticThemeMode == EmoticThemeMode.catppuccinLatte || settings.emoticThemeMode == EmoticThemeMode.catppuccinFrappe || settings.emoticThemeMode == EmoticThemeMode.catppuccinMacchiato ? EmoticThemeMode.catppuccin : settings.emoticThemeMode == EmoticThemeMode.nordDark || settings.emoticThemeMode == EmoticThemeMode.nordBlack ? EmoticThemeMode.nord : settings.emoticThemeMode == EmoticThemeMode.everforestLight || settings.emoticThemeMode == EmoticThemeMode.everforestBlack ? EmoticThemeMode.everforest : settings.emoticThemeMode,
                                   onSelected: (emoticThemeMode) async {
                                     await context
                                         .read<GlobalSettingsCubit>()
@@ -194,6 +194,10 @@ class SettingsPage extends StatelessWidget {
                                     DropdownMenuEntry(
                                       value: EmoticThemeMode.catppuccin,
                                       label: l10n.catppuccin,
+                                    ),
+                                    DropdownMenuEntry(
+                                      value: EmoticThemeMode.nord,
+                                      label: l10n.nord,
                                     ),
                                     DropdownMenuEntry(
                                       value: EmoticThemeMode.everforest,
@@ -232,6 +236,36 @@ class SettingsPage extends StatelessWidget {
                                       DropdownMenuEntry(
                                         value: EmoticThemeMode.catppuccin,
                                         label: l10n.catppuccinMocha,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              if (settings.emoticThemeMode == EmoticThemeMode.nord || settings.emoticThemeMode == EmoticThemeMode.nordDark || settings.emoticThemeMode == EmoticThemeMode.nordBlack)
+                                ListTile(
+                                  title: Text(l10n.nord_mode),
+                                  trailing: DropdownMenu(
+                                    initialSelection: settings.emoticThemeMode,
+                                    onSelected: (emoticThemeMode) async {
+                                      await context
+                                          .read<GlobalSettingsCubit>()
+                                          .saveSettings(
+                                            settings.copyWith(
+                                              emoticThemeMode: emoticThemeMode,
+                                            ),
+                                          );
+                                    },
+                                    dropdownMenuEntries: [
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.nord,
+                                        label: l10n.light,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.nordDark,
+                                        label: l10n.dark,
+                                      ),
+                                      DropdownMenuEntry(
+                                        value: EmoticThemeMode.nordBlack,
+                                        label: l10n.black,
                                       ),
                                     ],
                                   ),
