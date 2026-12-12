@@ -1,0 +1,118 @@
+name: Nightly App Build
+
+on:
+  push:
+    branches: [nightly]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out Code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.41.9"
+          cache: true
+          pub-cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations/translations
+        run: flutter gen-l10n
+
+      - name: Formatting checks
+        run: dart format --output=none lib
+        continue-on-error: true
+
+      - name: Analyzing
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
+
+      - name: Testing
+        run: flutter test
+
+      - name: Configure signing
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_NIGHTLY_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.ANDROID_NIGHTLY_STORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.ANDROID_NIGHTLY_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_NIGHTLY_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          umask 077
+
+          if [[ -z "${KEYSTORE:-}" || -z "${STORE_PASS:-}" || -z "${KEY_PASS:-}" || -z "${KEY_ALIAS:-}" ]]; then
+            echo "An android signing key is missing" >&2
+            exit 1
+          fi
+
+          printf '%s' "$KEYSTORE" | base64 --decode > android/app/upload-keystore.jks
+          printf 'storeFile=upload-keystore.jks\nstorePassword=%s\nkeyPassword=%s\nkeyAlias=%s\n' \
+            "$STORE_PASS" "$KEY_PASS" "$KEY_ALIAS" > android/key.properties
+
+      - name: Build APK
+        run: flutter build apk --release --flavor=nightly --split-per-abi
+
+      - name: Build Profilable APK
+        run: flutter build apk --profile --flavor=nightly --split-per-abi
+
+      - name: Rename APKs
+        run: |
+          cd build/app/outputs/flutter-apk
+          mv app-armeabi-v7a-nightly-release.apk "Emotic_Nightly-armv7a.apk"
+          mv app-arm64-v8a-nightly-release.apk "Emotic_Nightly-arm64.apk"
+          mv app-x86_64-nightly-release.apk "Emotic_Nightly-x86_64.apk"
+          mv app-armeabi-v7a-nightly-profile.apk "Emotic_Nightly-armv7a-profile.apk"
+          mv app-arm64-v8a-nightly-profile.apk "Emotic_Nightly-arm64-profile.apk"
+          mv app-x86_64-nightly-profile.apk "Emotic_Nightly-x86_64-profile.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-nightlyRelease-apks
+          path: build/app/outputs/flutter-apk/*.apk
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/nightly'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out Code
+        uses: actions/checkout@v4
+
+      - name: Get downloading APK
+        uses: actions/download-artifact@v4
+        with:
+          name: android-nightlyRelease-apks
+          path: dist/
+
+      - name: Publish
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: nightly-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: "Nightly-${{ github.run_number }} release ᕕ( ᐛ )ᕗ"
+          body_path: .github/nightlyRelease.md
+          prerelease: true
+          files: dist/*.apk
+          fail_on_unmatched_files: true
