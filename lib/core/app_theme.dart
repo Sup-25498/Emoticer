@@ -236,7 +236,7 @@ const nordLight = ColorScheme.light(
   onErrorContainer: Color(0xFFBF616A), // Aurora Red
 
   // Basic Surface Colors ~ Nord Light
-  surface: Color(0xFFECEFF4), // (Background) Snow Storm
+  surface: Color(0xFFFFFFFF), // (Background) White
   onSurface: Color(0xFF2E3440), // (Main-text) Polar Night
   onSurfaceVariant: Color(0xFF3B4252), // (Icon & Subtext) Polar Night High1
 
@@ -287,7 +287,7 @@ const nordDark = ColorScheme.dark(
   surfaceContainerLow: Color(0xFF3B4252), // Polar Night High1
   surfaceContainer: Color(0xFF3B4252), // Polar Night High1
   surfaceContainerHigh: Color(0xFF434C5E), // Polar Night High2
-  surfaceContainerHighest: Color(0xFF4C566A), // Polar Night Highest
+  surfaceContainerHighest: Color(0xFF4C566A), // Polar Night High2
 
   // Outline Colors ~ Nord Dark
   outline: Color(0xFF4C566A), // Polar Night Highest
@@ -358,7 +358,6 @@ const everforestDark = ColorScheme.dark(
 
   // Secondary Colors ~ Everforest Dark
   secondary: Color(0xFF83C092), // Aqua
-  onSecondary: Color(0xFF2D353B), // Background 0
   secondaryContainer: Color(0xFF425047), // Background Green
   onSecondaryContainer: Color(0xFF83C092), // Aqua
 
