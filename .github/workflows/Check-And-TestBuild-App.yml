@@ -20,9 +20,9 @@ on:
         required: true
         type: choice
         options:
-          - "true"
-          - "false"
-        default: "false"
+          - "True"
+          - "False"
+        default: "False"
       decache_mode:
         description: Debuild Caches — Limit cache access
         required: true
@@ -46,6 +46,10 @@ jobs:
         uses: actions/github-script@v7
         env:
           PR_NUMBER: ${{ inputs.pr_number }}
+          BRANCH: ${{ github.ref_name }}
+          TARGET: ${{ inputs.target }}
+          APK_ONLY: ${{ inputs.apk_only }}
+          DECACHE_MODE: ${{ inputs.decache_mode }}
         with:
           script: |
             const number = Number(process.env.PR_NUMBER);
@@ -71,6 +75,25 @@ jobs:
             core.setOutput("state", pr.state);
             core.setOutput("title", pr.title);
             core.setOutput("url", pr.html_url);
+
+            core.info(`${JSON.stringify({
+              workflow: {
+                target: process.env.TARGET,
+                branch: process.env.BRANCH,
+                pr_number: process.env.PR_NUMBER,
+                apk_only: process.env.APK_ONLY,
+                decache_mode: process.env.DECACHE_MODE,
+              },
+              pull_request: {
+                number: pr.number,
+                title: pr.title,
+                state: pr.state,
+                url: pr.html_url,
+                head_repo: pr.head.repo?.full_name,
+                head_branch: pr.head.ref,
+                head_sha: pr.head.sha,
+              },
+            })}`);
 
       - name: Check out PR
         if: ${{ inputs.target == 'pull' }}
@@ -150,17 +173,17 @@ jobs:
 
       - name: Build APK
         id: build
-        run: flutter build apk --release --flavor=fdroid
+        run: flutter build apk --release --flavor=debugs
         continue-on-error: true
 
       - name: Build Profile APK
-        if: ${{ inputs.apk_only == 'false' }}
+        if: ${{ inputs.apk_only == 'False' }}
         id: profile
         run: flutter build apk --profile --flavor=fdroid
         continue-on-error: true
 
       - name: Build Debug APK
-        if: ${{ inputs.apk_only == 'false' }}
+        if: ${{ inputs.apk_only == 'False' }}
         id: debug
         run: flutter build apk --debug --flavor=fdroid
         continue-on-error: true
@@ -284,7 +307,11 @@ jobs:
             echo "### Flutter Checks"
             echo "| Step/Check | Result |"
             echo "|---|---|"
-            echo "| **Formatting** | ${FORMAT_SUMMARY} |"
+            if [[ "$FORMAT" == "success" || "$FORMAT" == "failure" ]]; then
+              echo "| **Formatting** | ${FORMAT_SUMMARY} |"
+            else
+              echo "| **Formatting** | $(result "$FORMAT") |"
+            fi
             echo "| **Analysis** | $(result "$ANALYZE")${ANALYZE_SUMMARY:+: $ANALYZE_SUMMARY} |"
             echo "| **Tests** | $(result "$TEST") |"
             echo "### Build APK"
@@ -325,7 +352,7 @@ jobs:
             done
           fi
 
-          if [[ "$APK_ONLY" == "false" ]]; then
+          if [[ "$APK_ONLY" == "False" ]]; then
             for check in "$PROFILE" "$DEBUG"
             do
               if [[ "$check" != "success" ]]; then exit 1; fi
@@ -333,16 +360,16 @@ jobs:
           fi
 
       - name: Upload Release APK
-        if: ${{ steps.preview.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: test-release-apk
-          path: build/app/outputs/flutter-apk/app-fdroid-release.apk
+          path: build/app/outputs/flutter-apk/app-debugs-release.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Upload Profile APK
-        if: ${{ steps.preview.outcome == 'success' && inputs.apk_only == 'false' }}
+        if: ${{ !cancelled() && steps.profile.outcome == 'success' && inputs.apk_only == 'False' }}
         uses: actions/upload-artifact@v4
         with:
           name: test-profileRelease-apk
@@ -351,11 +378,10 @@ jobs:
           retention-days: 30
 
       - name: Upload Debug APK
-        if: ${{ steps.preview.outcome == 'success' && inputs.apk_only == 'false' }}
+        if: ${{ !cancelled() && steps.debug.outcome == 'success' && inputs.apk_only == 'False' }}
         uses: actions/upload-artifact@v4
         with:
           name: test-debugRelease-apk
           path: build/app/outputs/flutter-apk/app-fdroid-debug.apk
           if-no-files-found: error
           retention-days: 30
-
