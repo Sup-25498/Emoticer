@@ -185,8 +185,8 @@
   "import": "استيراد",
   "import_warning": "تحذير الاستيراد",
   "import_warning_content_a": "يتيح ذلك استيراد ملفات \u2066.sqlite\u2069 و",
-  "import_warning_content_b": "\u2066.tar.gz\u2069. لا تستورد ملفات \u2066.tar.gz\u2069 إلا",
-  "import_warning_content_c": "من مصادر موثوقة\u2066.\u2069\n( ⚆ _ ⚆ )",
+  "import_warning_content_b": "\u2067\u2066.tar.gz\u2069. لا تستورد ملفات \u2066.tar.gz\u2069 إلا\u2069",
+  "import_warning_content_c": "\u2066من مصادر موثوقة.\u2069\n( ⚆ _ ⚆ )",
 
   "export": "تصدير",
   "export_options": "خيارات التصدير",
@@ -211,9 +211,9 @@
   "catppuccinMacchiato": "ماكياتو",
   "catppuccinMocha": "موكا",
   "nord": "Nord",
-  "nord_mode": "سمة \u2066Nord\u2069",
+  "nord_mode": "\u2067سمة Nord\u2069",
   "everforest": "Everforest",
-  "everforest_mode": "سمة \u2066Everforest\u2069",
+  "everforest_mode": "\u2067سمة Everforest\u2069",
 
   "emoticon_text_size": "حجم نص الرموز التعبيرية النصية",
   "emotipics_column_count": "عدد أعمدة الصور التعبيرية",
