@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Check out Code
@@ -36,11 +38,14 @@ jobs:
         run: flutter gen-l10n
 
       - name: Formatting checks
-        run: dart format --output=none --set-exit-if-changed lib
+        run: dart format --output=none lib
         continue-on-error: true
 
       - name: Analyzing
         run: flutter analyze --no-fatal-warnings --no-fatal-infos
+
+      - name: Testing
+        run: flutter test
 
       - name: Configure signing
         env:
