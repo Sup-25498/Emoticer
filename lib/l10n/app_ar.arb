@@ -186,7 +186,7 @@
   "import_warning": "تحذير الاستيراد",
   "import_warning_content_a": "يتيح ذلك استيراد ملفات \u2066.sqlite\u2069 و",
   "import_warning_content_b": "\u2067\u2066.tar.gz\u2069. لا تستورد ملفات \u2066.tar.gz\u2069 إلا\u2069",
-  "import_warning_content_c": "\u2066من مصادر موثوقة.\u2069\n( ⚆ _ ⚆ )",
+  "import_warning_content_c": "من مصادر موثوقة.\n( ⚆ _ ⚆ )",
 
   "export": "تصدير",
   "export_options": "خيارات التصدير",
