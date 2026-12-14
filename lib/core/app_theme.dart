@@ -213,25 +213,25 @@ const catppuccinMocha = ColorScheme.dark(
 const nordLight = ColorScheme.light(
   // Primary Colors ~ Nord Light
   primary: Color(0xFF88C0D0), // Frost Cyan
-  onPrimary: Color(0xFFECEFF4), // Snow Storm
+  onPrimary: Color(0xFF3B4252), // Polar Night High1
   primaryContainer: Color(0xFFCADFE8), // FrostCyan-34% + Snow Storm
   onPrimaryContainer: Color(0xFF88C0D0), // Frost Cyan
 
   // Secondary Colors ~ Nord Light
   secondary: Color(0xFF5E81AC), // Frost Blue
-  onSecondary: Color(0xFFECEFF4), // Snow Storm
+  onSecondary: Color(0xFF3B4252), // Polar Night High1
   secondaryContainer: Color(0xFFBCCADC), // FrostBlue-34% + Snow Storm
   onSecondaryContainer: Color(0xFF5E81AC), // Frost Blue
 
   // Tertiary Colors ~ Nord Light
   tertiary: Color(0xFF8FBCBB), // Frost Aqua
-  onTertiary: Color(0xFFECEFF4), // Snow Storm
+  onTertiary: Color(0xFF3B4252), // Polar Night High1
   tertiaryContainer: Color(0xFFCDDEE1), // FrostAqua-34% + Snow Storm
   onTertiaryContainer: Color(0xFF8FBCBB), // Frost Aqua
 
   // Error Colors ~ Nord Light
   error: Color(0xFFBF616A), // Aurora Red
-  onError: Color(0xFFECEFF4), // Snow Storm
+  onError: Color(0xFF3B4252), // Polar Night High1
   errorContainer: Color(0xFFDDBFC5), // AuroraRed-34% + Snow Storm
   onErrorContainer: Color(0xFFBF616A), // Aurora Red
 
@@ -287,7 +287,7 @@ const nordDark = ColorScheme.dark(
   surfaceContainerLow: Color(0xFF3B4252), // Polar Night High1
   surfaceContainer: Color(0xFF3B4252), // Polar Night High1
   surfaceContainerHigh: Color(0xFF434C5E), // Polar Night High2
-  surfaceContainerHighest: Color(0xFF4C566A), // Polar Night High2
+  surfaceContainerHighest: Color(0xFF434C5E), // Polar Night High2
 
   // Outline Colors ~ Nord Dark
   outline: Color(0xFF4C566A), // Polar Night Highest
@@ -358,6 +358,7 @@ const everforestDark = ColorScheme.dark(
 
   // Secondary Colors ~ Everforest Dark
   secondary: Color(0xFF83C092), // Aqua
+  onSecondary: Color(0xFF2D353B), // Background 0
   secondaryContainer: Color(0xFF425047), // Background Green
   onSecondaryContainer: Color(0xFF83C092), // Aqua
 
