@@ -50,7 +50,7 @@ class EmoticApp extends StatelessWidget {
                     value: SystemUiOverlayStyle(
                       statusBarIconBrightness:
                           isDark ? Brightness.light : Brightness.dark,
-                      systemNavigationBarColor: isDark ? scheme.surfaceContainerLow : Colors.white,
+                      systemNavigationBarColor: isDark ? scheme.surfaceContainerLow : Color.alphaBlend(scheme.surface.withValues(alpha: 0.2), Colors.white,),
                       systemNavigationBarIconBrightness:
                           isDark ? Brightness.light : Brightness.dark,
                     ),
