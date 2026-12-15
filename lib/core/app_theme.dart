@@ -215,7 +215,7 @@ const nordLight = ColorScheme.light(
   primary: Color(0xFF88C0D0), // Frost Cyan
   onPrimary: Color(0xFF3B4252), // Polar Night High1
   primaryContainer: Color(0xFFCADFE8), // FrostCyan-34% + Snow Storm
-  onPrimaryContainer: Color(0xFF659DAD), // Frost Cyan - luminosity-13%
+  onPrimaryContainer: Color(0xFF639BAB), // Frost Cyan at 55% luminosity
 
   // Secondary Colors ~ Nord Light
   secondary: Color(0xFF5E81AC), // Frost Blue
@@ -248,7 +248,7 @@ const nordLight = ColorScheme.light(
   surfaceContainerHighest: Color(0xFFD8DEE9), // Snow Storm Highest
 
   // Outline Colors ~ Nord Light
-  outline: Color(0xFF4C566A), // Polar Night Highest
+  outline: Color(0xFF7B8495), // Polar Night Highest + SnowStormHighest-34%
   outlineVariant: Color(0xFFD8DEE9), // Snow Storm Highest
 );
 
@@ -290,7 +290,7 @@ const nordDark = ColorScheme.dark(
   surfaceContainerHighest: Color(0xFF434C5E), // Polar Night High2
 
   // Outline Colors ~ Nord Dark
-  outline: Color(0xFFD8DEE9), // Snow Storm Highest
+  outline: Color(0xFFA9B0BE), // Snow Storm Highest + PolarNightHighest-34%
   outlineVariant: Color(0xFF434C5E), // Polar Night High2
 );
 
@@ -303,7 +303,7 @@ final nordBlack = nordDark.copyWith(
             surfaceContainerHighest: _pureBlackSurface,
             surfaceContainerLowest: _pureBlackSurface,
             // Outline Colors ~ Nord Black
-            outline: Color(0xFFD8DEE9), // Snow Storm Highest
+            outline: Color(0xFF929AAA), // Mixed SnowStormHighest & PolarNightHighest (50%|50%)
             outlineVariant: Color(0xFF2E3440), // Polar Night
 );
 
