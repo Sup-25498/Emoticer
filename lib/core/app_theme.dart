@@ -53,7 +53,7 @@ const catppuccinLatte = ColorScheme.light(
   secondary: Color(0xFFEA76CB), // Pink
   onSecondary: Color(0xFFEFF1F5), // Base
   secondaryContainer: Color(0xFFEED3EB), // Pink-25% + Base
-  onSecondaryContainer: Color(0xFFEA76CB), // Pink
+  onSecondaryContainer: Color(0xFFDA66BB), // Pink - luminosity-7%
 
   // Tertiary Colors ~ Latte
   tertiary: Color(0xFF1E66F5), // Blue
@@ -80,8 +80,8 @@ const catppuccinLatte = ColorScheme.light(
   surfaceContainerHighest: Color(0xFFBCC0CC), // Surface 1
 
   // Outline Colors ~ Latte
-  outline: Color(0xFFACB0BE), // Surface 2
-  outlineVariant: Color(0xFFCCD0DA), // Surface 0
+  outline: Color(0xFF8C8FA1), // Overlay 1
+  outlineVariant: Color(0xFFACB0BE), // Surface 2
 );
 
 const catppuccinFrappe = ColorScheme.dark(
@@ -122,8 +122,8 @@ const catppuccinFrappe = ColorScheme.dark(
   surfaceContainerHighest: Color(0xFF51576D), // Surface 1
 
   // Outline Colors ~ Frappe
-  outline: Color(0xFF626880), // Surface 2
-  outlineVariant: Color(0xFF414559), // Surface 0
+  outline: Color(0xFF838BA7), // Overlay 1
+  outlineVariant: Color(0xFF626880), // Surface 2
 );
 
 const catppuccinMacchiato = ColorScheme.dark(
@@ -164,8 +164,8 @@ const catppuccinMacchiato = ColorScheme.dark(
   surfaceContainerHighest: Color(0xFF494D64), // Surface 1
 
   // Outline Colors ~ Macchiato
-  outline: Color(0xFF5B6078), // Surface 2
-  outlineVariant: Color(0xFF363A4F), // Surface 0
+  outline: Color(0xFF8087A2), // Overlay 1
+  outlineVariant: Color(0xFF5B6078), // Surface 2
 );
 
 const catppuccinMocha = ColorScheme.dark(
@@ -206,8 +206,8 @@ const catppuccinMocha = ColorScheme.dark(
   surfaceContainerHighest: Color(0xFF45475A), // Surface 1
 
   // Outline Colors ~ Mocha
-  outline: Color(0xFF585b70), // Surface 2
-  outlineVariant: Color(0xFF313244), // Surface 0
+  outline: Color(0xFF7F849C), // Overlay 1
+  outlineVariant: Color(0xFF585B70), // Surface 2
 );
 
 const nordLight = ColorScheme.light(
@@ -215,25 +215,25 @@ const nordLight = ColorScheme.light(
   primary: Color(0xFF88C0D0), // Frost Cyan
   onPrimary: Color(0xFF3B4252), // Polar Night High1
   primaryContainer: Color(0xFFCADFE8), // FrostCyan-34% + Snow Storm
-  onPrimaryContainer: Color(0xFF88C0D0), // Frost Cyan
+  onPrimaryContainer: Color(0xFF659DAD), // Frost Cyan - luminosity-13%
 
   // Secondary Colors ~ Nord Light
   secondary: Color(0xFF5E81AC), // Frost Blue
-  onSecondary: Color(0xFF3B4252), // Polar Night High1
+  onSecondary: Color(0xFF2E3440), // Polar Night
   secondaryContainer: Color(0xFFBCCADC), // FrostBlue-34% + Snow Storm
-  onSecondaryContainer: Color(0xFF5E81AC), // Frost Blue
+  onSecondaryContainer: Color(0xFF466994), // Frost Blue - luminosity-9%
 
   // Tertiary Colors ~ Nord Light
   tertiary: Color(0xFF8FBCBB), // Frost Aqua
   onTertiary: Color(0xFF3B4252), // Polar Night High1
   tertiaryContainer: Color(0xFFCDDEE1), // FrostAqua-34% + Snow Storm
-  onTertiaryContainer: Color(0xFF8FBCBB), // Frost Aqua
+  onTertiaryContainer: Color(0xFF6D9A99), // Frost Aqua - luminosity-13%
 
   // Error Colors ~ Nord Light
   error: Color(0xFFBF616A), // Aurora Red
-  onError: Color(0xFF3B4252), // Polar Night High1
+  onError: Color(0xFF2E3440), // Polar Night
   errorContainer: Color(0xFFDDBFC5), // AuroraRed-34% + Snow Storm
-  onErrorContainer: Color(0xFFBF616A), // Aurora Red
+  onErrorContainer: Color(0xFFA64851), // Aurora Red - luminosity-9%
 
   // Basic Surface Colors ~ Nord Light
   surface: Color(0xFFFFFFFF), // (Background) White
@@ -248,7 +248,7 @@ const nordLight = ColorScheme.light(
   surfaceContainerHighest: Color(0xFFD8DEE9), // Snow Storm Highest
 
   // Outline Colors ~ Nord Light
-  outline: Color(0xFFC5CBD5), // Snow Storm Highest + Black-9%
+  outline: Color(0xFF4C566A), // Polar Night Highest
   outlineVariant: Color(0xFFD8DEE9), // Snow Storm Highest
 );
 
@@ -261,9 +261,9 @@ const nordDark = ColorScheme.dark(
 
   // Secondary Colors ~ Nord Dark
   secondary: Color(0xFF5E81AC), // Frost Blue
-  onSecondary: Color(0xFF3B4252), // Polar Night High1
+  onSecondary: Color(0xFF2E3440), // Polar Night
   secondaryContainer: Color(0xFF475770), // FrostBlue-34% + Polar Night High1
-  onSecondaryContainer: Color(0xFF5E81AC), // Frost Blue
+  onSecondaryContainer: Color(0xFF7DA0CB), // Frost Blue + luminosity-12~%
 
   // Tertiary Colors ~ Nord Dark
   tertiary: Color(0xFF8FBCBB), // Frost Aqua
@@ -273,9 +273,9 @@ const nordDark = ColorScheme.dark(
 
   // Error Colors ~ Nord Dark
   error: Color(0xFFBF616A), // Aurora Red
-  onError: Color(0xFF3B4252), // Polar Night High1
+  onError: Color(0xFF2E3440), // Polar Night
   errorContainer: Color(0xFF684C5A), // AuroraRed-34% + Polar Night High1
-  onErrorContainer: Color(0xFFBF616A), // Aurora Red
+  onErrorContainer: Color(0xFFDF818A), // Aurora Red + luminosity-12~%
 
   // Basic Surface Colors ~ Nord Dark
   surface: Color(0xFF2E3440), // (Background) Polar Night
@@ -290,7 +290,7 @@ const nordDark = ColorScheme.dark(
   surfaceContainerHighest: Color(0xFF434C5E), // Polar Night High2
 
   // Outline Colors ~ Nord Dark
-  outline: Color(0xFF4C566A), // Polar Night Highest
+  outline: Color(0xFFD8DEE9), // Snow Storm Highest
   outlineVariant: Color(0xFF434C5E), // Polar Night High2
 );
 
@@ -303,7 +303,7 @@ final nordBlack = nordDark.copyWith(
             surfaceContainerHighest: _pureBlackSurface,
             surfaceContainerLowest: _pureBlackSurface,
             // Outline Colors ~ Nord Black
-            outline: Color(0xFF3B4252), // Polar Night High1
+            outline: Color(0xFFD8DEE9), // Snow Storm Highest
             outlineVariant: Color(0xFF2E3440), // Polar Night
 );
 
