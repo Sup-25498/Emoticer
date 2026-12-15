@@ -28,7 +28,7 @@ ThemeData getAppTheme({
       "Roboto",
     ],
     useMaterial3: true,
-    colorScheme: isCatppuccinLatte ? catppuccinLatte : isCatppuccinFrappe ? catppuccinFrappe : isCatppuccinMacchiato ? catppuccinMacchiato : isCatppuccin ? catppuccinMocha : isNord ? nordLight : isNordDark ? nordDark : isNordBlack ? nordBlack : isEverforestLight ? everforestLight : isEverforest ? everforestDark : isEverforestBlack ? everforestBlack : isPureBlack ? colorScheme?.copyWith(
+    colorScheme: isCatppuccinLatte ? catppuccinLatte : isCatppuccinFrappe ? catppuccinFrappe : isCatppuccinMacchiato ? catppuccinMacchiato : isCatppuccin ? catppuccinMocha : isNord ? nordLight : isNordDark ? nordDark : isNordBlack ? nordBlack : isEverforestLight ? everforestLight : isEverforest ? everforestDark : isEverforestBlack ? everforestBlack : isPureBlack ? (colorScheme ?? ThemeData.dark(useMaterial3: true).colorScheme).copyWith(
             surface: Colors.black,
             surfaceContainer: _pureBlackSurface, // Context menu background
             surfaceContainerLow:
@@ -241,8 +241,8 @@ const nordLight = ColorScheme.light(
   onSurfaceVariant: Color(0xFF3B4252), // (Icon & Subtext) Polar Night High1
 
   // Surface Level Colors ~ Nord Light
-  surfaceContainerLowest: Color(0xFFECEFF4), // Snow Storm
-  surfaceContainerLow: Color(0xFFE5E9F0), // Snow Storm Mid
+  surfaceContainerLowest: Color(0xFFFFFFFF), // White
+  surfaceContainerLow: Color(0xFFECEFF4), // Snow Storm
   surfaceContainer: Color(0xFFE5E9F0), // Snow Storm Mid
   surfaceContainerHigh: Color(0xFFE5E9F0), // Snow Storm Mid
   surfaceContainerHighest: Color(0xFFD8DEE9), // Snow Storm Highest
