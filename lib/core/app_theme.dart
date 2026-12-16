@@ -214,8 +214,8 @@ const nordLight = ColorScheme.light(
   // Primary Colors ~ Nord Light
   primary: Color(0xFF88C0D0), // Frost Cyan
   onPrimary: Color(0xFF3B4252), // Polar Night High1
-  primaryContainer: Color(0xFFCADFE8), // FrostCyan-34% + Snow Storm
-  onPrimaryContainer: Color(0xFF639BAB), // Frost Cyan at 55% luminosity
+  primaryContainer: Color(0xFFD3E3EB), // FrostCyan-25% + Snow Storm
+  onPrimaryContainer: Color(0xFF88C0D0), // Frost Cyan
 
   // Secondary Colors ~ Nord Light
   secondary: Color(0xFF5E81AC), // Frost Blue
