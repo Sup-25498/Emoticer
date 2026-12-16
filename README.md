@@ -47,7 +47,7 @@ since I maintain this fork in my free time and this my first time deal with flut
 There're two types of release:
 | | Release | Nightly |
 |-|-|-|
-| **About** | The Stable, once after Nightly is tested and found to be fine | The Prerelease, contains early features and fixes pushed to <a href="/tree/nightly">nightly</a> branch before being stable
+| **About** | The Stable, once after Nightly is tested and found to be fine | The Prerelease, contains early features and fixes pushed to `nightly` branch before being stable
 | **App Name** | Emotic | Emotic Nightly |
 | **Package Name** | `sup.emotic` | `sup.emotic.nightly` |
 
@@ -80,7 +80,7 @@ flutter build apk --release
 ```
 
 > [!Note]
-> Don't add `flutter gen-l10n`! If the repo, any fork or branch doesn't configure localization, check If <a href="/l10n.yaml">l10n.yaml</a> exists and `flutter_localizations` inside <a href="/pubspec.yaml">pubspec.yaml</a>
+> Don't add `flutter gen-l10n`! If the repo, any fork or branch doesn't configure localization, check If <a href="/l10n.yaml">l10n.yaml</a> exists and `flutter_localizations` and `generate: ture` inside <a href="/pubspec.yaml">pubspec.yaml</a>
 
 > [!Tip]
 > You can change the build type if you wish, use `--debug` for build apk that able to debugging stuff like get logs or `--profile` for smth between debug and release build, also reduced size than debug one. both for development so If you don't need these, just keep `--release`
