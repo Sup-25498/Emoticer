@@ -21,6 +21,7 @@ ARE NOT ALLOWED!
 as that's helping include
 * Translations..
 * Issue Reports..
-* Fixes, Feature and Improves..
+* Fixes, Features and Improves..
+* etc.
 
 and Thanks so much!
