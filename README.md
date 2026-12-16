@@ -18,9 +18,9 @@
 **It's Emotic**:
 > An app showing a customizable list of emoticons and reaction images that can be copied to clipboard or shared for any use and list of Fancy text transforms that swaps plain text to styled one with Unicode letters which can be copied to clipboard for any use.. Just an alternative for those websites which do the same but available offline. since the app coded with Flutter/Dart, that should work on most platforms that supports (Tested on Android and Linux) <a href="https://github.com/FuturisticGoo/emotic/blob/main/README.md">...</a>
 
-*Since Emotic is inactive back over a whole year! (◡︵◡)*
-
-</p> So, This Fork was Created and Developed by me to revive Emotic with some New Improves and Fixes!
+*Since Emotic is inactive back over a whole year! (◡︵◡)*\
+\
+So, This Fork was Created and Developed by me to revive Emotic with some New Improves and Fixes!
 </p>
 since I maintain this fork in my free time and this my first time deal with flutter ¯\(^_^)\
 </p> I (personally) would develop JUST as I could
@@ -60,10 +60,10 @@ and both spilt for each architecture
 
 On Nightly releases, there're two types of builds for download: 
 
-#### Regular APKs (Build type `release`):
-The regular app without debug stuff like getting logs, hot reload, etc. (Full recommended as you just want use the app normally..) The files that without `...-profile.apk` is `Emotic_Nightly-armv7a.apk`, `Emotic_Nightly-arm64.apk` and `Emotic_Nightly-x86_64.apk`
-
-#### Profilable APKs (Build type `profile`):
+**Regular APKs (Build type `release`):**\
+The regular app without debug stuff like getting logs, hot reload, etc. (Full recommended as you just want use the app normally..) The files that without `...-profile.apk` is `Emotic_Nightly-armv7a.apk`, `Emotic_Nightly-arm64.apk` and `Emotic_Nightly-x86_64.apk`\
+\
+**Profilable APKs (Build type `profile`):**\
 The profile app that sits between debug and release which has some debugs stuff like getting logs but not fully as debug (recommended if you want getting some logs and tracing performance)
 The other 3 files that with `...-profile.apk` in the name..
 
@@ -153,18 +153,20 @@ This app should also work on most platforms Flutter supports (tested on Android 
 ## 🤝 Contributing
 
 **Contributions are not welcome, VERY WELCOME!**
-I don't have the full time to maintain this fork, so any contribution are truly valued (◕‿◕)♡
-
-You can fork this repo, and commit the changes whether they're features or fixes and submit a pull request
-</p> also since one of changes on this fork is the localization (OwO)<[🌐]
-</p> So after making a fork, you would find translation strings under <a href="/lib/10n/">lib/10n</a>, You can add and update the languages you want
-</p>
-</p> ⚠️ Please read <a href="/CONTRIBUTING.md">CONTRIBUTING.md</a> & <a href="/lib/10n/README.md">lib/10n/README.md</a> before contributing!
+I don't have the full time to maintain this fork, so any contribution are truly valued (◕‿◕)♡\
+\
+You can fork this repo, and commit the changes whether they're features or fixes and submit a pull request\
+\
+also since one of changes on this fork is the localization (OwO)<[🌐]\
+\
+So after making a fork, you would find translation strings under <a href="/lib/10n/">lib/10n</a>, You can add and update the languages you want\
+\
+⚠️ Please read <a href="/CONTRIBUTING.md">CONTRIBUTING.md</a> & <a href="/lib/10n/README.md">lib/10n/README.md</a> before contributing!
 
 ## 📄 License
 
-The assets used in this app, ie the emoticons, tags, are CC0 licensed.
-</p> The Emotic project is GPL-3.0 licensed so this fork too.
+The assets used in this app, ie the emoticons, tags, are CC0 licensed.\
+The Emotic project is GPL-3.0 licensed so this fork too.
 
 ## ❓ What does "Emoticer" means?
 
