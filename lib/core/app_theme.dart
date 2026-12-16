@@ -303,7 +303,7 @@ final nordBlack = nordDark.copyWith(
             surfaceContainerHighest: _pureBlackSurface,
             surfaceContainerLowest: _pureBlackSurface,
             // Outline Colors ~ Nord Black
-            outline: Color(0xFF929AAA), // Mixed SnowStormHighest & PolarNightHighest (50%|50%)
+            outline: Color(0xFF6F788A), // Snow Storm Highest + PolarNightHighest-75%
             outlineVariant: Color(0xFF2E3440), // Polar Night
 );
 
