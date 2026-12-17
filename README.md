@@ -159,7 +159,7 @@ You can fork this repo, and commit the changes whether they're features or fixes
 \
 also since one of changes on this fork is the localization (OwO)<[🌐]\
 \
-So after making a fork, you would find translation strings under <a href="/lib/10n/">lib/10n</a>, You can add and update the languages you want\
+So after making a fork, you would find translation strings under <a href="/lib/l10n/">lib/l10n</a>, You can add and update the languages you want\
 \
 ⚠️ Please read <a href="/CONTRIBUTING.md">CONTRIBUTING.md</a> & <a href="/lib/l10n/README.md">lib/l10n/README.md</a> before contributing!
 
