@@ -8,6 +8,7 @@ import 'package:emotic/cubit/emotipics_data_editor_cubit.dart';
 import 'package:emotic/pages/emotipics_page_widgets/emotipics_app_bar.dart';
 import 'package:emotic/pages/emotipics_page_widgets/image_editing_list_view.dart';
 import 'package:emotic/pages/emotipics_page_widgets/image_grid_view.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:emotic/widgets_common/search_bar.dart';
 import 'package:emotic/widgets_common/show_message.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,7 @@ class _EmotipicsPageState extends State<EmotipicsPage> {
   final Map<Uri, Image> cachedImage = {};
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocConsumer<GlobalSettingsCubit, GlobalSettingsState>(
       listener: (context, state) {
         if (state case GlobalSettingsLoaded(:final settings)) {
@@ -62,6 +64,7 @@ class _EmotipicsPageState extends State<EmotipicsPage> {
                 BlocProvider(
                   create: (context) => EmotipicsListingCubit(
                     imageRepository: sl(),
+                    l10n: l10n,
                   ),
                 ),
                 BlocProvider(
@@ -104,7 +107,7 @@ class _EmotipicsPageState extends State<EmotipicsPage> {
                               );
                             case EmotipicsListingError():
                               return Center(
-                                child: Text("Error loading images"),
+                                child: Text(l10n.error_load_imgs),
                               );
                             case EmotipicsListingLoaded(:final allTags):
                               return BlocConsumer<EmotipicsDataEditorCubit,
@@ -132,7 +135,7 @@ class _EmotipicsPageState extends State<EmotipicsPage> {
                                               allTags: allTags,
                                               controller: controller,
                                               hintText:
-                                                  "Search by tag and note",
+                                                  l10n.search_emotipics,
                                               onChange: (searchText) async {
                                                 if (context.mounted) {
                                                   await context

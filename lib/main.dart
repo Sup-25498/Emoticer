@@ -2,7 +2,9 @@ import 'package:emotic/core/app_theme.dart';
 import 'package:emotic/core/init_setup.dart';
 import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'core/init_setup.dart' as init;
@@ -24,20 +26,101 @@ class EmoticApp extends StatelessWidget {
       ),
       child: BlocBuilder<GlobalSettingsCubit, GlobalSettingsState>(
         builder: (context, state) {
+          final settings = switch (state) {
+            GlobalSettingsLoaded(:final settings) => settings,
+            _ => null,
+          };
+          final useEnglish = settings?.useEnglish ?? false;
+          final useRtl = settings?.useRtl ?? false;
+
           return DynamicColorBuilder(
             builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
               return MaterialApp.router(
                 debugShowCheckedModeBanner: false,
                 title: 'Emotic',
+  // For Optional English Usage
+                locale: useEnglish ? const Locale('en') : null,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                builder: (context, child) {
+  // Way to resolve TopBar and NavBar of Android System UI
+                  final isDark = Theme.of(context).brightness == Brightness.dark;
+                  final scheme = Theme.of(context).colorScheme;
+                  return AnnotatedRegion<SystemUiOverlayStyle>(
+                    value: SystemUiOverlayStyle(
+                      statusBarIconBrightness:
+                          isDark ? Brightness.light : Brightness.dark,
+                      systemNavigationBarColor: isDark ? scheme.surfaceContainerLow : Color.alphaBlend(scheme.surface.withValues(alpha: 0.2), Colors.white,),
+                      systemNavigationBarIconBrightness:
+                          isDark ? Brightness.light : Brightness.dark,
+                    ),
+  // Option to change from [Left-To-Right] to [Right-To-Left]; there's some breaks with rtl for now..
+                    child: Directionality(
+                      textDirection: useRtl ? TextDirection.rtl : TextDirection.ltr,
+                      child: child ?? const SizedBox.shrink(),
+                    ),
+                  );
+                },
+                localeResolutionCallback: (deviceLocale, supportedLocales) {
+  if (deviceLocale == null) return supportedLocales.first;
+
+  // Fix that if country of lang .arb doesn't exist, The language doesn't fall back to non-specific country..
+  for (final supported in supportedLocales) {
+    if (supported.languageCode == deviceLocale.languageCode &&
+        supported.scriptCode == deviceLocale.scriptCode) {
+      return supported;
+    }
+  }
+
+  // Fall back to any supported locale with the same language. 
+  for (final supported in supportedLocales) {
+    if (supported.languageCode == deviceLocale.languageCode) {
+      return supported;
+    }
+  }
+
+  return supportedLocales.first;
+},
+
                 theme: getAppTheme(
                   colorScheme: lightDynamic,
                   brightness: Brightness.light,
+                  isCatppuccinLatte: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isCatppuccinLatte
+                      : false,
+                  isNord: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isNord
+                      : false,
+                  isEverforestLight: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isEverforestLight
+                      : false,
                 ),
                 darkTheme: getAppTheme(
                   colorScheme: darkDynamic,
                   brightness: Brightness.dark,
                   isPureBlack: (state is GlobalSettingsLoaded)
                       ? state.settings.emoticThemeMode.isPureBlack
+                      : false,
+                  isCatppuccin: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isCatppuccin
+                      : false,
+                  isCatppuccinFrappe: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isCatppuccinFrappe
+                      : false,
+                  isCatppuccinMacchiato: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isCatppuccinMacchiato
+                      : false,
+                  isNordDark: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isNordDark
+                      : false,
+                  isNordBlack: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isNordBlack
+                      : false,
+                  isEverforest: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isEverforest
+                      : false,
+                  isEverforestBlack: (state is GlobalSettingsLoaded)
+                      ? state.settings.emoticThemeMode.isEverforestBlack
                       : false,
                 ),
                 themeMode: (state is GlobalSettingsLoaded)

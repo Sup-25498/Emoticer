@@ -3,6 +3,7 @@ import 'package:emotic/core/entities/image_data.dart';
 import 'package:emotic/cubit/emotipics_data_editor_cubit.dart';
 import 'package:emotic/pages/emotipics_page_widgets/emotipic_tile.dart';
 import 'package:emotic/widgets_common/tag_tile.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' as fp;
@@ -26,6 +27,7 @@ class _ImageEditingListViewState extends State<ImageEditingListView> {
   final String tagsListKey = "emotipicsTagsListKey";
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -36,13 +38,13 @@ class _ImageEditingListViewState extends State<ImageEditingListView> {
               child: Text(
                 switch (widget.editorState) {
                   EmotipicsDataEditorModifyTagLink() =>
-                    "Select an image to modify its tags",
+                    l10n.emotipicsEditor_links,
                   EmotipicsDataEditorDelete() =>
-                    "Select the images and tags you wish to delete",
+                    l10n.emotipicsEditor_delete,
                   EmotipicsDataEditorModifyOrder() =>
-                    "Drag the handle to reorder images or tags",
+                    l10n.emotipicsEditor_reorder,
                   EmotipicsDataEditorHiding() =>
-                    "Select the images you wish to hide",
+                    l10n.emotipicsEditor_hide,
                 },
               ),
             ),

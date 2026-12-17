@@ -28,6 +28,12 @@ class GlobalSettings extends Equatable {
   /// Size of text in Fancy Text page
   final int? fancyTextSize;
 
+  /// Direction of the app be right-to-left.
+  final bool useRtl;
+
+  /// Force the app language to English.
+  final bool useEnglish;
+
   /// Indicates whether the app has been updated, using [lastUsedVersion]
   bool get isUpdated {
     return (lastUsedVersion == null) ? true : lastUsedVersion! < version;
@@ -45,6 +51,8 @@ class GlobalSettings extends Equatable {
     this.emoticonsTextSize,
     this.emotipicsColumnCount,
     this.fancyTextSize,
+    this.useRtl = false,
+    this.useEnglish = false,
   });
 
   @override
@@ -55,6 +63,8 @@ class GlobalSettings extends Equatable {
         emoticonsTextSize,
         emotipicsColumnCount,
         fancyTextSize,
+        useRtl,
+        useEnglish,
       ];
   GlobalSettings copyWith({
     bool? isFirstTime,
@@ -63,12 +73,15 @@ class GlobalSettings extends Equatable {
     int? emoticonsTextSize = -1,
     int? emotipicsColumnCount = -1,
     int? fancyTextSize = -1,
+    bool? useRtl,
+    bool? useEnglish,
   }) {
     // -1 means that arg wasn't supplied, just to differentiate b/w passing null
     return GlobalSettings(
       isFirstTime: isFirstTime ?? this.isFirstTime,
       lastUsedVersion: lastUsedVersion ?? this.lastUsedVersion,
       emoticThemeMode: emoticThemeMode ?? this.emoticThemeMode,
+      useRtl: useRtl ?? this.useRtl,
       emoticonsTextSize: switch (emoticonsTextSize) {
         -1 => this.emoticonsTextSize,
         null => null,
@@ -84,6 +97,7 @@ class GlobalSettings extends Equatable {
         null => null,
         _ => fancyTextSize,
       },
+      useEnglish: useEnglish ?? this.useEnglish,
     );
   }
 }
@@ -129,6 +143,8 @@ class GlobalSettingsSourceSQLite implements GlobalSettingsSource {
               currentSettings.emotipicsColumnCount,
           fancyTextSize:
               importSettings.fancyTextSize ?? currentSettings.fancyTextSize,
+          useRtl: importSettings.useRtl,
+          useEnglish: importSettings.useEnglish,
         ),
       );
     }
@@ -213,6 +229,14 @@ FROM
           settingsKV[_SQLNames.settingsKeyEmotipicsColCount] ?? "");
       final fancyTextSize =
           int.tryParse(settingsKV[_SQLNames.settingsKeyFancyTextSize] ?? "");
+      final useEnglish = bool.tryParse(
+            settingsKV[_SQLNames.settingsKeyUseEnglish] ?? "",
+          ) ??
+          false;
+      final useRtl = bool.tryParse(
+            settingsKV[_SQLNames.settingsKeyUseRtl] ?? "",
+          ) ??
+          false;
       final globalSettings = GlobalSettings(
         isFirstTime: isFirstTime ?? true,
         lastUsedVersion: lastUsedVersion,
@@ -220,6 +244,8 @@ FROM
         emoticonsTextSize: emoticonsTextSize,
         emotipicsColumnCount: emotipicsColCount,
         fancyTextSize: fancyTextSize,
+        useRtl: useRtl,
+        useEnglish: useEnglish,
       );
       getLogger().fine("Got $globalSettings");
       return globalSettings;
@@ -243,6 +269,8 @@ FROM
       _SQLNames.settingsKeyEmotipicsColCount:
           newSettings.emotipicsColumnCount.toString(),
       _SQLNames.settingsKeyFancyTextSize: newSettings.fancyTextSize.toString(),
+      _SQLNames.settingsKeyUseRtl: newSettings.useRtl.toString(),
+      _SQLNames.settingsKeyUseEnglish: newSettings.useEnglish.toString(),
     };
     await db.execute("""
 DELETE FROM ${_SQLNames.settingsTableName}
@@ -432,4 +460,6 @@ abstract final class _SQLNames {
   static const settingsKeyEmoticonTextSize = "emoticons_text_size";
   static const settingsKeyEmotipicsColCount = "emotipics_col_count";
   static const settingsKeyFancyTextSize = "fancy_text_size";
+  static const settingsKeyUseRtl = "use_rtl";
+  static const settingsKeyUseEnglish = "use_english";
 }

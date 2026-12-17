@@ -8,6 +8,7 @@ import 'package:emotic/core/entities/image_data.dart';
 import 'package:emotic/core/logging.dart';
 import 'package:emotic/core/mutex.dart';
 import 'package:emotic/core/entities/status_entities.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
@@ -377,6 +378,7 @@ class ImageSourceSQLiteAndFS implements ImageSource {
   Future<void> exportToDb({
     required ExportWriter exportWriter,
     required Database exportDb,
+    required AppLocalizations l10n
   }) async {
     final allImages = await getImages();
     final allTags = await getTags();
@@ -397,7 +399,7 @@ class ImageSourceSQLiteAndFS implements ImageSource {
         progressEvent: EmotipicsProgressUpdate(
           finishedEmotipics: count,
           totalEmotipics: total,
-          message: "Copying image ${image.imageUri.pathSegments.last}",
+          message: l10n.copying_emotipic + '${image.imageUri.pathSegments.last}',
         ),
       );
       count++;
@@ -434,6 +436,7 @@ class ImageSourceSQLiteAndFS implements ImageSource {
   Future<void> importFromDb({
     required ImportReader importReader,
     required Database importDb,
+    required AppLocalizations l10n,
   }) async {
     // final dbVersion = await getMetadataVersion(db: importDb);
 
@@ -453,7 +456,7 @@ class ImageSourceSQLiteAndFS implements ImageSource {
         progressEvent: EmotipicsProgressUpdate(
           finishedEmotipics: count,
           totalEmotipics: total,
-          message: "Copying image ${image.imageUri.pathSegments.last}",
+          message: l10n.copying_emotipic + '${image.imageUri.pathSegments.last}',
         ),
       );
       count++;

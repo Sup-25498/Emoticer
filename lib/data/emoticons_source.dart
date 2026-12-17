@@ -4,6 +4,7 @@ import 'package:emotic/core/global_progress_pipe.dart';
 import 'package:emotic/core/helper_functions.dart';
 import 'package:emotic/core/logging.dart';
 import 'package:emotic/core/entities/emoticon.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:sqflite/sqflite.dart';
 
 enum ImportStrategy { merge, overwrite }
@@ -130,6 +131,7 @@ class EmoticonsSqliteSource implements EmoticonsSource {
     required Database importDb,
     required ImportStrategy importStrategy,
     required SemVer dbVersion,
+    required AppLocalizations l10n,
     SemVer? filterVersion,
   }) async {
     await _ensureTables(importDb);
@@ -159,7 +161,7 @@ class EmoticonsSqliteSource implements EmoticonsSource {
             progressEvent: EmoticonsProgressUpdate(
               finishedEmoticons: count,
               totalEmoticons: total,
-              message: "Copying ${emoticon.text}",
+              message: l10n.copying_emoticon + '${emoticon.text}',
             ),
           );
           count++;
@@ -176,6 +178,7 @@ class EmoticonsSqliteSource implements EmoticonsSource {
 
   Future<void> exportToDb({
     required Database exportDb,
+    required AppLocalizations l10n,
   }) async {
     final allEmoticons = await getEmoticons();
     final allTags = await getTags();
@@ -194,7 +197,7 @@ class EmoticonsSqliteSource implements EmoticonsSource {
         progressEvent: EmoticonsProgressUpdate(
           finishedEmoticons: count,
           totalEmoticons: total,
-          message: "Copying ${emoticon.text}",
+          message: l10n.copying_emoticon + '${emoticon.text}',
         ),
       );
       count++;

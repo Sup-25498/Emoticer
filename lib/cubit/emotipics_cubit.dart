@@ -2,6 +2,7 @@ import 'package:emotic/core/entities/emotic_image.dart';
 import 'package:emotic/core/entities/image_data.dart';
 import 'package:emotic/core/entities/status_entities.dart';
 import 'package:emotic/data/image_repository.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
@@ -11,8 +12,10 @@ part 'emotipics_state.dart';
 
 class EmotipicsListingCubit extends Cubit<EmotipicsListingState> {
   final ImageRepository imageRepository;
+  final AppLocalizations l10n;
   EmotipicsListingCubit({
     required this.imageRepository,
+    required this.l10n,
   }) : super(EmotipicsListingInitial()) {
     loadSavedImages();
   }
@@ -123,7 +126,7 @@ class EmotipicsListingCubit extends Cubit<EmotipicsListingState> {
                     imagesToShow: imagesToShow,
                     visibleImageData: visibleImageData,
                     allTags: allTags,
-                    snackBarMessage: "Image copied!",
+                    snackBarMessage: l10n.copied_emotipic,
                   ),
                 );
               }
@@ -148,7 +151,7 @@ class EmotipicsListingCubit extends Cubit<EmotipicsListingState> {
                 imagesToShow: imagesToShow,
                 visibleImageData: visibleImageData,
                 allTags: allTags,
-                snackBarMessage: "Unable to copy image",
+                snackBarMessage: l10n.error_copy_img,
               ),
             );
           }
@@ -193,7 +196,7 @@ class EmotipicsListingCubit extends Cubit<EmotipicsListingState> {
                 imagesToShow: imagesToShow,
                 visibleImageData: visibleImageData,
                 allTags: allTags,
-                snackBarMessage: "Unable to share image",
+                snackBarMessage: l10n.error_share_img,
               ),
             );
           }

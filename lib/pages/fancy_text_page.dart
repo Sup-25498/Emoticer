@@ -5,7 +5,7 @@ import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/fancy_text_cubit.dart';
 import 'package:emotic/pages/fancy_text_page_widgets/fancy_text_widget.dart';
-import 'package:emotic/widgets_common/blank_icon_space.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -27,6 +27,7 @@ class _FancyTextPageState extends State<FancyTextPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocConsumer<GlobalSettingsCubit, GlobalSettingsState>(
       listener: (context, state) {
         if (state case GlobalSettingsLoaded(:final settings)) {
@@ -62,7 +63,7 @@ class _FancyTextPageState extends State<FancyTextPage> {
               child: SafeArea(
                 child: Scaffold(
                   appBar: AppBar(
-                    title: const Text("Fancy Text"),
+                    title: Text(l10n.fancy_text),
                     leading: DrawerButton(
                       onPressed: context.openRootScaffoldDrawer,
                     ),
@@ -82,14 +83,14 @@ class _FancyTextPageState extends State<FancyTextPage> {
                                       fontSize = 12;
                                   }
                                   return ListTile(
-                                    leading: BlankIconSpace(),
+                                    leading: Icon(Icons.zoom_in),
                                     title: IntrinsicWidth(
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         mainAxisAlignment:
                                             MainAxisAlignment.start,
                                         children: [
-                                          Text("Zoom"),
+                                          Text(l10n.zoom),
                                           const Spacer(),
                                           ActionChip(
                                             onPressed: () async {
@@ -166,8 +167,8 @@ class _FancyTextPageState extends State<FancyTextPage> {
                                   maxLines: 3,
                                   decoration: InputDecoration(
                                     border: OutlineInputBorder(),
-                                    labelText: "Input text",
-                                    hintText: "Type something here",
+                                    labelText: l10n.fancy_input_text,
+                                    hintText: l10n.input_text_hint,
                                     suffixIcon: IconButton(
                                       onPressed: () {
                                         controller.text = "";

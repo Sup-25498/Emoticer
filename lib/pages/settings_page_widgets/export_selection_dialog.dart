@@ -1,12 +1,14 @@
 import 'package:emotic/core/export_config.dart';
+import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 Future<ExportConfig?> exportConfirmationDialog(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
   return showAdaptiveDialog<ExportConfig?>(
     context: context,
     builder: (context) {
       return SimpleDialog(
-        title: Text("Export options"),
+        title: Text(l10n.export_options),
         contentPadding: const EdgeInsets.all(16.0),
         children: [
           const SizedBox(
@@ -35,10 +37,11 @@ class _ExportConfigWidgetState extends State<ExportConfigWidget> {
   @override
   Widget build(BuildContext context) {
     return Builder(builder: (context) {
+    final l10n = AppLocalizations.of(context)!;
       return Column(
         children: [
           SwitchListTile(
-            title: Text("Export all Emoticons"),
+            title: Text(l10n.export_emoticons),
             value: shouldExportEmoticons,
             onChanged: (value) {
               setState(() {
@@ -47,7 +50,7 @@ class _ExportConfigWidgetState extends State<ExportConfigWidget> {
             },
           ),
           SwitchListTile(
-            title: Text("Export all Emotipics"),
+            title: Text(l10n.export_emotipics),
             value: shouldExportEmotipics,
             onChanged: (value) {
               setState(() {
@@ -56,7 +59,7 @@ class _ExportConfigWidgetState extends State<ExportConfigWidget> {
             },
           ),
           SwitchListTile(
-            title: Text("Export settings"),
+            title: Text(l10n.export_settings),
             value: shouldExportSettings,
             onChanged: (value) {
               setState(() {
@@ -74,7 +77,7 @@ class _ExportConfigWidgetState extends State<ExportConfigWidget> {
                 onPressed: () {
                   Navigator.pop(context, null);
                 },
-                child: const Text("Cancel"),
+                child: Text(l10n.cancel),
               ),
               const SizedBox(
                 width: 10,
@@ -90,7 +93,7 @@ class _ExportConfigWidgetState extends State<ExportConfigWidget> {
                     ),
                   );
                 },
-                child: const Text("Ok"),
+                child: Text(l10n.ok),
               ),
             ],
           ),

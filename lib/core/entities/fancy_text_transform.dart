@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:characters/characters.dart';
 
 abstract class FancyTextTransform extends Equatable {
   String get textTransformerName;
@@ -18,23 +19,26 @@ class SimpleMappingTextTranform extends FancyTextTransform {
     required String fromText,
     required String toText,
   }) {
-    assert(
-      fromText.runes.length == toText.runes.length,
-      "For $textTransformerName, fromText "
-      "length was ${fromText.runes.length} and "
-      "toText length was ${toText.runes.length}",
-    );
+    final fromCharacters = fromText.characters;
+    final toCharacters = toText.characters;
+    if (fromCharacters.length != toCharacters.length) {
+      throw ArgumentError(
+        "For $textTransformerName, fromText "
+        "length was ${fromCharacters.length} and "
+        "toText length was ${toCharacters.length}",
+      );
+    }
     transformMapping = Map.fromIterables(
-      fromText.runes.map(String.fromCharCode),
-      toText.runes.map(String.fromCharCode),
+      fromCharacters,
+      toCharacters,
     );
   }
 
   @override
   String getTransformedText({required String text}) {
     final outString = StringBuffer();
-    for (final char in text.runes.map(String.fromCharCode)) {
-      outString.write(transformMapping[char] ?? char);
+    for (final character in text.characters) {
+      outString.write(transformMapping[character] ?? character);
     }
     return outString.toString();
   }
