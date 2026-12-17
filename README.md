@@ -6,7 +6,7 @@
  
   <h1>Emoticer</h1>
 
-    "Emoti/k/er" — Revived Emotic
+  `"Emoti/k/er" — Revived Emotic`
 
   **A fork from <a href="https://github.com/FuturisticGoo/emotic">Emotic</a>: The flutter app with emoticons, reaction images and fancy text styles.. this fork revive it with some development include Fixes & Features :)**
 </div>
