@@ -1,5 +1,6 @@
 package sup.emotic
 
+import android.app.Activity
 import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -26,7 +27,7 @@ private fun FlutterActivity.setup(e: FlutterEngine, mode: String) {
     val channel = MethodChannel(e.dartExecutor.binaryMessenger, "process_text")
     channel.setMethodCallHandler { call, result ->
         if (call.method == "returnProcessedText") {
-            setResult(RESULT_OK, Intent().apply {
+            setResult(Activity.RESULT_OK, Intent().apply {
             // No Changes on the selected text..
                 putExtra(
                     Intent.EXTRA_PROCESS_TEXT,
