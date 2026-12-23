@@ -26,8 +26,8 @@ void showProcessTextSheet(String text, String mode) {
         mode: mode,
         inputText: text,
       ),
-      onClosed: () {
-        processTextChannel.invokeMethod('returnProcessedText', '');
+    ).whenComplete(() {
+      processTextChannel.invokeMethod('returnProcessedText', '');
       },
     );
   });
