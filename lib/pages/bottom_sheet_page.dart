@@ -7,13 +7,11 @@ import 'package:emotic/cubit/emoticons_listing_state.dart';
 import 'package:emotic/pages/emoticons_page_widgets/emoticons_listing_wrapped.dart';
 // 3 fancy text imports
 import 'package:emotic/cubit/fancy_text_cubit.dart';
-import 'package:emotic/cubit/fancy_text_state.dart';
 import 'package:emotic/pages/fancy_text_page_widgets/fancy_text_widget.dart';
 import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 const processTextChannel = MethodChannel('process_text');
 
@@ -181,7 +179,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                             fancyTextTransformer:
                                 textTransforms[index],
                             inputText: inputText,
-                            textSize: settings!.fancyTextSize,
+                            textSize: settings?.fancyTextSize,
                           ),
                         );
                       },
