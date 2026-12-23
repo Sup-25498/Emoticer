@@ -45,26 +45,27 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final settings = switch (context.read<GlobalSettingsCubit>().state) {
-      GlobalSettingsLoaded(:final settings) => settings,
-      _ => null,
-    };
     // Down Of bottom sheet, Shared..
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (widget.mode == 'fancy')
-          _buildFancyText(l10n, settings)
-        else
-          _buildEmoticons(l10n, settings),
+        BlocBuilder<GlobalSettingsCubit, GlobalSettingsState>(
+          builder: (context, state) {
+            if (state is! GlobalSettingsLoaded) {
+              return const Expanded(
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            return widget.mode == 'fancy' ? _buildFancyText(l10n, state.settings) : _buildEmoticons(l10n, state.settings),
+          },
+        ),
         Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               FilledButton.icon(
-                onPressed: () => processTextChannel
-                    .invokeMethod('returnProcessedText', ''),
+                onPressed: () => Navigator.of(context).pop(),
                  icon: const Icon(Icons.close),
                  label: Text(l10n.cancel),
                  style: FilledButton.styleFrom(
@@ -88,7 +89,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
   }
   // Emoticon part, if it's..
   // No Redirecting to App update page & Emoticon Editors
-  Widget _buildEmoticons(AppLocalizations l10n, GlobalSettings? settings) {
+  Widget _buildEmoticons(AppLocalizations l10n, GlobalSettings settings) {
     return Expanded(
       child: BlocProvider(
         create: (_) => EmoticonsListingCubit(
@@ -120,7 +121,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
   }
 
   // Fancy Text part, If it's..
-  Widget _buildFancyText(AppLocalizations l10n, GlobalSettings? settings) {
+  Widget _buildFancyText(AppLocalizations l10n, GlobalSettings settings) {
     return Expanded(
       child: BlocProvider(
         create: (_) => FancyTextCubit(
@@ -179,7 +180,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                             fancyTextTransformer:
                                 textTransforms[index],
                             inputText: inputText,
-                            textSize: settings?.fancyTextSize,
+                            textSize: settings.fancyTextSize,
                           ),
                         );
                       },
