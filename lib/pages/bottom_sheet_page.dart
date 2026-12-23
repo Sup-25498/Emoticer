@@ -56,7 +56,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                 child: Center(child: CircularProgressIndicator()),
               );
             }
-            return widget.mode == 'fancy' ? _buildFancyText(l10n, state.settings) : _buildEmoticons(l10n, state.settings),
+            return widget.mode == 'fancy' ? _buildFancyText(l10n, state.settings) : _buildEmoticons(l10n, state.settings);
           },
         ),
         Padding(
