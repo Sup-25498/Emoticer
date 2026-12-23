@@ -5,7 +5,7 @@ import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/emoticons_listing_cubit.dart';
 import 'package:emotic/cubit/emoticons_listing_state.dart';
 import 'package:emotic/pages/emoticons_page_widgets/emoticons_listing_wrapped.dart';
-// 3 fancy text imports
+// 2 fancy text imports
 import 'package:emotic/cubit/fancy_text_cubit.dart';
 import 'package:emotic/pages/fancy_text_page_widgets/fancy_text_widget.dart';
 import 'package:emotic/l10n/app_localizations.dart';
