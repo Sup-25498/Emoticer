@@ -25,9 +25,9 @@ void showProcessTextSheet(String text, String mode) {
       builder: (_) => BottomSheetPage(
         mode: mode,
         inputText: text,
-      onDismissed: () {
+      ),
+      onClosed: () {
         processTextChannel.invokeMethod('returnProcessedText', '');
-        ),
       },
     );
   });
