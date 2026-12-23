@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_text_emoticon">Emoticon</string>
+    <string name="process_text_fancy">Fancy text</string>
+</resources>
