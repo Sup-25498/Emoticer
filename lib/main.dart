@@ -3,15 +3,45 @@ import 'package:emotic/core/init_setup.dart';
 import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/l10n/app_localizations.dart';
+import 'package:emotic/pages/bottom_sheet_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'core/init_setup.dart' as init;
 
+const processTextChannel = MethodChannel('process_text');
+
+// Adds Bottom Sheet Style to their page.
+void showProcessTextSheet(String text, String mode) {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final ctx = Routes.rootContext;
+    if (ctx == null) return;
+    showModalBottomSheet(
+      context: ctx,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => BottomSheetPage(
+        mode: mode,
+        inputText: text,
+      ),
+      onDismissed: () {
+        processTextChannel.invokeMethod('returnProcessedText', '');
+      },
+    );
+  });
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initSetup();
+// ProcessTextActivity's channel from kotlin to dart; for working correctly
+  processTextChannel.setMethodCallHandler((call) async {
+    if (call.method != 'processText') return;
+    final args = call.arguments as Map;
+    showProcessTextSheet(args['text'] as String, args['mode'] as String);
+  });
 
   runApp(const EmoticApp());
 }
