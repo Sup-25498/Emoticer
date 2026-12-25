@@ -21,7 +21,7 @@ void showProcessTextSheet(String text, String mode) {
     showModalBottomSheet(
       context: ctx,
       isScrollControlled: false,
-      scrollControlDisabledMaxHeightRatio: 0.5,
+      scrollControlDisabledMaxHeightRatio: 0.75,
       showDragHandle: true,
       useSafeArea: true,
       builder: (_) => BottomSheetPage(
