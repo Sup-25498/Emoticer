@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 const processTextChannel = MethodChannel('process_text');
+var openFullApp = false;
 
 class BottomSheetPage extends StatefulWidget {
   final String mode;
@@ -66,8 +67,8 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
             children: [
               FilledButton.icon(
                 onPressed: () => Navigator.of(context).pop(),
-                 icon: const Icon(Icons.close),
-                 label: Text(l10n.cancel),
+                 icon: Icon(Icons.close, color: Theme.of(context).colorScheme.error,),
+                 label: Text(l10n.cancel, color: Theme.of(context).colorScheme.error,),
                  style: FilledButton.styleFrom(
                    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
                    foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
@@ -77,6 +78,9 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                OutlinedButton.icon(
                  onPressed: () {
                    Routes.router.go(widget.mode == 'fancy' ? Routes.fancyTextPage : Routes.emoticonsPage);
+                   openFullApp = true;
+                   WidgetsBinding.instance.addPostFrameCallback(
+                     (_) => Navigator.of(context).pop());
                                            },
                  icon: const Icon(Icons.open_in_new),
                  label: Text(l10n.open),
