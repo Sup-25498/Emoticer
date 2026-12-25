@@ -84,7 +84,8 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                        Navigator.of(context).pop();
                        Routes.router.go(widget.mode == 'fancy' ? Routes.fancyTextPage : Routes.emoticonsPage);
                      }
-                                           },
+                   );
+                 },
                  icon: const Icon(Icons.open_in_new),
                  label: Text(l10n.open),
               ),
