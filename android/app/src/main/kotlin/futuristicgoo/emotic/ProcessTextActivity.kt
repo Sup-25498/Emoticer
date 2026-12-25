@@ -44,6 +44,13 @@ private fun FlutterActivity.setup(e: FlutterEngine, mode: String) {
             })
             finish()
             result.success(true)
+        } else if (call.method == "openFullApp") {
+          window.setBackgroundDrawable(
+                android.graphics.drawable.ColorDrawable(
+                    resources.getColor(android.R.attr.colorBackground)
+                )
+            )
+            result.success(true)
         }
     }
     val text = intent
