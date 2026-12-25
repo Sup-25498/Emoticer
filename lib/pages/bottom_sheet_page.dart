@@ -68,7 +68,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
               FilledButton.icon(
                 onPressed: () => Navigator.of(context).pop(),
                  icon: Icon(Icons.close, color: Theme.of(context).colorScheme.error,),
-                 label: Text(l10n.cancel, color: Theme.of(context).colorScheme.error,),
+                 label: Text(l10n.cancel, style: TextStyle(color: Theme.of(context).colorScheme.error,),),
                  style: FilledButton.styleFrom(
                    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
                    foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
