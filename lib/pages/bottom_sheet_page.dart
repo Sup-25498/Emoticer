@@ -15,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 const processTextChannel = MethodChannel('process_text');
 var openFullApp = false;
+var pendingText = '';
 
 class BottomSheetPage extends StatefulWidget {
   final String mode;
@@ -35,7 +36,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
   @override
   void initState() {
     super.initState();
-    controller = TextEditingController(text: widget.inputText);
+    controller = TextEditingController(text: widget.mode == 'fancy' ? widget.inputText : '');
   }
   @override
   void dispose() {
@@ -78,6 +79,8 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                OutlinedButton.icon(
                  onPressed: () {
                    openFullApp = true;
+                   if (widget.mode == 'fancy')
+                     pendingText = widget.inputText;
                    processTextChannel.invokeMethod('openFullApp');
                    WidgetsBinding.instance.addPostFrameCallback(
                      (_) {
