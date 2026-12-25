@@ -3,11 +3,15 @@ package sup.emotic
 import android.app.Activity
 import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterActivityLaunchConfigs
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 // Emoticon Bottom Sheet Activity
 class EmoticonActivity : FlutterActivity() {
+    // Directs to transparent route
+    override fun getInitialRoute(): String = "/transparent"
+    override fun getBackgroundMode(): FlutterActivityLaunchConfigs.BackgroundMode = FlutterActivityLaunchConfigs.BackgroundMode.transparent
     override fun configureFlutterEngine(e: FlutterEngine) {
         super.configureFlutterEngine(e)
         setup(e, "emoticon")
@@ -16,6 +20,9 @@ class EmoticonActivity : FlutterActivity() {
 
 // Fancy Text Bottom Sheet Activity
 class FancyTextActivity : FlutterActivity() {
+    // Same note.. Directs to transparent route
+    override fun getInitialRoute(): String = "/transparent"
+    override fun getBackgroundMode(): FlutterActivityLaunchConfigs.BackgroundMode = FlutterActivityLaunchConfigs.BackgroundMode.transparent
     override fun configureFlutterEngine(e: FlutterEngine) {
         super.configureFlutterEngine(e)
         setup(e, "fancy")
