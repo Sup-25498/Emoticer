@@ -31,7 +31,10 @@
         <activity
             android:name=".EmoticonActivity"
             android:exported="true"
-            android:theme="@style/LaunchTheme">
+            android:theme="@style/TransparentLaunchTheme">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/TransparentNormalTheme" />
             <intent-filter android:label="@string/process_text_emoticon">
                 <action android:name="android.intent.action.PROCESS_TEXT" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -42,7 +45,10 @@
         <activity
             android:name=".FancyTextActivity"
             android:exported="true"
-            android:theme="@style/LaunchTheme">
+            android:theme="@style/TransparentLaunchTheme">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/TransparentNormalTheme" />
             <intent-filter android:label="@string/process_text_fancy">
                 <action android:name="android.intent.action.PROCESS_TEXT" />
                 <category android:name="android.intent.category.DEFAULT" />
