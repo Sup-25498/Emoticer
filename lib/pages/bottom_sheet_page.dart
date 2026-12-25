@@ -77,10 +77,13 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                const Spacer(),
                OutlinedButton.icon(
                  onPressed: () {
-                   Routes.router.go(widget.mode == 'fancy' ? Routes.fancyTextPage : Routes.emoticonsPage);
                    openFullApp = true;
+                   processTextChannel.invokeMethod('openFullApp');
                    WidgetsBinding.instance.addPostFrameCallback(
-                     (_) => Navigator.of(context).pop());
+                     (_) {
+                       Navigator.of(context).pop();
+                       Routes.router.go(widget.mode == 'fancy' ? Routes.fancyTextPage : Routes.emoticonsPage);
+                     }
                                            },
                  icon: const Icon(Icons.open_in_new),
                  label: Text(l10n.open),
@@ -131,7 +134,8 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
         create: (_) => FancyTextCubit(
           fancyTextRepository: sl(),
           )..changeText(text: widget.inputText),
-      child: Column(
+      child: Builder(
+        builder: (innerContext) => Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
@@ -147,7 +151,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
               suffixIcon: IconButton(
                 onPressed: () {
                   controller.text = "";
-                  context
+                  innerContext
                   .read<FancyTextCubit>()
                   .changeText(text: "");
                 },
@@ -155,7 +159,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
               ),
             ),
             onChanged: (newText) {
-              context
+              innerContext
                   .read<FancyTextCubit>()
                   .changeText(text: newText);
             },
@@ -195,6 +199,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
           ),
         ],
       ),
+     ),
      ),
     );
   }
