@@ -15,13 +15,15 @@ const processTextChannel = MethodChannel('process_text');
 // Adds Bottom Sheet Style to their page.
 void showProcessTextSheet(String text, String mode) {
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    final ctx = Routes.rootContext;
-    if (ctx == null) return;
+    final context = Routes.rootContext;
+    if (context == null) return;
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final isSmallScreen = screenHeight < 640;
     openFullApp = false;
     showModalBottomSheet(
-      context: ctx,
+      context: context,
       isScrollControlled: false,
-      scrollControlDisabledMaxHeightRatio: 0.75,
+      scrollControlDisabledMaxHeightRatio: isSmallScreen ? 1 : 0.7,
       showDragHandle: true,
       useSafeArea: true,
       builder: (_) => BottomSheetPage(
