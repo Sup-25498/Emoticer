@@ -17,6 +17,7 @@ void showProcessTextSheet(String text, String mode) {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     final ctx = Routes.rootContext;
     if (ctx == null) return;
+    openFullApp = false;
     showModalBottomSheet(
       context: ctx,
       isScrollControlled: false,
@@ -28,6 +29,7 @@ void showProcessTextSheet(String text, String mode) {
         inputText: text,
       ),
     ).whenComplete(() {
+      if (!openFullApp)
       processTextChannel.invokeMethod('returnProcessedText', '');
       },
     );
