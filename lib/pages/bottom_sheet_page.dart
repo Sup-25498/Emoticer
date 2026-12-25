@@ -67,11 +67,11 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
             children: [
               FilledButton.icon(
                 onPressed: () => Navigator.of(context).pop(),
-                 icon: Icon(Icons.close, color: Theme.of(context).colorScheme.error,),
-                 label: Text(l10n.cancel, style: TextStyle(color: Theme.of(context).colorScheme.error,),),
+                 icon: const Icon(Icons.close),
+                 label: Text(l10n.cancel),
                  style: FilledButton.styleFrom(
                    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-                   foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
+                   foregroundColor: Theme.of(context).colorScheme.error,
                 ),
               ),
                const Spacer(),
@@ -102,30 +102,30 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
       child: BlocProvider(
         create: (_) => EmoticonsListingCubit(
           emoticonsRepository: sl(),
-           )..loadEmoticons(),
-           child: BlocBuilder<EmoticonsListingCubit, EmoticonsListingState>(
-             builder: (context, state) {
-               switch (state) {
-                 case EmoticonsListingInitial():
-                 case EmoticonsListingLoading():
-                   return const Center(
-                     child: CircularProgressIndicator(),
-                   );
-                 case EmoticonsListingLoaded(
-                     :final emoticonsToShow,
-                     :final allTags
-                 ):
-                   return EmoticonsListingWrapped(
-                     allTags: allTags,
-                     controller: controller,
-                     emoticonsToShow: emoticonsToShow,
-                     settings: settings,
-                   );
-               }
-             },
-           ),
-         ),
-       );
+        )..loadEmoticons(),
+        child: BlocBuilder<EmoticonsListingCubit, EmoticonsListingState>(
+            builder: (context, state) {
+              switch (state) {
+                case EmoticonsListingInitial():
+                case EmoticonsListingLoading():
+                  return const Center(
+                    child: CircularProgressIndicator(),
+                  );
+                case EmoticonsListingLoaded(
+                    :final emoticonsToShow,
+                    :final allTags
+                ):
+                  return EmoticonsListingWrapped(
+                    allTags: allTags,
+                    controller: controller,
+                    emoticonsToShow: emoticonsToShow,
+                    settings: settings,
+                  );
+              }
+            },
+        ),
+      ),
+    );
   }
 
   // Fancy Text part, If it's..
@@ -134,74 +134,79 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
       child: BlocProvider(
         create: (_) => FancyTextCubit(
           fancyTextRepository: sl(),
-          )..changeText(text: widget.inputText),
-      child: Builder(
-        builder: (innerContext) => Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: TextFormField(
-            controller: controller,
-            minLines: 1,
-            maxLines: 3,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: l10n.fancy_input_text,
-              hintText: l10n.input_text_hint,
-              suffixIcon: IconButton(
-                onPressed: () {
-                  controller.text = "";
-                  innerContext
-                  .read<FancyTextCubit>()
-                  .changeText(text: "");
-                },
-                icon: Icon(Icons.close),
-              ),
+        )..changeText(text: widget.inputText),
+        child: Builder(
+          builder: (innerContext) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (innerContext.mounted)
+                innerContext.read<FancyTextCubit>()
+                    .changeText(text: controller.text);
+            });
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: TextFormField(
+                    controller: controller,
+                    minLines: 1,
+                    maxLines: 3,
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(),
+                      labelText: l10n.fancy_input_text,
+                      hintText: l10n.input_text_hint,
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          controller.text = "";
+                          innerContext
+                          .read<FancyTextCubit>()
+                          .changeText(text: "");
+                        },
+                        icon: Icon(Icons.close),
+                      ),
+                    ),
+                    onChanged: (newText) {
+                      innerContext
+                      .read<FancyTextCubit>()
+                      .changeText(text: newText);
+                    },
+                  ),
+                SizedBox(height: 10),
+                Expanded(
+                  child: BlocBuilder<FancyTextCubit, FancyTextState>(
+                    builder: (context, state) {
+                      switch (state) {
+                        case FancyTextInitial():
+                        case FancyTextLoading():
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        case FancyTextLoaded(
+                            :final inputText,
+                            :final textTransforms):
+                          return ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: textTransforms.length,
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: FancyTextWidget(
+                                  fancyTextTransformer: textTransforms[index],
+                                  inputText: inputText,
+                                  textSize: settings.fancyTextSize,
+                                ),
+                              );
+                            },
+                          );
+                      }
+                    },
+                  ),
+                ),
+              ],
             ),
-            onChanged: (newText) {
-              innerContext
-                  .read<FancyTextCubit>()
-                  .changeText(text: newText);
-            },
-          ),
-        ),
-        SizedBox(height: 10),
-        Expanded(
-            child: BlocBuilder<FancyTextCubit, FancyTextState>(
-              builder: (context, state) {
-                switch (state) {
-                  case FancyTextInitial():
-                  case FancyTextLoading():
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
-                  case FancyTextLoaded(
-                      :final inputText,
-                      :final textTransforms):
-                    return ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: textTransforms.length,
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: FancyTextWidget(
-                            fancyTextTransformer:
-                                textTransforms[index],
-                            inputText: inputText,
-                            textSize: settings.fancyTextSize,
-                          ),
-                        );
-                      },
-                    );
-                }
-              },
-            ),
-          ),
-        ],
+          );
+        },
       ),
-     ),
-     ),
     );
   }
 }
