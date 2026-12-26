@@ -103,7 +103,6 @@ class _UpdateEmoticonBottomSheetState extends State<UpdateEmoticonBottomSheet>
                         tag: tag,
                       ),
                     );
-                  }
                 },
               ),
             ],
