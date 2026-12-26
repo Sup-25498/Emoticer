@@ -1,10 +1,10 @@
 import 'package:emotic/core/init_setup.dart';
 import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
-// 3 emoticon imports
+import 'package:emotic/pages/bottom_sheet_page_widgets/emoticons_listing_wrapped.dart';
+// 2 emoticon imports
 import 'package:emotic/cubit/emoticons_listing_cubit.dart';
 import 'package:emotic/cubit/emoticons_listing_state.dart';
-import 'package:emotic/pages/emoticons_page_widgets/emoticons_listing_wrapped.dart';
 // 2 fancy text imports
 import 'package:emotic/cubit/fancy_text_cubit.dart';
 import 'package:emotic/pages/fancy_text_page_widgets/fancy_text_widget.dart';
