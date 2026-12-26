@@ -3,7 +3,7 @@ import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/emoticons_listing_cubit.dart';
 import 'package:emotic/pages/bottom_sheet_page_widgets/copyable_emoticon.dart';
 import 'package:emotic/widgets_common/search_bar.dart';
-import 'package:emotic/pages/bottom_sheet_page_widgets/update_emoticon_bottom_sheet.dart';
+import 'package:emotic/pages/bottom_sheet_page_widgets/emoticon_bottom_sheet.dart';
 import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -68,7 +68,7 @@ class EmoticonsListingWrapped extends StatelessWidget {
                                     context: context,
                                     isScrollControlled: true,
                                     builder: (context) {
-                                      return UpdateEmoticonBottomSheet(
+                                      return EmoticonSheetBottomSheet(
                                         newOrModifyEmoticon: NewOrModifyEmoticon
                                             .editExistingEmoticon(
                                           emoticon,
