@@ -5,6 +5,7 @@ import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/fancy_text_cubit.dart';
 import 'package:emotic/pages/fancy_text_page_widgets/fancy_text_widget.dart';
+import 'package:emotic/pages/bottom_sheet_page.dart' show pendingText;
 import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,7 +19,13 @@ class FancyTextPage extends StatefulWidget {
 }
 
 class _FancyTextPageState extends State<FancyTextPage> {
-  final TextEditingController controller = TextEditingController();
+  late final TextEditingController controller;
+  @override
+  void initState() {
+    super.initState();
+    controller = TextEditingController(text: pendingText);
+    pendingText = '';
+  }
   @override
   void dispose() {
     controller.dispose();
@@ -143,72 +150,81 @@ class _FancyTextPageState extends State<FancyTextPage> {
                       ),
                     ],
                   ),
-                  body: BlocBuilder<FancyTextCubit, FancyTextState>(
-                    builder: (context, state) {
-                      switch (state) {
-                        case FancyTextInitial():
-                        case FancyTextLoading():
-                          return Center(
-                            child: CircularProgressIndicator(),
-                          );
-                        case FancyTextLoaded(
-                            :final inputText,
-                            :final textTransforms
-                          ):
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.max,
-                              children: [
-                                TextFormField(
-                                  controller: controller,
-                                  minLines: 1,
-                                  maxLines: 3,
-                                  decoration: InputDecoration(
-                                    border: OutlineInputBorder(),
-                                    labelText: l10n.fancy_input_text,
-                                    hintText: l10n.input_text_hint,
-                                    suffixIcon: IconButton(
-                                      onPressed: () {
-                                        controller.text = "";
+                  body: Builder(
+                    builder: (innerContext) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (innerContext.mounted && controller.text.isNotEmpty)
+                          innerContext.read<FancyTextCubit>()
+                              .changeText(text: controller.text);
+                      });
+                      return BlocBuilder<FancyTextCubit, FancyTextState>(
+                        builder: (context, state) {
+                          switch (state) {
+                            case FancyTextInitial():
+                            case FancyTextLoading():
+                              return Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            case FancyTextLoaded(
+                                :final inputText,
+                                :final textTransforms
+                              ):
+                              return Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    TextFormField(
+                                      controller: controller,
+                                      minLines: 1,
+                                      maxLines: 3,
+                                      decoration: InputDecoration(
+                                        border: OutlineInputBorder(),
+                                        labelText: l10n.fancy_input_text,
+                                        hintText: l10n.input_text_hint,
+                                        suffixIcon: IconButton(
+                                          onPressed: () {
+                                            controller.text = "";
+                                            context
+                                                .read<FancyTextCubit>()
+                                                .changeText(text: "");
+                                          },
+                                          icon: Icon(Icons.close),
+                                        ),
+                                      ),
+                                      onChanged: (newText) {
                                         context
                                             .read<FancyTextCubit>()
-                                            .changeText(text: "");
+                                            .changeText(text: newText);
                                       },
-                                      icon: Icon(Icons.close),
                                     ),
-                                  ),
-                                  onChanged: (newText) {
-                                    context
-                                        .read<FancyTextCubit>()
-                                        .changeText(text: newText);
-                                  },
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                    Expanded(
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount: textTransforms.length,
+                                        itemBuilder: (context, index) {
+                                          return Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: FancyTextWidget(
+                                              fancyTextTransformer:
+                                                  textTransforms[index],
+                                              inputText: inputText,
+                                              textSize: settings.fancyTextSize,
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                Expanded(
-                                  child: ListView.builder(
-                                    shrinkWrap: true,
-                                    itemCount: textTransforms.length,
-                                    itemBuilder: (context, index) {
-                                      return Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: FancyTextWidget(
-                                          fancyTextTransformer:
-                                              textTransforms[index],
-                                          inputText: inputText,
-                                          textSize: settings.fancyTextSize,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                      }
+                              );
+                          }
+                        },
+                      );
                     },
                   ),
                 ),

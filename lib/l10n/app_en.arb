@@ -47,6 +47,7 @@
   "no": "No",
   "yes": "Yes",
   "confirm": "Confirm",
+  "open": "Open",
 
   "@@deletion_confirm": "Delete Confirms",
   "deleteEmoticon_confirm": "Delete emoticon?",
