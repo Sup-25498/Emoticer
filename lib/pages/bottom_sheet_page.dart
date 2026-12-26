@@ -174,6 +174,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                       .changeText(text: newText);
                     },
                   ),
+                ),
                 SizedBox(height: 10),
                 Expanded(
                   child: BlocBuilder<FancyTextCubit, FancyTextState>(
@@ -206,9 +207,9 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                   ),
                 ),
               ],
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
