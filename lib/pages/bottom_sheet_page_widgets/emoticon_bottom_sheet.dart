@@ -11,8 +11,8 @@ class TagClicked {
   });
 }
 
-class UpdateEmoticonBottomSheet extends StatefulWidget {
-  const UpdateEmoticonBottomSheet({
+class EmoticonSheetBottomSheet extends StatefulWidget {
+  const EmoticonSheetBottomSheet({
     super.key,
     required this.allTags,
     required this.newOrModifyEmoticon,
@@ -21,11 +21,11 @@ class UpdateEmoticonBottomSheet extends StatefulWidget {
   final List<String> allTags;
 
   @override
-  State<UpdateEmoticonBottomSheet> createState() =>
-      _UpdateEmoticonBottomSheetState();
+  State<EmoticonSheetBottomSheet> createState() =>
+      _EmoticonSheetBottomSheetState();
 }
 
-class _UpdateEmoticonBottomSheetState extends State<UpdateEmoticonBottomSheet>
+class _EmoticonSheetBottomSheetState extends State<EmoticonSheetBottomSheet>
     with SingleTickerProviderStateMixin {
   late final TextEditingController emoticonTextController;
   late final AnimationController animationController;
