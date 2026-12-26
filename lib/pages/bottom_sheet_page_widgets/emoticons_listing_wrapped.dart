@@ -1,9 +1,9 @@
 import 'package:emotic/core/entities/emoticon.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/emoticons_listing_cubit.dart';
-import 'package:emotic/pages/emoticons_page_widgets/copyable_emoticon.dart';
+import 'package:emotic/pages/bottom_sheet_page_widgets/copyable_emoticon.dart';
 import 'package:emotic/widgets_common/search_bar.dart';
-import 'package:emotic/pages/emoticons_page_widgets/update_emoticon_bottom_sheet.dart';
+import 'package:emotic/pages/bottom_sheet_page_widgets/update_emoticon_bottom_sheet.dart';
 import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
