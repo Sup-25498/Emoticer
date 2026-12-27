@@ -206,7 +206,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                     ),
                   ],
                 ),
-              ),
+              );
             }
           }
         },
