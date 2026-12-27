@@ -6,6 +6,7 @@ import 'package:emotic/pages/emotipics_page.dart';
 import 'package:emotic/pages/fancy_text_page.dart';
 import 'package:emotic/pages/settings_page.dart';
 import 'package:emotic/widgets_common/left_drawer.dart';
+import 'package:emotic/pages/bottom_sheet_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,12 +17,17 @@ class Routes {
   static const settingsPage = "/settings";
   static const aboutPage = "/about";
   static const updatingPage = "/updating";
+  static const transparentPage = "/transparent";
+  static const bottomSheetPage = "/bottomSheet";
   static final _rootNavKey = GlobalKey<NavigatorState>();
   static final _shellNavKey = GlobalKey<NavigatorState>();
+
+  static BuildContext? get rootContext => _rootNavKey.currentContext;
 
   static final router = GoRouter(
     navigatorKey: _rootNavKey,
     initialLocation: emoticonsPage,
+    overridePlatformDefaultLocation: false,
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -80,9 +86,26 @@ class Routes {
                 },
               ),
             ],
-          )
+          ),
         ],
       ),
+      GoRoute(
+        path: transparentPage,
+        builder: (context, state) {
+          return const Scaffold(
+            backgroundColor: Colors.transparent,
+            body: SizedBox.expand(),
+          );
+        },
+      ),
+      GoRoute(
+        path: bottomSheetPage,
+          builder: (context, state) {
+            final mode = state.uri.queryParameters['mode'] ?? 'emoticon';
+            final text = state.uri.queryParameters['text'] ?? '';
+            return BottomSheetPage(mode: mode, inputText: text);
+          },
+        ),
     ],
   );
 }

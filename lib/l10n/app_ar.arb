@@ -47,6 +47,7 @@
   "no": "لا",
   "yes": "نعم",
   "confirm": "تأكيد",
+  "open": "فتح",
 
   "@@deletion_confirm": "Delete Confirms",
   "deleteEmoticon_confirm": "حذف الرمز التعبيري النصّي؟",

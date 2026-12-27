@@ -5,6 +5,7 @@ import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
 import 'package:emotic/cubit/fancy_text_cubit.dart';
 import 'package:emotic/pages/fancy_text_page_widgets/fancy_text_widget.dart';
+import 'package:emotic/pages/bottom_sheet_page.dart' show pendingText;
 import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,7 +19,13 @@ class FancyTextPage extends StatefulWidget {
 }
 
 class _FancyTextPageState extends State<FancyTextPage> {
-  final TextEditingController controller = TextEditingController();
+  late final TextEditingController controller;
+  @override
+  void initState() {
+    super.initState();
+    controller = TextEditingController(text: pendingText);
+    pendingText = '';
+  }
   @override
   void dispose() {
     controller.dispose();
@@ -145,6 +152,13 @@ class _FancyTextPageState extends State<FancyTextPage> {
                   ),
                   body: BlocBuilder<FancyTextCubit, FancyTextState>(
                     builder: (context, state) {
+                      if (state is FancyTextLoaded && state.inputText != controller.text) {
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (context.mounted)
+                            context.read<FancyTextCubit>()
+                                .changeText(text: controller.text);
+                        });
+                      }
                       switch (state) {
                         case FancyTextInitial():
                         case FancyTextLoading():
