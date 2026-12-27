@@ -150,81 +150,79 @@ class _FancyTextPageState extends State<FancyTextPage> {
                       ),
                     ],
                   ),
-                  body: Builder(
-                    builder: (innerContext) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (innerContext.mounted && controller.text.isNotEmpty)
-                          innerContext.read<FancyTextCubit>()
-                              .changeText(text: controller.text);
-                      });
-                      return BlocBuilder<FancyTextCubit, FancyTextState>(
-                        builder: (context, state) {
-                          switch (state) {
-                            case FancyTextInitial():
-                            case FancyTextLoading():
-                              return Center(
-                                child: CircularProgressIndicator(),
-                              );
-                            case FancyTextLoaded(
-                                :final inputText,
-                                :final textTransforms
-                              ):
-                              return Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    TextFormField(
-                                      controller: controller,
-                                      minLines: 1,
-                                      maxLines: 3,
-                                      decoration: InputDecoration(
-                                        border: OutlineInputBorder(),
-                                        labelText: l10n.fancy_input_text,
-                                        hintText: l10n.input_text_hint,
-                                        suffixIcon: IconButton(
-                                          onPressed: () {
-                                            controller.text = "";
-                                            context
-                                                .read<FancyTextCubit>()
-                                                .changeText(text: "");
-                                          },
-                                          icon: Icon(Icons.close),
-                                        ),
-                                      ),
-                                      onChanged: (newText) {
+                  body: BlocBuilder<FancyTextCubit, FancyTextState>(
+                    builder: (context, state) {
+                      if (state is FancyTextLoaded && state.inputText != controller.text) {
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (context.mounted)
+                            context.read<FancyTextCubit>()
+                                .changeText(text: controller.text);
+                        });
+                      }
+                      switch (state) {
+                        case FancyTextInitial():
+                        case FancyTextLoading():
+                          return Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        case FancyTextLoaded(
+                            :final inputText,
+                            :final textTransforms
+                          ):
+                          return Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                TextFormField(
+                                  controller: controller,
+                                  minLines: 1,
+                                  maxLines: 3,
+                                  decoration: InputDecoration(
+                                    border: OutlineInputBorder(),
+                                    labelText: l10n.fancy_input_text,
+                                    hintText: l10n.input_text_hint,
+                                    suffixIcon: IconButton(
+                                      onPressed: () {
+                                        controller.text = "";
                                         context
                                             .read<FancyTextCubit>()
-                                            .changeText(text: newText);
+                                            .changeText(text: "");
                                       },
+                                      icon: Icon(Icons.close),
                                     ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    Expanded(
-                                      child: ListView.builder(
-                                        shrinkWrap: true,
-                                        itemCount: textTransforms.length,
-                                        itemBuilder: (context, index) {
-                                          return Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: FancyTextWidget(
-                                              fancyTextTransformer:
-                                                  textTransforms[index],
-                                              inputText: inputText,
-                                              textSize: settings.fancyTextSize,
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  ],
+                                  ),
+                                  onChanged: (newText) {
+                                    context
+                                        .read<FancyTextCubit>()
+                                        .changeText(text: newText);
+                                  },
                                 ),
-                              );
-                          }
-                        },
-                      );
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Expanded(
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: textTransforms.length,
+                                    itemBuilder: (context, index) {
+                                      return Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: FancyTextWidget(
+                                          fancyTextTransformer:
+                                              textTransforms[index],
+                                          inputText: inputText,
+                                          textSize: settings.fancyTextSize,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                      }
                     },
                   ),
                 ),
