@@ -26,9 +26,40 @@ void showProcessTextSheet(String text, String mode) {
       scrollControlDisabledMaxHeightRatio: isSmallScreen ? 1 : 0.7,
       showDragHandle: true,
       useSafeArea: true,
-      builder: (_) => BottomSheetPage(
-        mode: mode,
-        inputText: text,
+      builder: (_) => DefaultTabController(
+        // Tabs Of Bottom Sheet
+        length: 3,
+        initialIndex: mode == 'fancy' ? 2 : mode == 'emotipic' ? 1 : 0,
+        child: Column(
+          children: [
+            const TabBar(
+              tabs: [
+                Tab(icon: SizedBox(width: 24, height: 24, child: Center(child: Transform.translate(offset: Offset(0, -4), child: Text('ツ', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)))))),
+                Tab(icon: Icon(Icons.collections)),
+                Tab(icon: Icon(Icons.text_fields)),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+               physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  BottomSheetPage(
+                    mode: 'emoticon',
+                    inputText: text,
+                  ),
+                  BottomSheetPage(
+                    mode: 'emotipic',
+                    inputText: text,
+                  ),
+                  BottomSheetPage(
+                    mode: 'fancy',
+                    inputText: text,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     ).whenComplete(() {
       if (!openFullApp)
