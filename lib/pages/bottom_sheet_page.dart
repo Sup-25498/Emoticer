@@ -1,13 +1,19 @@
 import 'package:emotic/core/init_setup.dart';
 import 'package:emotic/core/routes.dart';
 import 'package:emotic/core/settings.dart';
+// bottom sheet widget imports
 import 'package:emotic/pages/bottom_sheet_page_widgets/emoticons_listing_wrapped.dart';
-// 2 emoticon imports
+import 'package:emotic/pages/bottom_sheet_page_widgets/image_grid_view.dart';
+import 'package:emotic/pages/bottom_sheet_page_widgets/fancy_text_widget.dart';
+// emoticon imports
 import 'package:emotic/cubit/emoticons_listing_cubit.dart';
 import 'package:emotic/cubit/emoticons_listing_state.dart';
-// 2 fancy text imports
+// emotipic imports
+import 'package:emotic/core/entities/image_cache_interface.dart';
+import 'package:emotic/cubit/emotipics_cubit.dart';
+import 'package:emotic/widgets_common/search_bar.dart';
+// fancy text import (only 1)
 import 'package:emotic/cubit/fancy_text_cubit.dart';
-import 'package:emotic/pages/fancy_text_page_widgets/fancy_text_widget.dart';
 import 'package:emotic/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -32,6 +38,7 @@ class BottomSheetPage extends StatefulWidget {
 }
 
 class _BottomSheetPageState extends State<BottomSheetPage> {
+  final Map<Uri, Image> cachedImage = {};
   late final TextEditingController controller;
   @override
   void initState() {
@@ -47,7 +54,7 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    // Down Of bottom sheet, Shared..
+    // The Bottom Sheet, Shared..
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -58,7 +65,11 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                 child: Center(child: CircularProgressIndicator()),
               );
             }
-            return widget.mode == 'fancy' ? _buildFancyText(l10n, state.settings) : _buildEmoticons(l10n, state.settings);
+            return switch (widget.mode) {
+              'fancy' => _buildFancyText(l10n, state.settings),
+              'emotipic' => _buildEmotipics(l10n, state.settings),
+              _ => _buildEmoticons(l10n, state.settings),
+            };
           },
         ),
         Padding(
@@ -80,12 +91,17 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                  onPressed: () {
                    openFullApp = true;
                    if (widget.mode == 'fancy')
-                     pendingText = widget.inputText;
+                     pendingText = controller.text;
                    processTextChannel.invokeMethod('openFullApp');
                    WidgetsBinding.instance.addPostFrameCallback(
                      (_) {
                        Navigator.of(context).pop();
-                       Routes.router.go(widget.mode == 'fancy' ? Routes.fancyTextPage : Routes.emoticonsPage);
+                       Routes.router.go(
+                         switch (widget.mode) {
+                         'fancy' => Routes.fancyTextPage,
+                         'emotipic' => Routes.emotipicsPage,
+                         _ => Routes.emoticonsPage,
+                       });
                      }
                    );
                  },
@@ -98,8 +114,8 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
       ],
     );
   }
+  // No Redirecting to app update page & Editors
   // Emoticon part, if it's..
-  // No Redirecting to App update page & Emoticon Editors
   Widget _buildEmoticons(AppLocalizations l10n, GlobalSettings settings) {
     return Expanded(
       child: BlocProvider(
@@ -130,7 +146,73 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
       ),
     );
   }
-
+  // Emotipic part, If it's..
+  Widget _buildEmotipics(AppLocalizations l10n, GlobalSettings settings) {
+    return Expanded(
+      child: BlocProvider(
+        create: (_) => EmotipicsListingCubit(
+          imageRepository: sl(),
+          l10n: l10n,
+        ),
+        child: BlocBuilder<EmotipicsListingCubit, EmotipicsListingState>(
+          builder: (context, listingState) {
+            switch (listingState) {
+              case EmotipicsListingInitial():
+              case EmotipicsListingLoading():
+              return Center(
+                child: CircularProgressIndicator(),
+              );
+              case EmotipicsListingError():
+              return Center(
+                child: Text(l10n.error_load_imgs),
+              );
+              case EmotipicsListingLoaded(:final allTags):
+              return Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  children: [
+                    GenericSearchBar(
+                      allTags: allTags,
+                      controller: controller,
+                      hintText:
+                      l10n.search_emotipics,
+                      onChange: (searchText) async {
+                        if (context.mounted) {
+                          await context.read<EmotipicsListingCubit>()
+                                     .searchWithText(
+                                       searchText: searchText,
+                                     );
+                        }
+                      },
+                    ),
+                    SizedBox(height: 10),
+                    ImageGridView(
+                      state: listingState,
+                      emotipicsColCount: settings.emotipicsColumnCount,
+                      onTagClick: (tag) {
+                        controller.text = tag;
+                      },
+                      imageCacheInterface: ImageCacheInterface(
+                        getCachedImage: (imageUri) {
+                          return cachedImage[imageUri];
+                        },
+                        setCacheImage: (imageUri, image) {
+                          cachedImage[imageUri] = image;
+                        },
+                        isImageCached: (imageUri) {
+                          return cachedImage.containsKey(imageUri);
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            }
+          }
+        },
+      ),
+    );
+  }
   // Fancy Text part, If it's..
   Widget _buildFancyText(AppLocalizations l10n, GlobalSettings settings) {
     return Expanded(
@@ -198,6 +280,11 @@ class _BottomSheetPageState extends State<BottomSheetPage> {
                                   fancyTextTransformer: textTransforms[index],
                                   inputText: inputText,
                                   textSize: settings.fancyTextSize,
+                                  onNewApplyText: (text) {
+                                    openFullApp = true;
+                                    processTextChannel.invokeMethod('returnProcessedText', text);
+                                    Navigator.of(context).pop();
+                                  },
                                 ),
                               );
                             },
