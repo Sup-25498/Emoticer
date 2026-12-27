@@ -34,12 +34,16 @@ private fun FlutterActivity.setup(e: FlutterEngine, mode: String) {
     val channel = MethodChannel(e.dartExecutor.binaryMessenger, "process_text")
     channel.setMethodCallHandler { call, result ->
         if (call.method == "returnProcessedText") {
+            val newApplyText = call.arguments as? String
             setResult(Activity.RESULT_OK, Intent().apply {
-            // No Changes on the selected text..
+            // No Changes on the selected text unless newApplyText..
                 putExtra(
                     Intent.EXTRA_PROCESS_TEXT,
-                    intent?.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
+                    if (newApplyText.isNullOrEmpty())
+                        intent?.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
                         ?.toString() ?: ""
+                    else
+                        newApplyText
                 )
             })
             finish()
