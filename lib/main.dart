@@ -32,7 +32,7 @@ void showProcessTextSheet(String text, String mode) {
         initialIndex: mode == 'fancy' ? 2 : mode == 'emotipic' ? 1 : 0,
         child: Column(
           children: [
-            const TabBar(
+            TabBar(
               tabs: [
                 Tab(icon: SizedBox(width: 24, height: 24, child: Center(child: Transform.translate(offset: Offset(0, -4), child: Text('ツ', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)))))),
                 Tab(icon: Icon(Icons.collections)),
